@@ -47,6 +47,11 @@ tbody tr:hover{background:#f7faff}
 .apartment a{font-weight:720;text-decoration:none;color:#172a45}
 .apartment a:hover,.apartment a:focus-visible{text-decoration:underline;color:var(--blue)}
 .apartment small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.listing-score{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:5px;background:#e8effd;color:#1d4489;font-size:.8rem;font-weight:700;white-space:nowrap}
+.score-method{margin:0 17px 12px;color:var(--muted);font-size:.875rem;line-height:1.5}
+.score-method summary{width:fit-content;cursor:pointer;color:var(--blue)}
+.score-method ul{margin:8px 0;padding-left:20px}
+.score-method p{margin:0;max-width:78ch}
 .listing-actions-cell{width:1%;padding-inline:8px;text-align:center;vertical-align:middle}
 .listing-actions{width:32px;height:32px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:1.35rem;line-height:1}
 #dismiss-listing-toast{align-self:flex-start;flex:none;margin-inline-start:auto}
@@ -186,9 +191,20 @@ body:has(#gallery[open]){overflow:hidden}
       </div>
     </div>
     <p id="rating-feedback" role="status">Загружаю оценки…</p>
+    <details id="score-method" class="score-method">
+      <summary>Как считается балл квартиры</summary>
+      <ul>
+        <li>Оценки S и M дают до 30 баллов каждая. Одна звезда даёт 0 баллов, пять звёзд дают 30. Пока оценки нет, учитываются нейтральные 15 баллов.</li>
+        <li>Цена даёт до 15 баллов. При €60 000 и ниже начисляются все 15, при €120 000 начисляются 5, при €150 000 и выше начисляется 0.</li>
+        <li>Площадь даёт до 10 баллов. За 25 м² и меньше начисляется 0, за 40 м² начисляются 5, за 80 м² и больше начисляются 10.</li>
+        <li>Регистрация даёт 10 баллов за полную, 4 за частичную, 3 за оформление, 2 за отсутствие сведений и 0 за отсутствие регистрации.</li>
+        <li>Цена за м² даёт до 5 баллов. При цене на 30% ниже городской медианы или меньше начисляются все 5, на уровне медианы начисляются 2,5, на 30% выше или больше начисляется 0. Если в городе меньше пяти цен за м², начисляются нейтральные 2,5 балла.</li>
+      </ul>
+      <p>Неизвестная цена или площадь получает половину доступных баллов. Балл ориентировочный. Бюджет и регистрацию можно проверять по отдельным колонкам.</p>
+    </details>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th id="property-heading" scope="col">Квартира</th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
+      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
@@ -2294,6 +2310,37 @@ function median(values) {
   if (!sorted.length) return null;
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
+
+function apartmentScores(rows) {
+  const unitsByCity = new Map();
+  for (const row of rows) {
+    if (!(row.unit > 0)) continue;
+    if (!unitsByCity.has(row.city)) unitsByCity.set(row.city, []);
+    unitsByCity.get(row.city).push(row.unit);
+  }
+  const medians = new Map([...unitsByCity]
+    .filter(([, units]) => units.length >= 5)
+    .map(([city, units]) => [city, median(units)]));
+  return new Map(rows.map(row => [row, scoreApartment(row, medians.get(row.city))]));
+}
+
+function scoreApartment(row, cityMedian) {
+  const clamp = value => Math.min(1, Math.max(0, value));
+  const scoreS = ((rating(row.id, 'S') || 3) - 1) * 7.5;
+  const scoreM = ((rating(row.id, 'M') || 3) - 1) * 7.5;
+  const price = row.price > 0 ? 15 * clamp((150000 - row.price) / 90000) : 7.5;
+  const area = row.area > 0
+    ? 5 * clamp((row.area - 25) / 15) + 5 * clamp((row.area - 40) / 40)
+    : 5;
+  const registration = { yes: 10, partial: 4, pending: 3, unknown: 2, no: 0 }[row.registration] ?? 2;
+  const unit = cityMedian > 0 && row.unit > 0 ? 5 * clamp(0.5 + (1 - row.unit / cityMedian) / 0.6) : 2.5;
+  return {
+    total: Math.round(scoreS + scoreM + price + area + registration + unit),
+    parts: [['S', scoreS, 30], ['M', scoreM, 30], ['Цена', price, 15], ['Площадь', area, 10],
+      ['Регистрация', registration, 10], ['Цена за м²', unit, 5]]
+  };
+}
+
 function node(tag, text, className) {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -2308,7 +2355,7 @@ function makeImage(url, label) {
   image.referrerPolicy = 'no-referrer';
   return image;
 }
-function makeRow(row) {
+function makeRow(row, score) {
   const tr = node('tr');
   const first = node('td');
   const apartment = node('div', undefined, 'apartment');
@@ -2341,6 +2388,12 @@ function makeRow(row) {
     info.append(' · ', alternate);
   }
   meta.append(link, info);
+  if (score) {
+    const badge = node('span', score.total + ' / 100', 'listing-score');
+    badge.setAttribute('aria-label', 'Балл квартиры ' + score.total + ' из 100');
+    badge.title = score.parts.map(([label, value, max]) => label + ' — ' + decimal.format(value) + ' / ' + max).join('\n');
+    meta.append(badge);
+  }
   const actions = node('button', '⋮', 'listing-actions');
   actions.type = 'button';
   actions.dataset.listingActions = row.id;
@@ -2398,16 +2451,17 @@ function listingsInCity() {
   return listings.filter(row => !removedListings.has(row.id) && (!city || row.city === city));
 }
 
-function filterAndSort() {
+function filterAndSort(scores) {
   const district = get('district').value;
   const registration = get('registration').value;
   const slot = ratingSlots.includes(state.sort) ? state.sort : null;
+  const sortValue = row => state.sort === 'score' ? scores.get(row)?.total : slot ? rating(row.id, slot) || null : row[state.sort];
   return listingsInCity().filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
     (state.view === 'all' || isRated(row)))
     .sort((a, b) => {
-      const first = slot ? rating(a.id, slot) || null : a[state.sort];
-      const second = slot ? rating(b.id, slot) || null : b[state.sort];
+      const first = sortValue(a);
+      const second = sortValue(b);
       if (first == null) return second == null ? a.order - b.order : 1;
       if (second == null) return -1;
       return (first - second) * state.direction || a.order - b.order;
@@ -2417,13 +2471,17 @@ function filterAndSort() {
 function openSection(section) {
   state.section = section;
   state.view = 'all';
-  state.sort = 'order';
-  state.direction = 1;
+  const isApartmentSection = section === 'apartments';
+  state.sort = isApartmentSection ? 'score' : 'order';
+  state.direction = isApartmentSection ? -1 : 1;
   const { rows, title, singular } = sections[section];
   listings = rows;
   document.title = title;
   get('page-title').textContent = title;
-  get('property-heading').textContent = singular;
+  get('sort-score').hidden = !isApartmentSection;
+  get('house-heading').textContent = singular;
+  get('house-heading').hidden = isApartmentSection;
+  get('score-method').hidden = !isApartmentSection;
   get('land-heading').hidden = section !== 'houses';
   get('all-listings').textContent = section === 'houses' ? 'Все дома' : 'Все квартиры';
   document.querySelectorAll('[data-section]').forEach(link => {
@@ -2460,10 +2518,11 @@ function sectionFromLocation() {
 }
 
 function render() {
-  const visible = filterAndSort();
+  const scores = state.section === 'apartments' ? apartmentScores(listings) : new Map();
+  const visible = filterAndSort(scores);
   const cityRows = listingsInCity();
   get('listing-menu').hidePopover?.();
-  get('rows').replaceChildren(...visible.map(makeRow));
+  get('rows').replaceChildren(...visible.map(row => makeRow(row, scores.get(row))));
   get('empty').hidden = visible.length > 0;
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + cityRows.length;
   get('restore-listing').hidden = removedListings.size === 0;
@@ -2580,7 +2639,8 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
 }));
 document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.sort;
-  state.direction = state.sort === key ? -state.direction : ratingSlots.includes(key) ? -1 : 1;
+  const descending = key === 'score' || ratingSlots.includes(key);
+  state.direction = state.sort === key ? -state.direction : descending ? -1 : 1;
   state.sort = key;
   render();
 }));
