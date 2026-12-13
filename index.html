@@ -14,7 +14,7 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:var(--blue)}
 :focus-visible{outline:3px solid #4b87ec;outline-offset:3px}
-.frame{max-width:1380px;margin-inline:auto;width:calc(100% - 80px)}
+.frame{width:100%;padding-inline:clamp(12px,2vw,24px)}
 .masthead{background:var(--paper);border-bottom:1px solid var(--line)}
 .mast-inner{height:66px;display:flex;align-items:center;justify-content:space-between}
 .wordmark{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.025em}
@@ -35,7 +35,7 @@ h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.065em;line-height:1.07;marg
 .filters select{height:38px;background:#fff;padding:0 10px;border:1px solid #ccd7e4;border-radius:8px;color:#263852;font-size:.875rem;max-width:100%}
 .filters select{appearance:none;padding-right:29px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 15px) 16px/5px 5px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 10px) 16px/5px 5px no-repeat}
 .table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;text-align:left;min-width:1010px}
+table{width:100%;border-collapse:collapse;text-align:left}
 th{background:#eaf0f9;color:#344660;text-align:left;white-space:nowrap;font-size:.875rem;padding:12px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{padding-left:17px}
 th button{border:0;background:none;padding:0;color:inherit;font-weight:inherit;white-space:nowrap}
@@ -114,7 +114,7 @@ body:has(#gallery[open]){overflow:hidden}
 #strip button{width:80px;height:56px;flex:none;overflow:hidden;padding:0}
 #strip img{width:100%;height:100%;object-fit:cover}
 #strip [aria-current=true]{border:2px solid #9cbcff}
-@media(max-width:800px){.frame{width:calc(100% - 24px)}.overview{padding-top:28px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 12px}}
+@media(max-width:800px){.overview{padding-top:28px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 12px}}
 @media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}#city{grid-column:1/-1}.filters select{width:100%;min-width:0}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
 .overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:12px}
 .overview-heading h1{margin:0}
