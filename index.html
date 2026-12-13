@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
-<title>Недвижимость Суботицы</title>
+<title>Недвижимость Сербии</title>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#142338;background:#f2f5fa;font-size:16px;--line:#dfe6ef;--muted:#516077;--blue:#214c9a;--paper:#fff;--gold:#9a5a00}
 *{box-sizing:border-box}
@@ -32,8 +32,7 @@ h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.065em;line-height:1.07;marg
 .tabs,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tab{border:0;border-radius:8px;padding:9px 12px;background:#fff;color:var(--muted);font-weight:650;font-size:.875rem;white-space:nowrap}
 .tab[aria-pressed=true]{background:#e8effd;color:#1d4489}
-.filters input,.filters select{height:38px;background:#fff;padding:0 10px;border:1px solid #ccd7e4;border-radius:8px;color:#263852;font-size:.875rem;max-width:100%}
-.filters input{width:175px}
+.filters select{height:38px;background:#fff;padding:0 10px;border:1px solid #ccd7e4;border-radius:8px;color:#263852;font-size:.875rem;max-width:100%}
 .filters select{appearance:none;padding-right:29px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 15px) 16px/5px 5px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 10px) 16px/5px 5px no-repeat}
 .table-scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:left;min-width:1010px}
@@ -116,7 +115,7 @@ body:has(#gallery[open]){overflow:hidden}
 #strip img{width:100%;height:100%;object-fit:cover}
 #strip [aria-current=true]{border:2px solid #9cbcff}
 @media(max-width:800px){.frame{width:calc(100% - 24px)}.overview{padding-top:28px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 12px}}
-@media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.filters input{width:100%;grid-column:1/-1}.filters select{width:100%}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
+@media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}#city{grid-column:1/-1}.filters select{width:100%;min-width:0}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
 .overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:12px}
 .overview-heading h1{margin:0}
 .primary-button,.secondary-button{min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:8px;font-weight:650}
@@ -140,7 +139,7 @@ body:has(#gallery[open]){overflow:hidden}
 <body>
 <header class="masthead">
   <div class="frame mast-inner">
-    <span class="wordmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Суботица</span>
+    <span class="wordmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Недвижимость Сербии</span>
     <nav class="property-nav" aria-label="Тип недвижимости">
       <a href="#apartments" data-section="apartments" aria-current="page">Квартиры</a>
       <a href="#houses" data-section="houses">Дома</a>
@@ -150,7 +149,7 @@ body:has(#gallery[open]){overflow:hidden}
 <main class="frame">
   <section class="overview" aria-labelledby="page-title">
     <div class="overview-heading">
-      <h1 id="page-title">Квартиры Суботицы</h1>
+      <h1 id="page-title">Квартиры</h1>
       <button id="add-object" class="primary-button" type="button">Добавить объект</button>
     </div>
     <p id="dataset-note"></p>
@@ -169,7 +168,7 @@ body:has(#gallery[open]){overflow:hidden}
         <button type="button" class="tab" data-view="rated" aria-pressed="false">С оценкой</button>
       </div>
       <div class="filters">
-        <input id="search" type="search" aria-label="Поиск по адресу или району" placeholder="Адрес или район">
+        <select id="city" aria-label="Город"><option value="">Все города</option></select>
         <select id="district" aria-label="Район"><option value="">Все районы</option></select>
         <select id="registration" aria-label="Регистрация">
           <option value="">Любая регистрация</option><option value="yes">Зарегистрировано</option><option value="no">Не зарегистрировано</option><option value="partial">Частично зарегистрировано</option><option value="pending">На оформлении</option><option value="unknown">Не указано</option>
@@ -179,7 +178,7 @@ body:has(#gallery[open]){overflow:hidden}
     <p id="rating-feedback" role="status">Загружаю оценки…</p>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th id="property-heading" scope="col">Квартира</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th></tr></thead>
+      <thead><tr><th id="property-heading" scope="col">Квартира</th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
@@ -1809,6 +1808,151 @@ window.houseListings = [
 ];
 </script>
 <script>
+window.documentApartments = [
+  {
+    "id": "belgrade.etagi.com:12122218",
+    "url": "https://belgrade.etagi.com/realty/12122218/",
+    "city": "Белград",
+    "label": "Profesora Vasića",
+    "place": "",
+    "price": 110000,
+    "area": 68.37,
+    "kind": "4 комнаты",
+    "registration": null,
+    "heating": null,
+    "photos": [
+      "https://cdn.esoft.digital/640480/cluster/ecoobjects26/03/e9/91df73206bbd39613b1af057ebfec007bb9057e9.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/a0/901d82b01490aa8147c1a3a11ccfe94521d902a0.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/71/81472adefe837be73a5914ec90d8376e19669171.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/e7/4e9449f986eb8f8f5bed2685f39840a5a15c76e7.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/fc/cfca7b4b8025f69df83ccf8351a5638b4b0d53fc.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/5d/fe8d84ab33807c88c58904b432ce82b011be875d.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/99/7ccf111b56f76e8db784cdbb8000e2a86409c199.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/1f/6c8eb8846a0cfe59d0037ccde24243dfe0d7c21f.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/1e/7d513d95ebffb1f35784a53ed0f9af9b2cf2151e.avif"
+    ],
+    "ratingUnavailable": true
+  },
+  {
+    "id": "belgrade.etagi.com:12018631",
+    "url": "https://belgrade.etagi.com/realty/12018631/",
+    "city": "Белград",
+    "label": "Leposave Vujošević",
+    "place": "Žarkovo",
+    "price": 110000,
+    "area": 48,
+    "kind": "2 комнаты",
+    "registration": null,
+    "heating": "Norveški, Klima",
+    "photos": [
+      "https://cdn.esoft.digital/640480/cluster/photos/ac/13/01173b963afd38af8430fec18dca86d459ef13ac.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/74/e7/c815146414a73ff681257f736b009ddda8d0e774.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/88/e1/a7691c21f974ebb8806266e9f240491e7428e188.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/a9/07/1da06e1e881ff634f62d1905091545b35e4b07a9.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/d7/c5/eb4342e375b61e3f9286275b536fad7acc8ac5d7.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/8c/81/4c13be8b4ecbbb75d73ca9b8656dfe971c70818c.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/ce/61/8c2610a385d7fc3ac842dda8ebf7c6cbb9f461ce.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/b8/55/9b886711a1627d8d475bc9aa080744826efe55b8.avif",
+      "https://cdn.esoft.digital/320240/cluster/photos/10/25/d57561852969f78b4c1ccf5df841422b90c92510.avif",
+      "https://cdn.esoft.digital/640480/cluster/layouts/7a/a1d677c1d73da938e72e37bc30624f58772cea7a.avif"
+    ],
+    "ratingUnavailable": true
+  },
+  {
+    "id": "belgrade.etagi.com:12064506",
+    "url": "https://belgrade.etagi.com/realty/12064506/",
+    "city": "Белград",
+    "label": "Bulevar Mihajla Pupina",
+    "place": "",
+    "price": 130000,
+    "area": 100,
+    "kind": "Дуплекс, 4 комнаты",
+    "registration": "Delimično uknjiženo",
+    "heating": null,
+    "photos": [
+      "https://cdn.esoft.digital/640480/cluster/ecoobjects26/03/c4/a234d99445d8bc5d61f1a0aa281cab666f99bdc4.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/07/e8/7d99ce9ca2678663852c287e1ad0a939354e35e8.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/10/6e04602f3b34ccf4c45cbe8ec4e4865f30180f10.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/c5/085deb8d3d652dc3e273bb02d2a39aefface3ec5.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/3f/6987131e8687b9f5f6ee01fb282f259ab724c13f.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/07/b8/85e964e82ca71a202dbfd154cf27a7afb20b61b8.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/d0/67db376d8dafeaea1c4df985667a0de2a40518d0.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/d0/100c080efb2d608693be7c88a41896c791a867d0.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/07/c6/51b8586ad2328bca5d19e0ad6c073204675136c6.avif",
+      "https://cdn.esoft.digital/320240/cluster/ecoobjects26/03/f3/ec2e67966edc64c64dddc2350d2e647f14f0c2f3.avif"
+    ],
+    "ratingUnavailable": true
+  },
+  {
+    "id": "cityexpert.rs:66447",
+    "url": "https://cityexpert.rs/ru/properties-for-sale/novi-sad/66447/10-room-apartment-vladike-platona-novi-sad",
+    "city": "Нови-Сад",
+    "label": "Vladike Platona",
+    "place": "Stari grad (Centar)",
+    "price": 99900,
+    "area": 37,
+    "kind": "1 комната",
+    "registration": null,
+    "heating": "Centralno",
+    "photos": [
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0059_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0063_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0062_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0055_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0058_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0056_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0057_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0054_-_20250826.jpg",
+      "https://img.cityexpert.rs/properties/1920x/66000/66447/slike/cityexpert.rs_-_nekretnina_id_-_66447_-_0065_-_20250826.jpg"
+    ],
+    "ratingUnavailable": true
+  },
+  {
+    "id": "nekretnine.rs:1060339",
+    "url": "https://www.nekretnine.rs/oglasi/1060339/",
+    "city": "Белград",
+    "label": "Ugrinovački put",
+    "place": "Altina",
+    "price": 85000,
+    "area": 40,
+    "kind": "1 комната",
+    "registration": "U procesu uknjižavanja",
+    "heating": "Индивидуальное",
+    "photos": [
+      "https://pic.nekretnine.rs/image/13068087/m-c.jpg",
+      "https://pic.nekretnine.rs/image/13068117/m-c.jpg",
+      "https://pic.nekretnine.rs/image/13068141/m-c.jpg",
+      "https://pic.nekretnine.rs/image/13068169/m-c.jpg",
+      "https://pic.nekretnine.rs/image/13068191/m-c.jpg",
+      "https://pic.nekretnine.rs/image/13068221/m-c.jpg",
+      "https://pic.nekretnine.rs/image/13068249/m-c.jpg"
+    ],
+    "ratingUnavailable": true
+  },
+  {
+    "id": "nekretnine.rs:1603819",
+    "url": "https://www.nekretnine.rs/oglasi/1603819/",
+    "city": "Белград",
+    "label": "Ratka Pavlovića Ćićka",
+    "place": "Kaluđerica",
+    "price": 53290,
+    "area": 63,
+    "kind": "3 комнаты",
+    "registration": null,
+    "heating": "Struja",
+    "photos": [
+      "https://pic.nekretnine.rs/image/20021929/m-c.jpg",
+      "https://pic.nekretnine.rs/image/20021937/m-c.jpg",
+      "https://pic.nekretnine.rs/image/20021939/m-c.jpg",
+      "https://pic.nekretnine.rs/image/20021943/m-c.jpg",
+      "https://pic.nekretnine.rs/image/20021947/m-c.jpg",
+      "https://pic.nekretnine.rs/image/20021963/m-c.jpg"
+    ],
+    "ratingUnavailable": true
+  }
+];
+</script>
+<script>
 'use strict';
 
 const get = id => document.getElementById(id);
@@ -1818,6 +1962,18 @@ const euro = value => Number.isFinite(value) ? whole.format(value) + ' €' : '�
 const statusLabels = { yes: 'Зарегистрировано', no: 'Не зарегистрировано', partial: 'Частично зарегистрировано', pending: 'На оформлении', unknown: 'Не указано' };
 const heatingLabels = { Centralno: 'Центральное', Gas: 'Газ', Struja: 'Электричество', Etažno: 'Индивидуальное', Podno: 'Тёплый пол', Klima: 'Кондиционер', TA: 'Теплоаккумулятор', 'TA peć': 'Теплоаккумулятор', 'Toplotna pumpa': 'Тепловой насос', Pelet: 'Пеллеты', Norveški: 'Электроконвекторы', 'Kaljeva peć': 'Изразцовая печь', 'Čvrsto gorivo': 'Твёрдое топливо' };
 const districtLabels = { 'centar-1':'Centar 1', 'centar-2':'Centar 2', 'centar-3':'Centar 3', radijalac:'Radijalac', prozivka:'Prozivka', kertvaros:'Kertvaroš', 'novo-selo':'Novo Selo', 'bajski-put':'Bajski Put', 'novi-grad':'Novi Grad', 'dudova-suma':'Dudova šuma', aleksandrovo:'Aleksandrovo', gat:'Gat', palic:'Palić' };
+const cityLabels = {
+  subotica: 'Суботица', суботица: 'Суботица', субботица: 'Суботица',
+  beograd: 'Белград', belgrade: 'Белград', белград: 'Белград', zemun: 'Белград', земун: 'Белград',
+  'novi-sad': 'Нови-Сад', 'нови-сад': 'Нови-Сад',
+  pancevo: 'Панчево', панчево: 'Панчево', zrenjanin: 'Зренянин', nis: 'Ниш',
+  kragujevac: 'Крагуевац', kraljevo: 'Кралево', sombor: 'Сомбор', indjija: 'Инджия',
+  'backa-palanka': 'Бачка-Паланка', celarevo: 'Челарево', palic: 'Палич', bajmok: 'Баймок'
+};
+const noCity = 'Город не указан';
+const importedDistricts = {
+  '4zida.rs:6afa23568940183ad407a930': 'Centar 2'
+};
 const typeLabels = { Jednosoban:'1 комната', Jednoiposoban:'1,5 комнаты', Dvosoban:'2 комнаты', Dvoiposoban:'2,5 комнаты', Trosoban:'3 комнаты', Troiposoban:'3,5 комнаты', Četvorosoban:'4 комнаты' };
 const apiOrigin = 'https://subotica-ratings.fteeee50971.chatgpt.site';
 const ratingsUrl = apiOrigin + '/ratings/slots';
@@ -1835,15 +1991,44 @@ let currentPhoto = 0;
 let focusBeforeGallery;
 let touchStart;
 
-function normalize(row, order) {
+function locationKey(value) {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+    .replace(/[^a-zа-я0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function cityFromListing(row, url, district, defaultCity) {
+  if (row.city) return cityName(locationKey(row.city)) || row.city;
+  const host = url.hostname.replace(/^www\./, '');
+  const place = locationKey(district);
+  if (['palic', 'bajmok', 'celarevo'].includes(place)) return cityLabels[place];
+  if (host === 'subotica.com') return cityLabels.subotica;
+  if (host === 'belgrade.etagi.com') return cityLabels.beograd;
+  if (host === '4zida.rs') {
+    const slug = url.pathname.split('/')[2];
+    const parent = slug?.match(/-(?:(?:gradske|okolne)-lokacije|opstina)-(.+)$/i)?.[1];
+    if (parent) return cityName(parent) || parent.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+  }
+  const location = '-' + locationKey([url.pathname, row.place, row.label, row.title].filter(Boolean).join(' ')) + '-';
+  const match = Object.keys(cityLabels).find(key => location.includes('-' + key + '-'));
+  return match ? cityLabels[match] : defaultCity || noCity;
+}
+
+function cityName(key) {
+  return Object.hasOwn(cityLabels, key) ? cityLabels[key] : null;
+}
+
+function normalize(row, order, defaultCity) {
   const url = new URL(row.url);
   const heading = [row.title, row.tabTitle].find(value => value && /€|евро/i.test(value)) || '';
   const amount = heading.match(/(\d[\d.\u00a0 ]*)\s*(?:€|евро)/i) || heading.match(/€\s*([\d.\u00a0 ]+)/);
   const size = heading.match(/(\d+(?:[,.]\d+)?)\s*м?m?²/u) || heading.match(/(\d+(?:[,.]\d+)?)\s*(?:m2|м2)/iu);
   const price = row.price ?? (amount ? Number(amount[1].replace(/[^\d]/g, '')) : null);
   const area = row.area ?? (size ? Number(size[1].replace(',', '.')) : null);
-  const districtSlug = url.pathname.split('/')[2]?.split(/-(?:gradske|okolne)-lokacije/)[0];
-  const district = row.place || districtLabels[districtSlug] || districtSlug?.replaceAll('-', ' ') || '—';
+  const districtSlug = url.hostname.endsWith('4zida.rs') ?
+    url.pathname.split('/')[2]?.split(/-(?:gradske-lokacije|okolne-lokacije|opstina)-/)[0] : null;
+  const location = importedDistricts[row.id] || row.place || districtLabels[districtSlug] || districtSlug?.replaceAll('-', ' ') || '—';
+  const city = cityFromListing(row, url, location, defaultCity);
+  const district = cityName(locationKey(location)) === city ? '—' : location;
   const street = row.label || heading.match(/na prodaju,\s*(.*?),\s*[\d.\s]+€/i)?.[1]
     || heading.match(/квартир[аы](?: с мансардой)?[, ]+(.+?),\s*(?:€\s*)?[\d .]+(?:\s*(?:€|евро)|,)/i)?.[1] || district;
   const type = url.pathname.split('/')[3]?.split('-')[0];
@@ -1856,14 +2041,21 @@ function normalize(row, order) {
     'u procesu uknjižavanja': 'pending'
   }[sourceStatus] || 'unknown';
   const heating = row.heating?.split(/,\s*/).map(item => heatingLabels[item] || item).join(', ') || '';
-  return { url: url.href, id: row.id || url.pathname.split('/').at(-1), title: street, district, kind, price, area, alternate: row.alternate,
+  return { url: url.href, id: row.id || url.pathname.split('/').at(-1), title: street, city, district, kind, price, area, alternate: row.alternate,
     unit: price > 0 && area > 0 ? price / area : null, land: row.land, landNote: row.landNote, heating, registration,
-    photos: [...new Set(row.photos || [])], order, source: url.hostname.replace(/^www\./, '') };
+    photos: [...new Set(row.photos || [])], order, source: url.hostname.replace(/^www\./, ''), ratingUnavailable: row.ratingUnavailable };
 }
 
 const sections = {
-  apartments: { rows: (window.apartmentListings || []).map(normalize), title: 'Квартиры Суботицы', singular: 'Квартира' },
-  houses: { rows: (window.houseListings || []).map(normalize), title: 'Дома Суботицы и окрестностей', singular: 'Дом' }
+  apartments: {
+    rows: [
+      ...window.documentApartments.map((row, order) => normalize(row, order - window.documentApartments.length)),
+      ...(window.apartmentListings || []).map((row, order) => normalize(row, order, 'Суботица'))
+    ],
+    title: 'Квартиры',
+    singular: 'Квартира'
+  },
+  houses: { rows: (window.houseListings || []).map((row, order) => normalize(row, order, 'Суботица')), title: 'Дома', singular: 'Дом' }
 };
 let listings = sections.apartments.rows;
 const byId = new Map([...sections.apartments.rows, ...sections.houses.rows].map(row => [row.id, row]));
@@ -1887,9 +2079,9 @@ async function refreshListings() {
     const response = await fetch(listingsUrl, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     if (!response.ok) return;
     const { listings: imported } = await response.json();
-      let changed = false;
+    let changed = false;
     for (const row of imported) {
-      if (appendImported(row) && row.section === state.section) changed = true;
+      if (appendImported(row)) changed = true;
     }
     if (changed) {
       renderSummary();
@@ -2037,7 +2229,7 @@ function makeRow(row) {
   first.append(apartment);
   const status = node('td');
   status.append(node('span', statusLabels[row.registration], 'status ' + row.registration));
-  tr.append(first, node('td', row.district), node('td', euro(row.price), 'num price'),
+  tr.append(first, node('td', row.city), node('td', row.district), node('td', euro(row.price), 'num price'),
     node('td', row.area ? decimal.format(row.area) + ' м²' : '—', 'num'));
   if (state.section === 'houses') {
     const land = node('td', undefined, 'land-cell');
@@ -2051,6 +2243,13 @@ function makeRow(row) {
 }
 function makeRatingCell(row, slot) {
   const cell = node('td', undefined, 'rating-cell');
+  if (row.ratingUnavailable) {
+    const status = node('span', '—', 'subtle');
+    status.setAttribute('aria-label', 'Общая оценка ' + slot + ' для этого объявления недоступна');
+    status.title = 'Общие оценки для этого объявления недоступны';
+    cell.append(status);
+    return cell;
+  }
   const stars = node('div', undefined, 'stars');
   const selected = rating(row.id, slot);
   stars.setAttribute('role', 'group');
@@ -2071,15 +2270,18 @@ function makeRatingCell(row, slot) {
   return cell;
 }
 
+function listingsInCity() {
+  const city = get('city').value;
+  return city ? listings.filter(row => row.city === city) : listings;
+}
+
 function filterAndSort() {
-  const search = get('search').value.trim().toLowerCase();
   const district = get('district').value;
   const registration = get('registration').value;
   const slot = ratingSlots.includes(state.sort) ? state.sort : null;
-  return listings.filter(row => (!district || district === row.district) &&
+  return listingsInCity().filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
-    (state.view === 'all' || isRated(row)) &&
-    (!search || (row.title + ' ' + row.district).toLowerCase().includes(search)))
+    (state.view === 'all' || isRated(row)))
     .sort((a, b) => {
       const first = slot ? rating(a.id, slot) || null : a[state.sort];
       const second = slot ? rating(b.id, slot) || null : b[state.sort];
@@ -2106,19 +2308,25 @@ function openSection(section) {
     else link.removeAttribute('aria-current');
   });
   get('catalog-feedback').textContent = '';
-  for (const id of ['search', 'district', 'registration']) get(id).value = '';
+  for (const id of ['district', 'registration']) get(id).value = '';
   renderSummary();
   render();
 }
 
 function renderSummary() {
   get('dataset-note').textContent = 'Нажми на фото, чтобы открыть галерею объявления.';
-  get('total').textContent = listings.length;
-  get('median').textContent = euro(median(listings.map(row => row.price)));
-  get('median-unit').textContent = euroUnit(median(listings.map(row => row.unit)));
+  const city = get('city');
+  const selectedCity = city.value;
+  const cities = [...new Set([...byId.values()].map(row => row.city))].sort((a, b) => a.localeCompare(b, 'ru'));
+  city.replaceChildren(new Option('Все города', ''), ...cities.map(value => new Option(value, value)));
+  city.value = cities.includes(selectedCity) ? selectedCity : '';
+  const cityRows = listingsInCity();
+  get('total').textContent = cityRows.length;
+  get('median').textContent = euro(median(cityRows.map(row => row.price)));
+  get('median-unit').textContent = euroUnit(median(cityRows.map(row => row.unit)));
   const district = get('district');
   const selected = district.value;
-  const districts = [...new Set(listings.map(row => row.district))].sort();
+  const districts = [...new Set(cityRows.map(row => row.district).filter(value => value !== '—'))].sort();
   district.replaceChildren(new Option('Все районы', ''), ...districts.map(value => new Option(value, value)));
   district.value = districts.includes(selected) ? selected : '';
 }
@@ -2129,10 +2337,11 @@ function sectionFromLocation() {
 
 function render() {
   const visible = filterAndSort();
+  const cityRows = listingsInCity();
   get('rows').replaceChildren(...visible.map(makeRow));
   get('empty').hidden = visible.length > 0;
-  get('shown').textContent = 'Показано ' + visible.length + ' из ' + listings.length;
-  get('rated-count').textContent = listings.filter(isRated).length;
+  get('shown').textContent = 'Показано ' + visible.length + ' из ' + cityRows.length;
+  get('rated-count').textContent = cityRows.filter(isRated).length;
   document.querySelectorAll('[data-view]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
   document.querySelectorAll('[data-sort]').forEach(button => {
@@ -2209,6 +2418,8 @@ get('import-form').addEventListener('submit', async event => {
       return;
     }
     appendImported(data.listing);
+    const city = get('city');
+    if (city.value && city.value !== byId.get(data.listing.id)?.city) city.value = '';
     openSection(importSection);
     importDialog.close();
     get('catalog-feedback').textContent = importSection === 'houses' ? 'Дом добавлен.' : 'Квартира добавлена.';
@@ -2225,12 +2436,17 @@ window.addEventListener('hashchange', () => {
   if (section !== state.section) openSection(section);
 });
 for (const id of ['district', 'registration']) get(id).addEventListener('change', render);
-get('search').addEventListener('input', render);
-get('reset').addEventListener('click', () => {
-  for (const id of ['search', 'district', 'registration']) get(id).value = '';
-  state.view = 'all';
+get('city').addEventListener('change', () => {
+  get('district').value = '';
+  renderSummary();
   render();
-  get('search').focus();
+});
+get('reset').addEventListener('click', () => {
+  for (const id of ['city', 'district', 'registration']) get(id).value = '';
+  state.view = 'all';
+  renderSummary();
+  render();
+  get('city').focus();
 });
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
   state.view = button.dataset.view;
