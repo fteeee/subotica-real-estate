@@ -191,7 +191,7 @@ body:has(#gallery[open]){overflow:hidden}
       </div>
     </div>
     <p id="rating-feedback" role="status">Загружаю оценки…</p>
-    <details id="score-method" class="score-method">
+    <details id="score-method" class="score-method" hidden>
       <summary>Как считается балл квартиры</summary>
       <ul>
         <li>Оценки S и M дают до 30 баллов каждая. Одна звезда даёт 0 баллов, пять звёзд дают 30. Пока оценки нет, учитываются нейтральные 15 баллов.</li>
@@ -2334,11 +2334,7 @@ function scoreApartment(row, cityMedian) {
     : 5;
   const registration = { yes: 10, partial: 4, pending: 3, unknown: 2, no: 0 }[row.registration] ?? 2;
   const unit = cityMedian > 0 && row.unit > 0 ? 5 * clamp(0.5 + (1 - row.unit / cityMedian) / 0.6) : 2.5;
-  return {
-    total: Math.round(scoreS + scoreM + price + area + registration + unit),
-    parts: [['S', scoreS, 30], ['M', scoreM, 30], ['Цена', price, 15], ['Площадь', area, 10],
-      ['Регистрация', registration, 10], ['Цена за м²', unit, 5]]
-  };
+  return Math.round(scoreS + scoreM + price + area + registration + unit);
 }
 
 function node(tag, text, className) {
@@ -2388,10 +2384,9 @@ function makeRow(row, score) {
     info.append(' · ', alternate);
   }
   meta.append(link, info);
-  if (score) {
-    const badge = node('span', score.total + ' / 100', 'listing-score');
-    badge.setAttribute('aria-label', 'Балл квартиры ' + score.total + ' из 100');
-    badge.title = score.parts.map(([label, value, max]) => label + ' — ' + decimal.format(value) + ' / ' + max).join('\n');
+  if (score !== undefined) {
+    const badge = node('span', score + ' / 100', 'listing-score');
+    badge.setAttribute('aria-label', 'Балл квартиры ' + score + ' из 100');
     meta.append(badge);
   }
   const actions = node('button', '⋮', 'listing-actions');
@@ -2456,7 +2451,7 @@ function filterAndSort(scores) {
   const district = get('district').value;
   const registration = get('registration').value;
   const slot = ratingSlots.includes(state.sort) ? state.sort : null;
-  const sortValue = row => state.sort === 'score' ? scores.get(row)?.total : slot ? rating(row.id, slot) || null : row[state.sort];
+  const sortValue = row => state.sort === 'score' ? scores.get(row) : slot ? rating(row.id, slot) || null : row[state.sort];
   return listingsInCity().filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
     (state.view === 'all' || isRated(row)))
@@ -2482,7 +2477,6 @@ function openSection(section) {
   get('sort-score').hidden = !isApartmentSection;
   get('house-heading').textContent = singular;
   get('house-heading').hidden = isApartmentSection;
-  get('score-method').hidden = !isApartmentSection;
   get('land-heading').hidden = section !== 'houses';
   get('all-listings').textContent = section === 'houses' ? 'Все дома' : 'Все квартиры';
   document.querySelectorAll('[data-section]').forEach(link => {
