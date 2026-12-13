@@ -50,6 +50,16 @@ tbody tr:hover{background:#f7faff}
 .property-nav{display:flex;gap:4px}
 .property-nav a{border-radius:8px;padding:8px 12px;color:var(--muted);font-weight:650;text-decoration:none}
 .property-nav a:hover,.property-nav a[aria-current=page]{background:#e8effd;color:#1d4489}
+.rating-toolbar{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:0 16px 12px}
+#rating-profile{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.875rem}
+#rating-profile input{width:12em;min-width:0;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 8px;font:inherit}
+#rating-profile button{padding:6px 10px;border:0;border-radius:7px;background:#e8effd;color:#1d4489;font:inherit;font-weight:650}
+#rating-feedback{margin:0;font-size:.875rem;color:var(--muted)}
+.shared-rating{margin-bottom:4px;font-size:.875rem;color:#1d4489}
+.shared-rating summary{cursor:pointer;white-space:nowrap}
+.votes{padding-left:18px;margin:4px 0;color:#142338}
+.votes li{overflow-wrap:anywhere}
+.local-rating{display:block;margin-top:4px;color:var(--muted);font-size:.8rem}
 .land-cell small{display:block;min-width:100px;max-width:170px;margin-top:3px;color:var(--muted);font-size:.8rem}
 .status.partial{background:#fff0d7;color:#764603}
 .listing-link{display:block}
@@ -136,7 +146,7 @@ body:has(#gallery[open]){overflow:hidden}
       <div><dt>Предложений</dt><dd id="total">—</dd></div>
       <div><dt>Медианная цена</dt><dd id="median">—</dd></div>
       <div><dt>Медиана за м²</dt><dd id="median-unit">—</dd></div>
-      <div><dt>С твоей оценкой</dt><dd id="rated-count">0</dd></div>
+      <div><dt>С общими оценками</dt><dd id="rated-count">0</dd></div>
     </dl>
   </section>
   <section class="workspace" aria-label="Сравнение недвижимости">
@@ -153,13 +163,21 @@ body:has(#gallery[open]){overflow:hidden}
         </select>
       </div>
     </div>
+    <div class="rating-toolbar">
+      <form id="rating-profile">
+        <label for="rating-name">Имя для оценок</label>
+        <input id="rating-name" name="rating-name" maxlength="32" required placeholder="Имя или псевдоним">
+        <button type="submit">Сохранить имя</button>
+      </form>
+      <p id="rating-feedback" role="status">Загружаю общие оценки…</p>
+    </div>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
       <thead><tr><th id="property-heading" scope="col">Квартира</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th scope="col"><button data-sort="rating">Приоритет <span></span></button></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
-    <footer><span id="shown" aria-live="polite"></span><span>Регистрация указана по объявлению. Оценки сохраняются в этом браузере.</span></footer>
+    <footer><span id="shown" aria-live="polite"></span><span>Регистрация указана по объявлению. Оценки с именем видны всем посетителям сайта.</span></footer>
   </section>
 </main>
 <dialog id="gallery" aria-labelledby="gallery-title">
@@ -1783,9 +1801,21 @@ const statusLabels = { yes: 'Зарегистрировано', no: 'Не зар
 const heatingLabels = { Centralno: 'Центральное', Gas: 'Газ', Struja: 'Электричество', Etažno: 'Индивидуальное', Podno: 'Тёплый пол', Klima: 'Кондиционер', TA: 'Теплоаккумулятор', 'TA peć': 'Теплоаккумулятор', 'Toplotna pumpa': 'Тепловой насос', Pelet: 'Пеллеты', Norveški: 'Электроконвекторы', 'Kaljeva peć': 'Изразцовая печь', 'Čvrsto gorivo': 'Твёрдое топливо' };
 const districtLabels = { 'centar-1':'Centar 1', 'centar-2':'Centar 2', 'centar-3':'Centar 3', radijalac:'Radijalac', prozivka:'Prozivka', kertvaros:'Kertvaroš', 'novo-selo':'Novo Selo', 'bajski-put':'Bajski Put', 'novi-grad':'Novi Grad', 'dudova-suma':'Dudova šuma', aleksandrovo:'Aleksandrovo', gat:'Gat', palic:'Palić' };
 const typeLabels = { Jednosoban:'1 комната', Jednoiposoban:'1,5 комнаты', Dvosoban:'2 комнаты', Dvoiposoban:'2,5 комнаты', Trosoban:'3 комнаты', Troiposoban:'3,5 комнаты', Četvorosoban:'4 комнаты' };
-const storageKey = 'subotica-priorities-v1';
-let ratings = {};
-try { ratings = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+const ratingsUrl = 'https://subotica-ratings.fteeee50971.chatgpt.site/ratings';
+const profileKey = 'subotica-rating-profile-v1';
+const sharedRatings = new Map();
+const pendingRatings = new Set();
+let localRatings = {};
+let profile = { name: '', key: '' };
+try {
+  localRatings = JSON.parse(localStorage.getItem('subotica-priorities-v1') || '{}') || {};
+  profile = JSON.parse(localStorage.getItem(profileKey) || 'null') || profile;
+} catch {}
+let ownVoter = '';
+let ratingVersion = 0;
+let ratingsReady = false;
+let ratingSnapshot = '';
+let pendingFirstRating;
 const state = { section: 'apartments', view: 'all', sort: 'order', direction: 1 };
 const gallery = get('gallery');
 let currentListing = null;
@@ -1826,7 +1856,97 @@ const sections = {
 let listings = sections.apartments.rows;
 const byId = new Map([...sections.apartments.rows, ...sections.houses.rows].map(row => [row.id, row]));
 const euroUnit = value => Number.isFinite(value) ? whole.format(value) + ' €/м²' : '—';
-const rating = row => Math.max(0, Math.min(5, Number(ratings[row.id]) || 0));
+const ratingsFor = row => sharedRatings.get(row.id) || [];
+const rating = row => ratingsFor(row).find(entry => entry.voter === ownVoter)?.stars || 0;
+const averageRating = row => {
+  const entries = ratingsFor(row);
+  return entries.length ? entries.reduce((sum, entry) => sum + entry.stars, 0) / entries.length : null;
+};
+
+function hex(bytes) {
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function identifyVoter() {
+  if (!profile.key) return;
+  const bytes = new TextEncoder().encode(profile.key);
+  ownVoter = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
+}
+
+function ratingFeedback(text = 'Выбери звёзды рядом с объявлением, чтобы поделиться оценкой.') {
+  get('rating-feedback').textContent = text;
+}
+
+function replaceRatings(entries) {
+  sharedRatings.clear();
+  for (const entry of entries) {
+    const group = sharedRatings.get(entry.listingId) || [];
+    group.push(entry);
+    sharedRatings.set(entry.listingId, group);
+  }
+}
+
+async function refreshRatings() {
+  const version = ratingVersion;
+  try {
+    const response = await fetch(ratingsUrl, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Ratings unavailable');
+    const { ratings: entries } = await response.json();
+    if (version !== ratingVersion || pendingRatings.size) return;
+    const nextSnapshot = JSON.stringify(entries);
+    if (!ratingsReady || ratingSnapshot !== nextSnapshot) {
+      replaceRatings(entries);
+      ratingSnapshot = nextSnapshot;
+      const wasReady = ratingsReady;
+      ratingsReady = true;
+      render();
+      if (!wasReady) ratingFeedback();
+    }
+  } catch {
+    if (!ratingsReady) ratingFeedback('Общие оценки пока недоступны. Попробуй обновить страницу.');
+  }
+}
+
+async function saveRating(id, value) {
+  if (pendingRatings.has(id)) return;
+  if (!ratingsReady) {
+    ratingFeedback('Не удалось загрузить общие оценки. Попробуй ещё раз.');
+    await refreshRatings();
+    if (!ratingsReady) return;
+  }
+  if (!profile.name) {
+    pendingFirstRating = { id, value };
+    ratingFeedback('Укажи имя или псевдоним. Он будет виден рядом с оценкой.');
+    get('rating-name').focus();
+    return;
+  }
+
+  const row = byId.get(id);
+  const stars = value === rating(row) ? 0 : value;
+  pendingRatings.add(id);
+  ratingVersion += 1;
+  ratingFeedback('Сохраняю оценку…');
+  try {
+    const response = await fetch(ratingsUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ listingId: id, key: profile.key, name: profile.name, stars })
+    });
+    if (!response.ok) throw new Error('Rating not saved');
+    const entry = await response.json();
+    const others = ratingsFor(row).filter(current => current.voter !== ownVoter);
+    if (entry.stars) others.push(entry);
+    sharedRatings.set(id, others);
+    ratingSnapshot = '';
+    ratingFeedback(stars ? 'Оценка опубликована и видна всем.' : 'Оценка снята.');
+  } catch {
+    ratingFeedback('Оценка не сохранилась. Попробуй ещё раз.');
+  } finally {
+    pendingRatings.delete(id);
+    ratingVersion += 1;
+    render();
+  }
+}
 
 function median(values) {
   const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
@@ -1886,6 +2006,19 @@ function makeRow(row) {
   const status = node('td');
   status.append(node('span', statusLabels[row.registration], 'status ' + row.registration));
   const priority = node('td');
+  const entries = ratingsFor(row);
+  const average = averageRating(row);
+  if (entries.length) {
+    const summary = node('details', undefined, 'shared-rating');
+    const label = decimal.format(Math.round(average * 10) / 10) + ' из 5 · ' + entries.length;
+    summary.append(node('summary', label));
+    const votes = node('ul', undefined, 'votes');
+    for (const entry of entries) {
+      votes.append(node('li', entry.name + ' · ' + entry.stars + '/5'));
+    }
+    summary.append(votes);
+    priority.append(summary);
+  }
   const stars = node('div', undefined, 'stars');
   stars.setAttribute('role', 'group');
   stars.setAttribute('aria-label', 'Оценка — ' + row.title);
@@ -1901,6 +2034,9 @@ function makeRow(row) {
     stars.append(button);
   }
   priority.append(stars);
+  if (!rating(row) && Number(localRatings[row.id]) > 0) {
+    priority.append(node('small', 'Личная оценка на этом устройстве ' + localRatings[row.id] + '/5', 'local-rating'));
+  }
   tr.append(first, node('td', row.district), node('td', euro(row.price), 'num price'),
     node('td', row.area ? decimal.format(row.area) + ' м²' : '—', 'num'));
   if (state.section === 'houses') {
@@ -1919,11 +2055,11 @@ function filterAndSort() {
   const registration = get('registration').value;
   return listings.filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
-    (state.view === 'all' || rating(row) > 0) &&
+    (state.view === 'all' || ratingsFor(row).length > 0) &&
     (!search || (row.title + ' ' + row.district).toLowerCase().includes(search)))
     .sort((a, b) => {
-      const first = state.sort === 'rating' ? rating(a) : a[state.sort];
-      const second = state.sort === 'rating' ? rating(b) : b[state.sort];
+      const first = state.sort === 'rating' ? averageRating(a) : a[state.sort];
+      const second = state.sort === 'rating' ? averageRating(b) : b[state.sort];
       if (first == null) return second == null ? a.order - b.order : 1;
       if (second == null) return -1;
       return (first - second) * state.direction || a.order - b.order;
@@ -1968,7 +2104,7 @@ function render() {
   get('rows').replaceChildren(...visible.map(makeRow));
   get('empty').hidden = visible.length > 0;
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + listings.length;
-  get('rated-count').textContent = listings.filter(row => rating(row)).length;
+  get('rated-count').textContent = listings.filter(row => ratingsFor(row).length).length;
   document.querySelectorAll('[data-view]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
   document.querySelectorAll('[data-sort]').forEach(button => {
@@ -2036,19 +2172,38 @@ document.querySelectorAll('[data-sort]').forEach(button => button.addEventListen
   state.sort = key;
   render();
 }));
-get('rows').addEventListener('click', event => {
+get('rows').addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.gallery) openGallery(byId.get(button.dataset.gallery), button);
   if (button.dataset.rate) {
-    const row = byId.get(button.dataset.rate);
+    const id = button.dataset.rate;
     const value = Number(button.dataset.value);
-    if (value === rating(row)) delete ratings[row.id];
-    else ratings[row.id] = value;
-    try { localStorage.setItem(storageKey, JSON.stringify(ratings)); } catch {}
-    render();
-    const nextFocus = document.querySelector('[data-rate="' + row.id + '"][data-value="' + value + '"]');
-    (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
+    await saveRating(id, value);
+    if (document.activeElement === document.body) {
+      const nextFocus = document.querySelector('[data-rate="' + id + '"][data-value="' + value + '"]');
+      (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
+    }
+  }
+});
+get('rating-name').value = profile.name || '';
+get('rating-profile').addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = get('rating-name').value.trim();
+  if (!name) return;
+  const key = profile.key || hex(crypto.getRandomValues(new Uint8Array(16)));
+  try {
+    localStorage.setItem(profileKey, JSON.stringify({ name, key }));
+    profile = { name, key };
+    await identifyVoter();
+    ratingFeedback();
+    if (pendingFirstRating) {
+      const { id, value } = pendingFirstRating;
+      pendingFirstRating = undefined;
+      await saveRating(id, value);
+    }
+  } catch {
+    ratingFeedback('Браузер не сохраняет профиль. Разреши хранение данных сайта, чтобы ставить и менять оценки.');
   }
 });
 get('hero').referrerPolicy = 'no-referrer';
@@ -2076,5 +2231,8 @@ get('stage').addEventListener('touchend', event => {
   touchStart = undefined;
 }, { passive: true });
 openSection(sectionFromLocation());
+identifyVoter().catch(() => {}).then(refreshRatings);
+window.setInterval(() => { if (!document.hidden) refreshRatings(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshRatings(); });
 </script>
 </body></html>
