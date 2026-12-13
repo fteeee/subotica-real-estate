@@ -1,0 +1,2080 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Недвижимость Суботицы</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#142338;background:#f2f5fa;font-size:16px;--line:#dfe6ef;--muted:#516077;--blue:#214c9a;--paper:#fff;--gold:#9a5a00}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid #4b87ec;outline-offset:3px}
+.frame{max-width:1380px;margin-inline:auto;width:calc(100% - 80px)}
+.masthead{background:var(--paper);border-bottom:1px solid var(--line)}
+.mast-inner{height:66px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.025em}
+.wordmark svg{color:var(--blue)}
+.subtle{color:var(--muted);font-size:.875rem}
+.overview{padding:40px 0 28px}
+h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.065em;line-height:1.07;margin:0 0 12px;font-weight:760}
+.overview p{color:var(--muted);margin:0 0 25px;line-height:1.45}
+.metrics{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metrics div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 17px}
+.metrics dt{font-size:.875rem;color:var(--muted);margin-bottom:5px}
+.metrics dd{font-size:clamp(1rem,2.25vw,1.65rem);margin:0;font-weight:730;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.workspace{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:36px;box-shadow:0 8px 32px #20344b0a}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 17px}
+.tabs,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tab{border:0;border-radius:8px;padding:9px 12px;background:#fff;color:var(--muted);font-weight:650;font-size:.875rem;white-space:nowrap}
+.tab[aria-pressed=true]{background:#e8effd;color:#1d4489}
+.filters input,.filters select{height:38px;background:#fff;padding:0 10px;border:1px solid #ccd7e4;border-radius:8px;color:#263852;font-size:.875rem;max-width:100%}
+.filters input{width:175px}
+.filters select{appearance:none;padding-right:29px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 15px) 16px/5px 5px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 10px) 16px/5px 5px no-repeat}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;min-width:1010px}
+th{background:#eaf0f9;color:#344660;text-align:left;white-space:nowrap;font-size:.875rem;padding:12px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{padding-left:17px}
+th button{border:0;background:none;padding:0;color:inherit;font-weight:inherit;white-space:nowrap}
+th button span{margin-left:4px;color:#53729e}
+th[aria-sort]{color:#163d83}
+td{border-bottom:1px solid #e7edf4;padding:12px;font-size:.9rem;line-height:1.3}
+tbody tr:hover{background:#f7faff}
+.apartment{display:flex;align-items:center;gap:12px;min-width:205px}
+.apartment a{font-weight:720;text-decoration:none;color:#172a45}
+.apartment a:hover,.apartment a:focus-visible{text-decoration:underline;color:var(--blue)}
+.apartment small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.property-nav{display:flex;gap:4px}
+.property-nav a{border-radius:8px;padding:8px 12px;color:var(--muted);font-weight:650;text-decoration:none}
+.property-nav a:hover,.property-nav a[aria-current=page]{background:#e8effd;color:#1d4489}
+.land-cell small{display:block;min-width:100px;max-width:170px;margin-top:3px;color:var(--muted);font-size:.8rem}
+.status.partial{background:#fff0d7;color:#764603}
+.listing-link{display:block}
+.listing-title,.listing-action{display:block}
+.listing-action{color:var(--blue);font-size:.875rem;text-decoration:underline;text-underline-offset:2px;margin-top:4px}
+.preview{position:relative;border:0;padding:0;flex:none;width:100px;height:66px;border-radius:8px;background:#e6edf5;overflow:hidden;color:#415573;display:grid;place-items:center;font-size:.75rem}
+.preview img{width:100%;height:100%;object-fit:cover}
+.preview span{position:absolute;bottom:4px;right:4px;background:#091421da;color:white;border-radius:4px;padding:2px 5px;line-height:1.15}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.price{font-weight:750}
+.unit{color:#35567d}
+.status{display:inline-block;border-radius:6px;padding:4px 7px;font-size:.81rem;line-height:1.25;background:#edf1f6;color:#40536b}
+.status.yes{background:#e0f4eb;color:#14583f}
+.status.no,.status.pending{background:#fff0d7;color:#764603}
+.stars{display:flex;white-space:nowrap}
+.stars button{background:none;border:0;color:#596d86;padding:3px;font-size:1.25rem;line-height:1}
+.stars button.on,.stars button:hover{color:var(--gold)}
+.stars button:focus-visible{z-index:1}
+footer{display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap;padding:14px 17px;font-size:.8125rem;color:var(--muted)}
+#empty{padding:30px 16px;text-align:center}
+#reset{background:none;border:0;text-decoration:underline;color:var(--blue)}
+#gallery{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;color:white;background:#101823}
+#gallery[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#gallery::backdrop{background:#101823}
+body:has(#gallery[open]){overflow:hidden}
+.gallery-header{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(14px,3vw,32px);border-bottom:1px solid #394252;gap:14px}
+.gallery-header h2{margin:0 0 4px;font-size:1.12rem}
+.gallery-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+#gallery-source{color:#d6e4ff;font-size:.875rem;text-underline-offset:2px}
+#counter{color:#c4ccda;font-size:.875rem}
+#gallery button{background:#273344;color:white;border:1px solid #586479;display:grid;place-items:center;border-radius:9px}
+#gallery button:hover{background:#3a4c65}
+#close,#prev,#next{font-size:1.9rem;width:46px;height:44px;flex:none;line-height:1}
+#stage{
+  --photo-inset-x:60px;
+  --photo-inset-y:8px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  touch-action:pan-y;
+}
+#hero{
+  position:absolute;
+  top:var(--photo-inset-y);
+  left:var(--photo-inset-x);
+  display:block;
+  width:calc(100% - var(--photo-inset-x) * 2);
+  height:calc(100% - var(--photo-inset-y) * 2);
+  object-fit:scale-down;
+  object-position:center;
+}
+#hero[hidden],#gallery button[hidden]{display:none}
+#prev,#next{position:absolute;top:50%;transform:translateY(-50%)}
+#prev{left:8px}#next{right:8px}
+#strip{min-width:0;display:flex;gap:8px;overflow-x:auto;padding:9px 13px 13px;justify-content:safe center}
+#strip button{width:80px;height:56px;flex:none;overflow:hidden;padding:0}
+#strip img{width:100%;height:100%;object-fit:cover}
+#strip [aria-current=true]{border:2px solid #9cbcff}
+@media(max-width:800px){.frame{width:calc(100% - 24px)}.overview{padding-top:28px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 12px}}
+@media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.filters input{width:100%;grid-column:1/-1}.filters select{width:100%}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
+</style>
+
+
+
+</head>
+<body>
+<header class="masthead">
+  <div class="frame mast-inner">
+    <span class="wordmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Суботица</span>
+    <nav class="property-nav" aria-label="Тип недвижимости">
+      <a href="#apartments" data-section="apartments" aria-current="page">Квартиры</a>
+      <a href="#houses" data-section="houses">Дома</a>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+  <section class="overview" aria-labelledby="page-title">
+    <h1 id="page-title">Квартиры Суботицы</h1>
+    <p id="dataset-note"></p>
+    <dl class="metrics">
+      <div><dt>Предложений</dt><dd id="total">—</dd></div>
+      <div><dt>Медианная цена</dt><dd id="median">—</dd></div>
+      <div><dt>Медиана за м²</dt><dd id="median-unit">—</dd></div>
+      <div><dt>С твоей оценкой</dt><dd id="rated-count">0</dd></div>
+    </dl>
+  </section>
+  <section class="workspace" aria-label="Сравнение недвижимости">
+    <div class="toolbar">
+      <div class="tabs" aria-label="Показать объявления">
+        <button id="all-listings" type="button" class="tab" data-view="all" aria-pressed="true">Все квартиры</button>
+        <button type="button" class="tab" data-view="rated" aria-pressed="false">С оценкой</button>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" aria-label="Поиск по адресу или району" placeholder="Адрес или район">
+        <select id="district" aria-label="Район"><option value="">Все районы</option></select>
+        <select id="registration" aria-label="Регистрация">
+          <option value="">Любая регистрация</option><option value="yes">Зарегистрировано</option><option value="no">Не зарегистрировано</option><option value="partial">Частично зарегистрировано</option><option value="pending">На оформлении</option><option value="unknown">Не указано</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
+    <table aria-label="Сравнение предложений">
+      <thead><tr><th id="property-heading" scope="col">Квартира</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th scope="col"><button data-sort="rating">Приоритет <span></span></button></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
+    <footer><span id="shown" aria-live="polite"></span><span>Регистрация указана по объявлению. Оценки сохраняются в этом браузере.</span></footer>
+  </section>
+</main>
+<dialog id="gallery" aria-labelledby="gallery-title">
+  <header class="gallery-header">
+    <div>
+      <h2 id="gallery-title"></h2>
+      <div class="gallery-meta">
+        <span id="counter" aria-live="polite"></span>
+        <a id="gallery-source" target="_blank" rel="noopener noreferrer">Открыть объявление</a>
+      </div>
+    </div>
+    <button id="close" type="button" aria-label="Закрыть галерею" autofocus>×</button>
+  </header>
+  <div id="stage"><img id="hero" alt=""><p id="photo-error" hidden>Фото недоступно у источника.</p><button id="prev" type="button" aria-label="Предыдущее фото">‹</button><button id="next" type="button" aria-label="Следующее фото">›</button></div>
+  <div id="strip" aria-label="Все фото объявления"></div>
+</dialog>
+<script>
+window.apartmentListings = [
+  {
+    "heating": "Struja",
+    "photos": [
+      "https://resizer2.4zida.rs/J3-v4WJqpd7N-qkxZz6jQWFxe2JrKzdY1cskRFLKRQU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyLzAyM2U5NzFkNGJfd20.webp",
+      "https://resizer2.4zida.rs/SET3cT7YaDE62VYA5xM39CGzIWHztXYRDPu0h-uobn8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyLzk1MDc3ZGRkYmZfd20.webp",
+      "https://resizer2.4zida.rs/uXa_KUQJure_W3ONcg4f2SgstmDh9zWU0TRW_rrUyLM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyL2Q0NDk2MzVhN2Jfd20.webp",
+      "https://resizer2.4zida.rs/xJgz79z1gtPUDAwuQvEoydgXiaYyVetyngEdUzs_4X0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyLzI5YWI3YjJjMDdfd20.webp",
+      "https://resizer2.4zida.rs/s2K0lfFLhdgEQmQDLGZamNtRnk3IoddowXry9N3CJ1k/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyLzU0YmIxYTc1NTFfd20.webp",
+      "https://resizer2.4zida.rs/pXi7ctUuvxZIjE9m3mt36VJ-NdX1u19zvUFFFa5Vu_o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyLzE1N2M3NzcyN2Nfd20.webp",
+      "https://resizer2.4zida.rs/EeVWzkBrIQrwYJ6TtsvqiNFqWE-hS9lPKxAtKs0kSAg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyLzUyYTdhODk3ZGZfd20.webp",
+      "https://resizer2.4zida.rs/ODgStIx-3jHBwz_GFv18Ug90CQc5mtTz_MER3MwfgFM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyL2VhYmFhM2M2Zjdfd20.webp",
+      "https://resizer2.4zida.rs/wfVECkY-O-AHPbJxjOU6RJWm0-NTLeIGHAzyeaE7tY4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyL2JjZmZmMGQwZTJfd20.webp",
+      "https://resizer2.4zida.rs/u-gdhwPLABqpvq49X5rZ0WCWGKDGWTvd3G-DNDOpNsc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyLzExMDkwNGUxN2Nfd20.webp",
+      "https://resizer2.4zida.rs/eZyvad7edYAMuS3lnwFC3LMrDg6_M4DErHt8cYKk0bc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjOTExYzlhODBiN2U1ZTljMDFjYmMyL2MyOTEzMGRmOTRfd20.webp"
+    ],
+    "place": "Centar 1",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Prvomajska 11, 65.000€, 60m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/6ac911c9a80b7e5e9c01cbc2",
+    "tabTitle": "Dvosoban stan na prodaju, Prvomajska 11, 65.000€, 60m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/VbpMkkmbcx-5BnMCGd_4Jkx05Ma_LK1-DnjYWCNqOO8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5L2Y1YzI3M2ZiYWFfd20.webp",
+      "https://resizer2.4zida.rs/AQzTVm5P4YbbyKlbRn8BXHeh7Z7QLQNNJ8x2t-LZwlI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5L2U2Y2UzZTU1MzFfd20.webp",
+      "https://resizer2.4zida.rs/xNF9itYsg8GnBuoHHmEMuAMcs-iB_nHyFlVANs2tCLk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzQ3NzlmYTMxMmFfd20.webp",
+      "https://resizer2.4zida.rs/ToU46pFiGtBuKGkp_Sg4YBh0llEpvTrnwo2s3eKDLiA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzBhOTZiOGI1Y2Vfd20.webp",
+      "https://resizer2.4zida.rs/wxIh_1R8-_jLLdd6TNulNAb0-Q7pzLXxWzLAxb2b5QQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5L2IzYWY0OGViYTNfd20.webp",
+      "https://resizer2.4zida.rs/jTfhB4SWQRLUfsqOVYbNBre8t99ItkuOk0G53O2eV34/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5Lzc1ZjE0ZGNhMzlfd20.webp",
+      "https://resizer2.4zida.rs/ULl2k8lNz9MhkLadis3Jv0FMKtEDDuM9_oQJnrbT1Mk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzVhNGRhZmU0NmNfd20.webp",
+      "https://resizer2.4zida.rs/v4cJcnypmf3m-Od78-RlvFWKvvOltenpKphrD_QL0EA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzBhZjE1MmJlZTZfd20.webp",
+      "https://resizer2.4zida.rs/0MoAKp4WgdAyFNEgwBxp6g0MkV1XFxV-ct7KNuCWZjE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5L2Q4OGIzZGIwZjhfd20.webp",
+      "https://resizer2.4zida.rs/aiO-ixhXTJQW2ZmYmP1CSm8C-lAZsObqXoufhsY4cUk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5Lzg2OTYzNWE1NThfd20.webp",
+      "https://resizer2.4zida.rs/JPKxurOPhsmYTVUovpSabspV879w8mZUOakJR44HLow/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzNkYzliNTY1NjJfd20.webp",
+      "https://resizer2.4zida.rs/I9TGrXWkggPlYLt6XgeAOh8IrH_51CbokpNA4lJfyEU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzUyMGJmMWFlNmVfd20.webp",
+      "https://resizer2.4zida.rs/3533q_RxkrsXMAMJ-6oxDwLlzl0UYHSOQO3jkU3nXsk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzRhZDNiNjYwNmVfd20.webp",
+      "https://resizer2.4zida.rs/ttOwYUsB8-kwaU9Wu9U9AH_NIl0MAE3MUxuu7eW-Ps4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMTViOGJjMzY0MDY4NDg1MDdjOGQ5LzQ3MmU2YjkyZjJfd20.webp"
+    ],
+    "place": "Radijalac",
+    "title": "Dvosoban stan na prodaju, Radijalac, 99.500€, 52m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/dvosoban-stan/6b115b8bc36406848507c8d9",
+    "tabTitle": "Dvosoban stan na prodaju, Radijalac, 99.500€, 52m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/Azseiea6UFXMkX_3r-7hbxnyh-bh78nqD1jw9IyEUkk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzY2NjQwMjBjOTNfd20.webp",
+      "https://resizer2.4zida.rs/lTCa0ZUoKwGJ9wJZcnb6ndc0uo4I2Yb6flrwR9MxYDI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzQ1NjFjNmQyMWJfd20.webp",
+      "https://resizer2.4zida.rs/ycOam2EsQFl8QCvJ98Esr61yKxEws03d-pqJtDF7dOE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzI0NDY0ZmRkMGVfd20.webp",
+      "https://resizer2.4zida.rs/jDUvmtlt9jcnRUrhXnT7jT4zuOpWPtW-0yGrFfH_6Qo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzdlMzVmMGM1ZTRfd20.webp",
+      "https://resizer2.4zida.rs/awXIkYJpUxmBspeddbsPHhbj0vins18-hYHcrXzkFig/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzVmMjU4NWZkMzVfd20.webp",
+      "https://resizer2.4zida.rs/-CUkoTsYVvx_nghux6w1Q2l54VXD1B50RDTXoWVFwRM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzE4N2Q4YzVkMTZfd20.webp",
+      "https://resizer2.4zida.rs/aOBLH-lV3tFZfe2h1BRuE_oV6yA059Q7CUsqa2vMGy4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzkwNDBhMDVlZjBfd20.webp",
+      "https://resizer2.4zida.rs/ZBmEbMoTYB3rlJ2pI2H1zYaYOOiEd-0GHSqCrbEDOHY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhL2U1NjU1M2Y4NzZfd20.webp",
+      "https://resizer2.4zida.rs/FQc5VAGbDiEtX9RfXij06Ek66eh63A6hmd8RMUqR7yE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhL2EyNDM1NmFhNWZfd20.webp",
+      "https://resizer2.4zida.rs/eqsqGFhhKUqxmjkt7ky9LUT06NTAiMU5nF6ChLa2DUI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzNjZDkzNzViNjBfd20.webp",
+      "https://resizer2.4zida.rs/VRWnAgxjvLg8a26QXGIH0KDtcXIkm_f9IE1ri5PjHas/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzRmYTE2ZDMwODBfd20.webp",
+      "https://resizer2.4zida.rs/aHLqNzi7CwCGGnYiJUllTZLviSYq5gw4xK6n0WPTMzs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhLzFkYjk0OTZiYzVfd20.webp",
+      "https://resizer2.4zida.rs/U85Dc2Va9jexc1pK5OBS0Wf53GWt4pyO7XlS7M3PgxM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhL2I5ZmVhZjI0MjJfd20.webp",
+      "https://resizer2.4zida.rs/wRuRvBc4px-HbEZ69VDTORHSJYwH2a3uudUG9C15QMs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxOTQ2MzBhZTlhNzc5MDBlMDc1MTlhL2UxYTJhY2IxMTRfd20.webp"
+    ],
+    "title": "Dvosoban stan na prodaju, Prozivka, 75.000€, 62m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/dvosoban-stan/6b194630ae9a77900e07519a",
+    "tabTitle": "Dvosoban stan na prodaju, Prozivka, 75.000€, 62m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/Gd90H1sOySSBDmUn1q4d7jT2ja8a04mZoiDpKSaYS9E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlL2Q5MjM5MWVkYWJfd20.webp",
+      "https://resizer2.4zida.rs/QKu6a9HJ3PuIkb4YXAyUuBsBpjtZ_RiHBomVDPCb2KQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzE1ODk2ZjQ4Y2Vfd20.webp",
+      "https://resizer2.4zida.rs/tSdJ6jp_1Sqkd5irc512BoE-XiwgkJyEru8a3STCSw4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzNlZjFlZjY0NmVfd20.webp",
+      "https://resizer2.4zida.rs/iEVuxBLMbzyMj_tX6dDj_gE6nqclLL69XxILsAMFNDE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlL2VjZTdkN2ZjNDdfd20.webp",
+      "https://resizer2.4zida.rs/5udUlTvl_Kh4ggRm68i06XbvE_MgWMc7Y7ztJ586SWM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlL2ZiYTM2OWMxMGRfd20.webp",
+      "https://resizer2.4zida.rs/z6ULITNh1kJVEDZaVLYTYS3tTJzxw4ZfVs-gDm0AU-g/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzg4MzI3NDU4YWJfd20.webp",
+      "https://resizer2.4zida.rs/iUqXFEaMHuj2xhGCYEVcru8ZsKITW13wuFzRvEstawM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzQyMGM1YWU3NTdfd20.webp",
+      "https://resizer2.4zida.rs/9Q8r_6NTiEXUUc05R90N4p6_7sUCTaxOq--bEzeYoRQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzYwM2NiY2EwMmVfd20.webp",
+      "https://resizer2.4zida.rs/F6yNyLeITt03T8SUWUzVtXI2FtWWZYhQx5yEyt5aNz8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzFjOGEwNTEwMzVfd20.webp",
+      "https://resizer2.4zida.rs/cm06xQXi5j-LBrVrTGMSdCbUjMxvCFLK2F1y5zlNXlw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzIyNWU4YzcxNmVfd20.webp",
+      "https://resizer2.4zida.rs/e5NMEAZURbnQ0hTbLO4-i9MzGGyOwIdnBpP6B9gZNN0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlL2JlZmUyOTdhZTRfd20.webp",
+      "https://resizer2.4zida.rs/v7uElwWr0-cE7vgHfGXGiHxau0NTrscD_wJ8N9yRArg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzFhMTVhZWNhNjdfd20.webp",
+      "https://resizer2.4zida.rs/9BvIpj-xgo9Pb6K6jyN4T7aMpIkrnYiXJMdJYaWoYHw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlL2MwY2Y5Y2FkMjdfd20.webp",
+      "https://resizer2.4zida.rs/Ha4ReHIQOYItN-z1_C-XD-TlmVHEfEBxdtJq4cZhWeg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzE2MDg0M2IzMDZfd20.webp",
+      "https://resizer2.4zida.rs/SVTjs7lptHaSGNwFdHu_YIaoBPfvqWRtV_i0_q65p50/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlLzY4ZTJlOTNlODdfd20.webp",
+      "https://resizer2.4zida.rs/LTSFYqem_2w64hjYSqS4OKySrXHf0rc7cHSSRTxPAEM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmExNzEwNmNlZjFlMDY4ZDcyMDEyYjNlL2U2YjIwMGViMjlfd20.webp"
+    ],
+    "place": "Kertvaroš",
+    "title": "Trosoban stan na prodaju, Kertvaroš, 95.000€, 72m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/kertvaros-gradske-lokacije-subotica/trosoban-stan/6a17106cef1e068d72012b3e",
+    "tabTitle": "Trosoban stan na prodaju, Kertvaroš, 95.000€, 72m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/kfz2tyAZSNGQuOXc6kS5K1yjyLU0vw37baE91xRY95A/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjNjZmM4NTU1M2VhMzQwZDgzMDUyZGE4L2I4MzY1NjEwOGRfd20.webp",
+      "https://resizer2.4zida.rs/gAchi2tyA4bCbxP-3PNPvaD__vRusIiotPcorZoEPwM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjNjZmM4NTU1M2VhMzQwZDgzMDUyZGE4LzQxMzExZDcwOTVfd20.webp",
+      "https://resizer2.4zida.rs/MiyjV5vW2lMJdVI0mCxhwkv3ttEnBi5AEmISpXDVUJo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjNjZmM4NTU1M2VhMzQwZDgzMDUyZGE4L2QyMGQzNGFmNTdfd20.webp"
+    ],
+    "title": "Dvosoban stan na prodaju, Bajski Put 1A, 78.500€, 49m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/bajski-put-gradske-lokacije-subotica/dvosoban-stan/63cfc85553ea340d83052da8",
+    "tabTitle": "Dvosoban stan na prodaju, Bajski Put 1A, 78.500€, 49m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvoiposoban-stan/6ae0a8e6b564f352f80e5987",
+    "photos": [],
+    "tabTitle": "Dvoiposoban stan na prodaju, Centar 1, 98.000€, 56m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/XqzwYAtOH9PtJ5PjhClypmJORxdHk06m0WAkZWMUxYg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1L2M2MzNiYTE0MjZfd20.webp",
+      "https://resizer2.4zida.rs/EuPT4n9phT-z06jkhxs0iAHsIZcM_eIdHGO3cX9ihF8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1Lzc0M2ExNWVmZTlfd20.webp",
+      "https://resizer2.4zida.rs/F6qNuBe_K1AhEpyLomwszpgJepE3x855ux8DVqYPCIk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1LzVjOTlhOTJjYmVfd20.webp",
+      "https://resizer2.4zida.rs/Nj6YuRlOvv7-Xuhe_tiodXb1RQ5g1kgOMTwyG6R2S_w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1L2ExNGIxZDEyMTJfd20.webp",
+      "https://resizer2.4zida.rs/njDpP2YKC7JgildN0ICp0_fC-4VMJxCdjqqTqC4yNWY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1LzE3ZWI0NzE4NjVfd20.webp",
+      "https://resizer2.4zida.rs/RFC1OCzF1f7q5eRNe9-wvvHO5IBPTim2_QjmrP2Mhps/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1LzhjOWUxODRkY2Zfd20.webp",
+      "https://resizer2.4zida.rs/mFGg1F2Kyd9irytrwL-KQanTlwh3GN8JU0zBpaaoggU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1LzljNmE2NTNlYWFfd20.webp",
+      "https://resizer2.4zida.rs/jigBu8VP23s0BLAjpCRlQhES2WnPDlGo65F6Xr0qNc4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1L2RiNGM1ZTYyM2Ffd20.webp",
+      "https://resizer2.4zida.rs/QbbUVwtrzEVB-u-qQwR_bq1mSd0jtyONDcp7EA7JtME/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1L2M1NWM3MTYzMjVfd20.webp",
+      "https://resizer2.4zida.rs/HvB8t8bLyd9Rub9Lz0hWqDhsto-Ym17Vo7rY2Z2uiS8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1L2M4NTAyZTkxMjNfd20.webp",
+      "https://resizer2.4zida.rs/6NVyhvDtnydHpA0oOQUuFpU_7Uo1dNeeq2kvGpw9CJI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1LzgxOWIyODljMjRfd20.webp",
+      "https://resizer2.4zida.rs/KOagu0XqdU7fukJbT0tUHEwIROPg7uf17_qsZ7PdmRs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1LzdjNWJmYzIwYzlfd20.webp",
+      "https://resizer2.4zida.rs/tdykK1c4zzueOYTtg4pp8SDndmOBSmCWnSnt7NYAW5M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiYTRjMmMwNDRiN2YwN2NiMGQyYWI1L2FhYWQ2ZWE1MGZfd20.webp"
+    ],
+    "place": "Radijalac",
+    "title": "Dvosoban stan na prodaju, Aleja Maršala Tita, 72.900€, 54m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/dvosoban-stan/6aba4c2c044b7f07cb0d2ab5",
+    "tabTitle": "Dvosoban stan na prodaju, Aleja Maršala Tita, 72.900€, 54m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/eR7rS2PBz-fWOlXiwCgEbzg4bC91_WClhrvRr5mRCUU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzMwYjIzNzdlODBfd20.webp",
+      "https://resizer2.4zida.rs/rUxYiCXKBEXc8VupU3voHaG0KK5B2sy9jRkvhMH4A3I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzljNjgwZWZkOTZfd20.webp",
+      "https://resizer2.4zida.rs/8LXm94O-lpgtiugqSte44xaiNIoWFIOND75kOI0A0Rs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzgwOWE2MzI2NjFfd20.webp",
+      "https://resizer2.4zida.rs/QJr29VzkgEVRYDnSdf9Jg-Sn4HNEUCrUyIYvWFCGxlw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzZkMjJjZDU3YWJfd20.webp",
+      "https://resizer2.4zida.rs/cw235N-iM98SwqeRIjzUrPVN0HEjibnJE3b9vRJM764/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzliODk3MzlmNTZfd20.webp",
+      "https://resizer2.4zida.rs/PnKNepneWsJqEzKAxSBNsVOM90QP7w043IxBbfj_en8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyL2FmMWMyMGQ4NzFfd20.webp",
+      "https://resizer2.4zida.rs/8-H3W5U2cjJB8CvprOYPXw4VoQGeEe9UAsGqqReB368/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzIwNjVkYTJiN2Nfd20.webp",
+      "https://resizer2.4zida.rs/PSFLAwZ2chF73WypEseOaAExF28THPjgtGKpAgY9hm4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzVhN2Y1NWU2NGZfd20.webp",
+      "https://resizer2.4zida.rs/RGVkAghc8K5lCMFQDjcx55TTipn3Agf7q6d0s5NOGQE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzQ1NDU4ZTMyMGZfd20.webp",
+      "https://resizer2.4zida.rs/xOG8UfbzQirLcv2_8gR6gxZTCBKfqANBErhPNMEY9MI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzZjY2EwMzVmODVfd20.webp",
+      "https://resizer2.4zida.rs/unjk0avC6c_zdnkRhBBo1eA6weH3gS_qbiQ62eI_JWw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0M2QwMjFjZDM5NWViZDBkMGI1NTkyLzE2OWI5NWE5OThfd20.webp"
+    ],
+    "place": "Radijalac",
+    "registration": "Uknjiženo",
+    "title": "Trosoban stan na prodaju, Radijalac, 90.000€, 78m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/trosoban-stan/6a43d021cd395ebd0d0b5592",
+    "tabTitle": "Trosoban stan na prodaju, Radijalac, 90.000€, 78m²"
+  },
+  {
+    "heating": "Centralno, Klima",
+    "photos": [
+      "https://resizer2.4zida.rs/HtdNGQw6vcCksiPwe1sFU9QbTLwMLX3GLZL7KeqFES0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzLzgzMzhiYmM3ODVfd20.webp",
+      "https://resizer2.4zida.rs/7vdQCblHMYw3S6-J7pAu5oaiH347tILeegM1ne2xnWI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzL2MwOWJjZGJhMjhfd20.webp",
+      "https://resizer2.4zida.rs/cfprtiNiYCzXNDkZ8ZgKRRJYaNjwEN7TVriO2-pP9UE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzLzdiODVlN2M4NjBfd20.webp",
+      "https://resizer2.4zida.rs/EpgAT6NrY9EzY_QZMpZkZcWMaJAbQztGbGRTd8k_a4w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzL2JlMjQzYmQ2MzZfd20.webp",
+      "https://resizer2.4zida.rs/85EfFZwam6EyrJmCxVuCXfhpeaoKReTwRCyVvL_Jxq0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzL2ZiOGViZDFiY2Ffd20.webp",
+      "https://resizer2.4zida.rs/H12HxbYUfvBNlm5IbwbgYzQ-l7UoZnt2BvAxMKeDqP0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzL2IyOTRjNmYwMjFfd20.webp",
+      "https://resizer2.4zida.rs/yA02oP9KxgxaQsnHtOngYV2zWP3-bRzLRr5rlyqjE0s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzLzU0ZmRjMGJmMTZfd20.webp",
+      "https://resizer2.4zida.rs/qDGTQF-0qyTSfAGT6hFChJUuuToY3KdaD6LFCZ_-Hlg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwNzExM2E5ZTYxODQ0YzVlMDJkNTYzL2EwZmQyMjgzOWFfd20.webp"
+    ],
+    "place": "Prozivka",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Blaška Rajića, 99.000€, 62m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/dvosoban-stan/6b07113a9e61844c5e02d563",
+    "tabTitle": "Dvosoban stan na prodaju, Blaška Rajića, 99.000€, 62m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-3-gradske-lokacije-subotica/trosoban-stan/6ae49ef91f551d6ddd0259ad",
+    "photos": [
+      "https://resizer2.4zida.rs/YkHvqoDjjcAFzBCTtyVUrfRMqPPbEkHuskvdSYAXdFU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2U3ZjRjZTgzZTJfd20.webp",
+      "https://resizer2.4zida.rs/vSodL5Sddr5CxsNa9_Dt9gK0aKx6N6q-SjLP21gRYSE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2UzZjFiOGJmNTdfd20.webp",
+      "https://resizer2.4zida.rs/nawc9i37gE0Dvv37usQfp75QMtzGgBUhq2XVaBG8UIQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2I5NDMyNDY5YzBfd20.webp",
+      "https://resizer2.4zida.rs/oA6Prl6Cl4ehO6BcR8dVIWLh-cFFxPp88zFOCnKm8ZA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkLzMzYWJkNDk3ODhfd20.webp",
+      "https://resizer2.4zida.rs/ToI2qE_hTO52I91BDyS3-jBIGZbjURgZoqB1rRcUomk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkLzJiOTgwZTlhYWRfd20.webp",
+      "https://resizer2.4zida.rs/TI1WuCuHlRO-308VucoCoV9K4JZ-umeni-DdqehHMXU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2UyMTY5OWUwMGNfd20.webp",
+      "https://resizer2.4zida.rs/R5j9mcGz8UGqlFpy1rmnXSz7o2eIJWd7qfFnsccqLJw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkLzE2ODMwOWQxNjVfd20.webp",
+      "https://resizer2.4zida.rs/gNz_NPEZfRkSQIEHGVabMe2TnERTvoGObbFK7195deM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2M3YmM0ZGM2ZDVfd20.webp",
+      "https://resizer2.4zida.rs/Y5lnS-d58vnOWurIlBEClScefI0E5CcgYDS_OVNRAP4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkLzFkZjFiZDJmYzhfd20.webp",
+      "https://resizer2.4zida.rs/chjbAR2wULSAv81FSP4StaSKdyJ3raRGwdDJ7sPZ-0M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2E2MDRhZmM5ZmZfd20.webp",
+      "https://resizer2.4zida.rs/y3s-xJuj_ejBt4f9kOaCSW9dwWg4xmvMxRYmeiemxXs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2VhODEzMTUyMzlfd20.webp",
+      "https://resizer2.4zida.rs/ZSjQl-emFNfLIuZHzpV0YLH_s2vXjwqqfog0BlMX9Mg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2MwYmI1MjNiOTRfd20.webp",
+      "https://resizer2.4zida.rs/izqWW4ROuNUL7AXo_sCR9Ky823TrFFIClWOgt66dLkA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkLzM1NzJlZmNmMTFfd20.webp",
+      "https://resizer2.4zida.rs/pm-CFq7HapcF8cWcnRHDgBoz3xDoJcDqmQPwuzOj2R8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2NkYzlhZDYzYjdfd20.webp",
+      "https://resizer2.4zida.rs/4bLncl4McSLVfX7Sr7rjDdIgWRXSfTs8VOv6MYJYLWI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2VjYzdhNDVhNDFfd20.webp",
+      "https://resizer2.4zida.rs/3uRTtUpigw61xdnqqZ9u314ymUNE9P40KnbGdZe_Y0A/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkLzBlNzY3OTJjY2Ffd20.webp",
+      "https://resizer2.4zida.rs/2nl3MeByWx2hGkPSXDskuzlW3GDiZXcVDIu7PtwgMsU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2I1NDUwZjUyYWJfd20.webp",
+      "https://resizer2.4zida.rs/rDyeCLmqygTNMEClwp8sLzTuVIrQyfmJhTwPeTx1DFQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkL2Y1MTRlYjE2NmRfd20.webp",
+      "https://resizer2.4zida.rs/HxQZK4cwBdAPbG0Jn3REMY34oxqYUl2ovXm3RZBl-vQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlNDllZjkxZjU1MWQ2ZGRkMDI1OWFkLzg5NDM4YWE2NGZfd20.webp"
+    ],
+    "tabTitle": "Trosoban stan na prodaju, Eugena Kumičića, 100.000€, 81m²",
+    "title": "Trosoban stan na prodaju, Eugena Kumičića, 129.000€, 81m²",
+    "heating": "Centralno"
+  },
+  {
+    "heating": "Struja",
+    "photos": [
+      "https://resizer2.4zida.rs/WAxM_qoAwKh46VN7dp0US7goUSCcRVHrISicyZjDxdc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwLzM4ZDZlMTEwN2Rfd20.webp",
+      "https://resizer2.4zida.rs/Knq48B0tunY6zKZTRcfHX3rCv4EFBTSo2Uc-QR2JIOs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwLzFiMjc2YTRmODBfd20.webp",
+      "https://resizer2.4zida.rs/CP6hpuceJ0Ts7fu1mnLjnjy9-9NjaekoZ7TmXWrsPqA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwL2M2YjM4NTRiN2Nfd20.webp",
+      "https://resizer2.4zida.rs/mKjzkSM9Ypr-Ktpa-C2bjWGyEYbFR3F8jKi1HCYI2Qs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwLzI1ZmVjZWI4NTBfd20.webp",
+      "https://resizer2.4zida.rs/6RQ4qX-7QnMtJMOfQlgQfbpgGsQyCf0X3a5g_4fj9es/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwL2NkYWMwMjZhOTdfd20.webp",
+      "https://resizer2.4zida.rs/fLFngUao35HfZOknheQ_wyp-PtwsHxZumxWtboLesY4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwLzRlMmRlNjcyZWJfd20.webp",
+      "https://resizer2.4zida.rs/6sfR7HyC-G2D0KGa89rq9Kl3I5eGQUVZhjSOMv5mWBU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwLzdhOTdkOTczOTlfd20.webp",
+      "https://resizer2.4zida.rs/_fSLd0NjPM6CO3nbxceRFAs714JATaafvnY2C6mP8Qc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTBiNGJkYzAyYjFjNTM1MDlkYjYwLzYzZjEyNmE0Y2Nfd20.webp"
+    ],
+    "place": "Prozivka",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Prozivka, 56.000€, 53m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/dvosoban-stan/6a3e0b4bdc02b1c53509db60",
+    "tabTitle": "Dvosoban stan na prodaju, Prozivka, 56.000€, 53m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/7c-HGvpzppXkvB__1swBs8iHcxzXRN1jEmUCWWUw1hQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZmNhNWI3YTZmNjg2Yzk2MGU0OWVjLzg3NzQ4OWMyYzFfd20.webp",
+      "https://resizer2.4zida.rs/dqilaRImP9NWLoDw5bev9bwA-GxqXqnSOuZ5VYCQA4Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZmNhNWI3YTZmNjg2Yzk2MGU0OWVjLzY3ZTExOTVkYjNfd20.webp"
+    ],
+    "place": "Centar 1",
+    "title": "Jednosoban stan na prodaju, Centar 1, 13.000€, 54m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/jednosoban-stan/6b0fca5b7a6f686c960e49ec",
+    "tabTitle": "Jednosoban stan na prodaju, Centar 1, 13.000€, 54m²"
+  },
+  {
+    "heating": "Gas, Etažno",
+    "photos": [
+      "https://resizer2.4zida.rs/41TEiDfbuppYnS5OxLtdx8R2F-i5H1bkZD1RZAUaK4o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlOWY0Njg0MzU4YjVlNjg2MGFkMjRlLzc0NGNhZWE4NGRfd20.webp",
+      "https://resizer2.4zida.rs/_kZ4vY6D7aZQdpls62ymhqQFHO2TrvFvrcifeqCZVI0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlOWY0Njg0MzU4YjVlNjg2MGFkMjRlLzI5YjQ0Zjk4N2Zfd20.webp",
+      "https://resizer2.4zida.rs/O2kwaWT7TkDEQ51ySeHnd3miTWhPN6evVmsoAjAZTOA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlOWY0Njg0MzU4YjVlNjg2MGFkMjRlLzIzNjJkMjIxMThfd20.webp",
+      "https://resizer2.4zida.rs/oxLGHNX4_ldLbSIy3DD0KZDjpXh8Vbwc9kwuV9WuKD0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlOWY0Njg0MzU4YjVlNjg2MGFkMjRlLzVkNDY0NzM3NTVfd20.webp"
+    ],
+    "place": "Centar 1",
+    "title": "Dvosoban stan na prodaju, Centar 1, 79.960€, 46m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/6ae9f4684358b5e6860ad24e",
+    "tabTitle": "Dvosoban stan na prodaju, Centar 1, 79.960€, 46m²"
+  },
+  {
+    "heating": "Gas, Podno",
+    "photos": [
+      "https://resizer2.4zida.rs/77M_pKZK4Sx_unHne7kRDtHyzLlof-ZUAHYZMHQlzds/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjMzhhZGFjYmYzMmQ4M2Q5MGU4MjZlLzQxMWRmYjA2Yzhfd20.webp",
+      "https://resizer2.4zida.rs/fHEZdF3KYbW1iBzMcz8--yTQc_bN93HiSS1EiG2CzSI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjMzhhZGFjYmYzMmQ4M2Q5MGU4MjZlLzk5YjdlMTMyYjlfd20.webp",
+      "https://resizer2.4zida.rs/EwA0wgDfK184UrMhaQpk6Gzy7yIJ7C2YLDkM-OFXzI4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjMzhhZGFjYmYzMmQ4M2Q5MGU4MjZlL2I3Y2NiNjM4OTFfd20.webp",
+      "https://resizer2.4zida.rs/dFmK58j6u3aTkzphwisyBktk1qILs6ai-I_oEJ42LuM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFjMzhhZGFjYmYzMmQ4M2Q5MGU4MjZlLzUzZjZiYjdlMDlfd20.webp"
+    ],
+    "place": "Prozivka",
+    "registration": "Nije uknjiženo",
+    "title": "Jednoiposoban stan na prodaju, Viška, 88.200€, 49m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/jednoiposoban-stan/6ac38adacbf32d83d90e826e",
+    "tabTitle": "Jednoiposoban stan na prodaju, Viška, 88.200€, 49m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/GmcnaGRb3HnmCIcV3lJZC1-d2W-gVHnD_hIqu47wDFs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3L2Q3Y2Q1MDE5MTJfd20.webp",
+      "https://resizer2.4zida.rs/vNtsKaJXMwfmT6DZz6vW4yX-3mKsha2qTY-3bYXLICg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3LzM4OTY1Zjg5NjNfd20.webp",
+      "https://resizer2.4zida.rs/5APj-kqWPaxNkI9np2z6hHOPppITXg8CCeMFv8buFpU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3LzE2ODNjY2M4ZmJfd20.webp",
+      "https://resizer2.4zida.rs/3die_Dk9w526wWqePbYaVrgLAe-3hkCV26gVTnxj3Tg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3LzMyNjhlZWExZjBfd20.webp",
+      "https://resizer2.4zida.rs/vQvbPumzXlV9IER4h1OtXKbeEtjWPy6PmNcvNKUuogk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3L2FmOTRiMmQ5YTlfd20.webp",
+      "https://resizer2.4zida.rs/kG9_58QdXxCmdBiB1TYNRzmOywFRigL0b67Vz-VRz7I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3L2UwMTM4MTY1OTRfd20.webp",
+      "https://resizer2.4zida.rs/5s5GTORlyPXP2gTGMeHxnjFFBJprl8D80nN9izEZarc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3L2ZhNjU3YjlhZWVfd20.webp",
+      "https://resizer2.4zida.rs/HGgtFiRAL9qTSX-QpIT0q3XMiAqEpdQLBvU577que80/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3L2IzZjljOWE0NTFfd20.webp",
+      "https://resizer2.4zida.rs/YFyvynrE9gP1Tuz6IfsC4ie0YLJdSYP1bJMyt5fUjBw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3LzFkOTgwZGU2MWFfd20.webp",
+      "https://resizer2.4zida.rs/dK7OkPVz4HIOT1lRipuwZz1mZBQMfr1z3CQCVDxQZmg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3LzIxYjk2MmI1N2Vfd20.webp",
+      "https://resizer2.4zida.rs/580qvEYoQxFlUe5Na6oEIZROjm98fRu_mROe1QGJCJM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3L2NiNmIxMjc4M2Rfd20.webp",
+      "https://resizer2.4zida.rs/6as9Wdy8DSzHb4e40RrRiqJ25kALGJPfQJnqZ5QPqWQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3L2M3OGQwYTYxNDRfd20.webp",
+      "https://resizer2.4zida.rs/Iisr075wc9pno4FR2haM8wCKFrFxwDT8qY-kh7DF_O8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMmFjYzVkNzE0YjAyYTZiMGI1YmQ3LzdmNTllMWU5MTNfd20.webp"
+    ],
+    "place": "Centar 1",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Centar 1, 69.000€, 59m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/6b12acc5d714b02a6b0b5bd7",
+    "tabTitle": "Dvosoban stan na prodaju, Centar 1, 69.000€, 59m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-3-gradske-lokacije-subotica/dvosoban-stan/6b0ea425cf045823f00efe0e",
+    "photos": [
+      "https://resizer2.4zida.rs/c3GzbNqQLYBfPZW521_l6Fvap3UgFO592AOwKuRL0eU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzY1M2ZkZGI1ODVfd20.webp",
+      "https://resizer2.4zida.rs/mDClzjFXSMFE-WFuyxo30snc2Lgqu-A5N0OQX0-xtn4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzU1NWY3ZmVhODVfd20.webp",
+      "https://resizer2.4zida.rs/AlM14E8GsN0rYJtTfL9O2qfflmEXKmz4mLpXYCBDZ8A/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzExNDVlNzFkMzVfd20.webp",
+      "https://resizer2.4zida.rs/bDICl6jZj79DGg5iw2Gf1xz2djEWKf66wOKWg-0RWWw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzkwZjYwOTYxOTFfd20.webp",
+      "https://resizer2.4zida.rs/JG3x3fCf-xm6F1_5KZQJpYTDMAId_BKExFbdDE95taw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzM4ZGYyNTg1Mzdfd20.webp",
+      "https://resizer2.4zida.rs/7c3lCf2c-26T77c7PjGXigVummz89wOr0a9cBOZd1us/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzg0OTFmZDdjZTRfd20.webp",
+      "https://resizer2.4zida.rs/nQlE2YkTesRi1j-jXqIU47JpWroNa5wZMp19ETR89wQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzNjNmVhNjM0Y2Rfd20.webp",
+      "https://resizer2.4zida.rs/DKoN51VKyjH1sGVJogdgAiD4IiGHTsrXmA2RkyNVZb0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlL2RhMWNkZDE4NGNfd20.webp",
+      "https://resizer2.4zida.rs/ihER4CX-YN7eNf8CLKAUsNgtiRpgobII-rOT48Jgizg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzcxYTU5YWVjMzdfd20.webp",
+      "https://resizer2.4zida.rs/2SelpCAOS4SB66iF1SV5FL88fXzR_Lh1d8DU9y4GeiE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzFmZmVkNDQyNzNfd20.webp",
+      "https://resizer2.4zida.rs/lx3T8Ln851ql6jak__ov2mnw3Cry-ns3j_CZr3CnF1k/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzdkNWQ2OWQyOGJfd20.webp",
+      "https://resizer2.4zida.rs/nl0GURygU4OK-L8VbZduYzobbSs-ap9p61uVR079I44/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZWE0MjVjZjA0NTgyM2YwMGVmZTBlLzYyZTIyM2RmNzJfd20.webp"
+    ],
+    "tabTitle": "Dvosoban stan na prodaju, Centar 3, 91.000€, 55m²",
+    "title": "Dvosoban stan na prodaju, Centar 3, 91.000€, 55m²",
+    "heating": "Gas"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/dvosoban-stan/6a268f916a1f6b42580d9f91",
+    "photos": [],
+    "tabTitle": "Dvosoban stan na prodaju, Radijalac, 81.250€, 65m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/fGxYWU8Uy6KIB_SgNxdtUniJT-Cj201c85m_knUO4LI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjL2NjMTQ4YTM2ZTVfd20.webp",
+      "https://resizer2.4zida.rs/il3pMvsqnXpM5GP3O7dTr_sHnXG7BC9QtfWeZ1Apw_c/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzEyNDM4MDdlYmZfd20.webp",
+      "https://resizer2.4zida.rs/-5G1LsMhGqllci48LSqRup3vwwtLpZhl-99g86fNX3s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzY4MGRlMGE5ZWFfd20.webp",
+      "https://resizer2.4zida.rs/lByMvmL1LXu_wvTkSvgrHDXYYf93CO5KzF8mYlmpvhM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjL2MzY2Y2ZGRjNTBfd20.webp",
+      "https://resizer2.4zida.rs/i9JNU_2RQ8IdCw0QmoxL3zCAzgkGP-ybYtTpGQya8bk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzFjMTQyNGFiNzFfd20.webp",
+      "https://resizer2.4zida.rs/vD81U2bGo8CHPrc-1w00Ug_CfWVPfBM1NQZgOHSxKmQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzg3ZTM0ZGNlOWZfd20.webp",
+      "https://resizer2.4zida.rs/hAt4l1hBkENuRBdcYlz0kR8OLz1ae5E8MXor9sAQ9eI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzdkZDdjODQyMWFfd20.webp",
+      "https://resizer2.4zida.rs/6JD5SEaoiqbH0j6FTtCy1yM_kVs2AyJy2vJAqdNKiz0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjL2UzNGFjMjdjZGRfd20.webp",
+      "https://resizer2.4zida.rs/Ej5r7WeYyITGCmKBB11D8V8TBvP80wqPn_nS-Z1zpGA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjL2E3ZjJmY2UzZDdfd20.webp",
+      "https://resizer2.4zida.rs/BOvG5PICtuhWUaiEnjF2y6-_zeT1Pszy0iJcpAo5l5w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzc3NGU3MWE1YmZfd20.webp",
+      "https://resizer2.4zida.rs/sBC-CgfQYMvYqIMKGFGSfW5VQfhiJsYbKO5V_wnY0Hc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzZlM2M5YTM4Njdfd20.webp",
+      "https://resizer2.4zida.rs/08tUl08-RBRuIR4oTfSTcfdYiZn0G1v30iw1RhmmC8s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzdiMWFjZDM2Mzdfd20.webp",
+      "https://resizer2.4zida.rs/joKEGMP7neNd9BUlKBoMjtpuBvV0u4jJHApTcNd55Nc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzNiMmUzODA1ODlfd20.webp",
+      "https://resizer2.4zida.rs/_hYpLyPK-U6W1_ERWfpV7hS1b2XOnPDs2d7xdWG_U28/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjL2Y4NGMwMTZjMzFfd20.webp",
+      "https://resizer2.4zida.rs/GcZw-qCGgt8vylx2kh4Mw-gAEEkGVVnmY3yFtNE3QIg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjLzkwMGMxMDRhOWRfd20.webp",
+      "https://resizer2.4zida.rs/tqevQZjg4EMTLYoAlw7MqykGnHGjtOs-mnHYwhEmKss/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiNjVkN2VmMjVmZGU1ODY5MDUyN2FjL2ZmMDJkZjg2ZWFfd20.webp"
+    ],
+    "title": "Dvosoban stan na prodaju, Centar 3, 95.000€, 66m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-3-gradske-lokacije-subotica/dvosoban-stan/6ab65d7ef25fde58690527ac",
+    "tabTitle": "Dvosoban stan na prodaju, Centar 3, 95.000€, 66m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/trosoban-stan/6b17cf69dc495516c50ab8a5",
+    "photos": [
+      "https://resizer2.4zida.rs/cUavy06h6kfkIo5LKvsMDWO9rLZbvX_BRT-8gSBWWT4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxN2NmNjlkYzQ5NTUxNmM1MGFiOGE1L2JlYmUwZjBkY2Zfd20.webp",
+      "https://resizer2.4zida.rs/cY1tMIdibXwsQ4RYleSNuazLMEPjeqPJ0O-rOkXsiYc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxN2NmNjlkYzQ5NTUxNmM1MGFiOGE1LzM3ODdmNDhmMmFfd20.webp",
+      "https://resizer2.4zida.rs/z5bRaaFztvg8hNaVmXanJGjlZ9Bj3IsaSo7o7pRyG-I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxN2NmNjlkYzQ5NTUxNmM1MGFiOGE1LzVjOTJhMGJlYTlfd20.webp",
+      "https://resizer2.4zida.rs/3LHrFgcWW0PObSWuJWG-dvOYaqID3SGAO-73ocmNcIE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxN2NmNjlkYzQ5NTUxNmM1MGFiOGE1Lzg5MDdiZDFhMWJfd20.webp",
+      "https://resizer2.4zida.rs/6R4jigXk4L6T1vh6M_l7DxO0nLBhD3tRccQQKTNN-zg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxN2NmNjlkYzQ5NTUxNmM1MGFiOGE1LzNhZTUxYjk3Njlfd20.webp",
+      "https://resizer2.4zida.rs/OeEIMYNhAmFYCnUkWRxmtBU1Im5YsSHe3IjgidC-Mcc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxN2NmNjlkYzQ5NTUxNmM1MGFiOGE1LzE5MGI0Mzc2MGFfd20.webp",
+      "https://resizer2.4zida.rs/0Piq7BrFWWElZE0gKGbfjXgCvv_jqe3q7xpRo0CV0YI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxN2NmNjlkYzQ5NTUxNmM1MGFiOGE1LzdiM2QxN2ZkYjhfd20.webp"
+    ],
+    "tabTitle": "Trosoban stan na prodaju, Radijalac, 87.000€, 73m²",
+    "title": "Trosoban stan na prodaju, Radijalac, 87.000€, 73m²",
+    "heating": "Centralno",
+    "registration": "Uknjiženo"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/18tTHJ_5lABQ72utM7i9eSqk7qnEOpzcXo05J6Nd1QE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0LzZhM2I5MTgyYzBfd20.webp",
+      "https://resizer2.4zida.rs/Z-SrnIh1tADbfm0kGrKNyX7rBK-ZHeu2hGccc-uLzZU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0LzI2Y2E2MmExMWFfd20.webp",
+      "https://resizer2.4zida.rs/NsJGfaN1GejityUo2uw0RzZwxTQS3fWoIgt6FtHdVO4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0L2Y2YjRmNzk5NGRfd20.webp",
+      "https://resizer2.4zida.rs/Fq7JCemsX-F4sMOb4N_uMYQkFw4UgD9-iGU468ribpU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0LzdlZTAxYWMyNDVfd20.webp",
+      "https://resizer2.4zida.rs/EkxblPQlvr10xsamg_LTNUyofc9qnX-ESvWOC5jCYTc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0L2U2MTkxMmZkMTJfd20.webp",
+      "https://resizer2.4zida.rs/VhSRejL8ElEr9G-RWpHvblGpkTQKJIL6ziim7WYiGIA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0Lzk0OTQ3ZGNhNGNfd20.webp",
+      "https://resizer2.4zida.rs/BPc3KUSGTfm4lC1ErVPa6Xe39PwLDrRKV3fqVzponXY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0LzgyNDkzMjlkNjdfd20.webp",
+      "https://resizer2.4zida.rs/YMfY_gbKllF_Rft6CJXw3JuQGeOUPlLtNn9QldpLHvI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYTIwYWQzODVlMzA5ZjdlMDYyMTc0LzBiMjFkYjE4YWRfd20.webp"
+    ],
+    "place": "Radijalac",
+    "registration": "Uknjiženo",
+    "title": "Dvoiposoban stan na prodaju, Radijalac, 93.000€, 66m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/dvoiposoban-stan/6afa20ad385e309f7e062174",
+    "tabTitle": "Dvoiposoban stan na prodaju, Radijalac, 93.000€, 66m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-2-gradske-lokacije-subotica/dvosoban-stan/6b19379211fad0a709047c5e",
+    "photos": [],
+    "tabTitle": "Dvosoban stan na prodaju, Centar 2, 94.250€, 50m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/eGM7YviR81gyCSnzkFi8nwpmZrpE2ZUH3w2CqRlxxn4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiL2E3MjAxNDg5ZTNfd20.webp",
+      "https://resizer2.4zida.rs/mekthKDwOoa4-6m-_X_GdpkhgdfjtkwwIOlRsRSwDDI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiLzM0NGYzNjYyZmFfd20.webp",
+      "https://resizer2.4zida.rs/OpAJ7EnB-i6ROExON2Ain5JtH3yu4pjk5o8S3YGOf18/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiLzBjOTY0MWNjNzVfd20.webp",
+      "https://resizer2.4zida.rs/4BHMp5wa1t5SO0Z7jrr1aU9v6xPV0cxhPNy1ECQDbCk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiL2ZmZTdlYjA3YjVfd20.webp",
+      "https://resizer2.4zida.rs/2_1YJd79603oC-yA1aAN3Vai2t9nSejM9EwhRtVOeZE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiLzZiOWU3MWQ2YzRfd20.webp",
+      "https://resizer2.4zida.rs/JyDRYZBGDe1BGKOjRcpcd4VLd6KWJJ_t1CXwPCzHXhU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiLzY2NTU5MmQxMjJfd20.webp",
+      "https://resizer2.4zida.rs/AIxGc7mKueNmkhLxP-YfuLHTnHMnOgrI5pBfEhuCT1I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiLzgyNDJjMWJmY2Zfd20.webp",
+      "https://resizer2.4zida.rs/bzgiKAnq1eIBPAHoYuFVPMs4DSTqOvMSyryzXC782yw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiL2E0ZTI5YjJmZGRfd20.webp",
+      "https://resizer2.4zida.rs/qtkD2NHQTLhVwaNIa-MEndVwUn4mP7u1oMoj6EbiRh4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5MzA1YjQ0MTU4ZDk1MTY2MGUxMzdiLzliYmYxZDM2ZWJfd20.webp"
+    ],
+    "place": "Radijalac",
+    "title": "Dvosoban stan na prodaju, Radijalac, 93.500€, 53m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/dvosoban-stan/6a9305b44158d951660e137b",
+    "tabTitle": "Dvosoban stan na prodaju, Radijalac, 93.500€, 53m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/41IZtRSV_0LT7Lc04bSjJgFSNwiaakQNTnsnDjdencI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmL2ZjOTVhZWQwOGRfd20.webp",
+      "https://resizer2.4zida.rs/gkv0csZHjaD_IAY85Kt9xAUoYo3kzjgF324u90X02_w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmLzBlMjUxODQ5MTJfd20.webp",
+      "https://resizer2.4zida.rs/B8mMHWVCtKHfW2GEY5RnZ-TV1y70qmfFVeO-v2kf8u8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmL2NiYWQwYzMwN2Ffd20.webp",
+      "https://resizer2.4zida.rs/VbYeGhYpYURZtwld01U0FKlmAnaEkQ2kSn_a9XaQNuA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmL2UwZjg1ODZiMDlfd20.webp",
+      "https://resizer2.4zida.rs/jIeoUGJTey1OAB6vZcQhCuiGavtDyg4ty1uZR1ikuhs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmLzVhNTcwMWVjYmVfd20.webp",
+      "https://resizer2.4zida.rs/FHU5fg5BV71xDrYQtlEf5lcQKuH5Wc2kLrMmUCQ7RbA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmLzVmYTk0ZTQwNzlfd20.webp",
+      "https://resizer2.4zida.rs/Fl43E_wVYTXypuM5blCHO9pGtqXETNB3qb1epOrmtVQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmLzI2NzI2Y2I3MDhfd20.webp",
+      "https://resizer2.4zida.rs/VeSn7oM6j97afiL2Q9lKz9OkR6xPka477F1vAP18Zgg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmLzA2NTJkYWE3NDZfd20.webp",
+      "https://resizer2.4zida.rs/1khSDVG6Ykta7dMFmXAhTtqvfcL7blGULoL3fS_0VtM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmNTczNTk1NTQyN2Y5NDkwMDdkMmZmLzAwMDJkNjgwMzlfd20.webp"
+    ],
+    "place": "Kertvaroš",
+    "title": "Dvoiposoban stan na prodaju, Kertvaroš, 98.000€, 70m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/kertvaros-gradske-lokacije-subotica/dvoiposoban-stan/6af5735955427f949007d2ff",
+    "tabTitle": "Продается двухкомнатная квартира с мансардой, Кертварош, 98 000 евро, 70 м²."
+  },
+  {
+    "heating": "Struja",
+    "photos": [
+      "https://resizer2.4zida.rs/Y732ggx5MeAFFdvGnaFlbkZN0eKzj_avVdphSccPCbk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlL2I3ZjhiMWZmMzJfd20.webp",
+      "https://resizer2.4zida.rs/RpQf6t2zMRTjSQKgRzn-lb64hFh8Ph23EqS-7gzkd90/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlL2U5MjU4MmMyMDZfd20.webp",
+      "https://resizer2.4zida.rs/Bk1qMFWQYfJxGoFLfoYel8-TCSlxkr6u_fQI7YfBmJ8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlLzg0MjIxODgzYTlfd20.webp",
+      "https://resizer2.4zida.rs/cg3fcEmr09EfsxBKVibhCS7Ps0DuvaeiSssC_uZhZLU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlLzQzODM5MmM1OGFfd20.webp",
+      "https://resizer2.4zida.rs/TZyF3DuSiYLWPnqebRSAlfJADVg0W-Nqh0B2ITtykBg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlLzA0NjY3NzEzNjJfd20.webp",
+      "https://resizer2.4zida.rs/hXo65qpp5Yqp-nuKb3P5HBlV0MMe1nCzdQOlzvyq9ik/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlLzg0NmRmZjg1Nzhfd20.webp",
+      "https://resizer2.4zida.rs/GZ7xTUDLgdbTDoMsakqX1cdCDvBrIjLDdgfDKCKxuNI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlLzY1ZTBiZGI1Y2Zfd20.webp",
+      "https://resizer2.4zida.rs/QPHApial0UJ4joC45MTFS9c3IdkFiKsezToAc8HpC-Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlLzNkMjBmM2MwMTRfd20.webp",
+      "https://resizer2.4zida.rs/OJEXngeZXE4MnPNyI43XGuxMEL1ZdIJSAkwKha8XJsE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjYxMDBjYTQ2NDU3ZGJmZjg2MDdhMjNlLzEzNmJlYWM1ZDlfd20.webp"
+    ],
+    "place": "Novo Selo",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Novo Selo, 90.000€, 86m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/novo-selo-gradske-lokacije-subotica/dvosoban-stan/66100ca46457dbff8607a23e",
+    "tabTitle": "Dvosoban stan na prodaju, Novo Selo, 90.000€, 86m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/akHQ7BurUgy9_wZQE9dvfckaKcIUSvoSSeMouiNNgBQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjk4ZjZmMDVmYTllOWI4NGRiMDQzOTA2LzkwMjgwNzNhZjJfd20.webp",
+      "https://resizer2.4zida.rs/NncZcs3bINc4gl5YkvvFbiODSnEE29gLs9WZHYRJgto/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjk4ZjZmMDVmYTllOWI4NGRiMDQzOTA2LzJkNWY5NjI0NTRfd20.webp",
+      "https://resizer2.4zida.rs/X81M2QDTCZHuHAM07nkLqlLGoS2Vsf-XXqzlxoO5kMI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjk4ZjZmMDVmYTllOWI4NGRiMDQzOTA2LzAxMTMwZDE3NmVfd20.webp",
+      "https://resizer2.4zida.rs/-tbobkM8mgVuNTUIuy7KpaiLYVlnmcrfQoMZzz05bPw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjk4ZjZmMDVmYTllOWI4NGRiMDQzOTA2LzFmOTAzZDg5MDNfd20.webp",
+      "https://resizer2.4zida.rs/yanz5KMGuY0AMdUqHeoAJzfYAb8sKSLQdtU46pNdysw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjk4ZjZmMDVmYTllOWI4NGRiMDQzOTA2LzYzOWVkNjE3ZWJfd20.webp",
+      "https://resizer2.4zida.rs/bgp95Z17kgjgqfP_cwj2mkQEVtWobl22Ckdi9T2gyyI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjk4ZjZmMDVmYTllOWI4NGRiMDQzOTA2LzA4NWI1MzU5ZTZfd20.webp",
+      "https://resizer2.4zida.rs/d9p1-CUmDGeVyAxCzmqVbJ0renI065Fd57Z8nFixDlE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjk4ZjZmMDVmYTllOWI4NGRiMDQzOTA2LzhjMDliZTFjNTJfd20.webp"
+    ],
+    "place": "Radijalac",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Radijalac, 82.000€, 57m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/dvosoban-stan/698f6f05fa9e9b84db043906",
+    "tabTitle": "Продается двухкомнатная квартира в Радиялаце, 82 000 евро, площадь 57 м²."
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-2-gradske-lokacije-subotica/trosoban-stan/6b1816c71dd73a3cf8066e17",
+    "photos": [
+      "https://resizer2.4zida.rs/Kowpoi4vmSEQ5GJwoUFC4O-zU1IIF_XLM6iGd49T1Ts/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzJmMzA3ZDU2ZTZfd20.webp",
+      "https://resizer2.4zida.rs/8cCiRaIX3XDJIx9jXIMGEQeGjssLkTQVrOE8HEFI6uE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzhhMGQ3MzVmYWVfd20.webp",
+      "https://resizer2.4zida.rs/X89KERm1DWDx9xchAaHmL-hIbSKD2iStI0lA-TN7mhE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzBiMjdjNWI0NjFfd20.webp",
+      "https://resizer2.4zida.rs/szOcIFsVwcJs7leEOGBHcya8_qMV0qxpXYPdROJHWto/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3L2QxNmExMWVmNDlfd20.webp",
+      "https://resizer2.4zida.rs/vqKixeqoZ8EOmF6J7Q5fyEBeGxHr80PPSAVakTASh8o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzNjZDZkYjI3MmJfd20.webp",
+      "https://resizer2.4zida.rs/0rdbawVAzwMXWf_N_WApJ8QA8r3iXtt7VmAnlOhvQnY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzU0MTBmODQ4ODBfd20.webp",
+      "https://resizer2.4zida.rs/qUmHOpB73JjHqjWRG_b3s79bZPGQhEg2A8rxtVJCJJY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzBhZTlmNGExZGVfd20.webp",
+      "https://resizer2.4zida.rs/NeWVzauoTezGdg7VoIYKX_joUIHlDhj-8VGoRps27rg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzI3MmFlMzA2MjVfd20.webp",
+      "https://resizer2.4zida.rs/ogGeriuMmBjOmLPXXe0zr16r9pKJPCDll8Gu1WwR4yc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3Lzg4NzNkMDc0YTNfd20.webp",
+      "https://resizer2.4zida.rs/uD7rMCqjA7Z3hjmL2olqF6VZrBIhshlhSG8SOSH5uhg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzEzMjhiMzJlNmRfd20.webp",
+      "https://resizer2.4zida.rs/F_QAsQShS2Jvr0oc7L_Dw1EaulB-LxdyqbXt8zfQUeQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3L2ZmYzVkNGY1ZjRfd20.webp",
+      "https://resizer2.4zida.rs/oUzYWkAnJRV3z8RkaouzxpjVI7kjcM6DgyXYaYGHhlM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3L2VmMzgxYWNjYTdfd20.webp",
+      "https://resizer2.4zida.rs/ie2j1OI61g29MXuvBo3CepHH6D56DnWiXHPRxhGJXtU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxODE2YzcxZGQ3M2EzY2Y4MDY2ZTE3LzM1NDYxYjlkZTRfd20.webp"
+    ],
+    "tabTitle": "Продажа трехкомнатной квартиры, Trg Žrtava Fašizma, €65 000, 56m²",
+    "title": "Trosoban stan na prodaju, Trg Žrtava Fašizma, 65.000€, 56m²",
+    "heating": "Struja, Podno",
+    "alternate": "https://www.subotica.com/nekretnine/stan-trg-zrtava-fasizma-id149853.html"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/DWTS8ZMUs4G9Mxq_TFzZoA_Qfg_mS-ag7-iWDARayj0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzLzZkYWU3MTg2YmVfd20.webp",
+      "https://resizer2.4zida.rs/NCBMl_T8MKPpcNz1rTVDpWKKoj93F8_DLR7XVGBUEd8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2FjMmI2NWRlNzlfd20.webp",
+      "https://resizer2.4zida.rs/XiZnSfuzsezjdqq25eOVnEQDC5vwI2Mwlw1lfcvD0lY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2Q1NTY4MDc5NDZfd20.webp",
+      "https://resizer2.4zida.rs/Us1ALxnf39-yyDT4RF8wXmw1aC5YAicCAGcbUA0UzLc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2IzYjAyMTY5YjBfd20.webp",
+      "https://resizer2.4zida.rs/mm1Fg3UYMTON4gZuw_6K7viDLdHXHM_S2VS2bzefPGA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2QxNDE4OWYwYThfd20.webp",
+      "https://resizer2.4zida.rs/29cunR5XhgcKihQfUOdwg5MsMaf03ITx0j2J1rQeTSs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzLzU3Mjk2YzQxYzhfd20.webp",
+      "https://resizer2.4zida.rs/k2sO6OIshcmmgZubH1dHKJ2Crf-PHvqL_sx9x0v6RPg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzLzE3M2RiMWY5OTdfd20.webp",
+      "https://resizer2.4zida.rs/wVqa1yFa7Sk-QIdDp9qgJ5DWbPLlGLg5_4eE08hEUwQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2M3ZjhkMmQ5MDNfd20.webp",
+      "https://resizer2.4zida.rs/eoI6NhTSJqvVsZYEdAbNev5MDZLniRxJzFKGAiUIVWo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzLzA4YTBlNGI2NGJfd20.webp",
+      "https://resizer2.4zida.rs/lAYaSFKvclmPLk775ORuOxBzjHPAOOl0jZqQlFpe_6E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2Q3MGZmMGE5Njlfd20.webp",
+      "https://resizer2.4zida.rs/Qz8pPxYDSNJw7wiOVkNdWIs9d_c5emzUNhZbhsWKHkM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2QyY2FmMTQyMjVfd20.webp",
+      "https://resizer2.4zida.rs/J6eeUk7MkyPtmmtn_Pyti6oI2w0JczdP6J9wW1nixH0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzLzg4ZTk3OGVhMjJfd20.webp",
+      "https://resizer2.4zida.rs/AVnYNDd_W_JfhOFc9qIdVBLaEAAVlIoNtDlWueqM678/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2JlMWNlZGM4MGNfd20.webp",
+      "https://resizer2.4zida.rs/7aFkG00NFh_LVZ39Yowrz2BTwNSPZA0T1XXHc36HMEM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzLzYxMjY4NDgyYzdfd20.webp",
+      "https://resizer2.4zida.rs/LpwlItEtDrh5Y2mW-cwEhlYsrpYLkcLeSuPzBDaOunQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzLzhiNWNjMjIxNjVfd20.webp",
+      "https://resizer2.4zida.rs/JdmWfVNRMBeWhTSCQHmvOEbxy-ATDYfPT3M8TxptwXw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlmYjI3ZmIxOTdiNTI5ZGE3MDE5NTgzL2Q4MTQ5MmI0OGRfd20.webp"
+    ],
+    "place": "Centar 3",
+    "title": "Dvosoban stan na prodaju, Centar 3, 87.970€, 46m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-3-gradske-lokacije-subotica/dvosoban-stan/69fb27fb197b529da7019583",
+    "tabTitle": "Dvosoban stan na prodaju, Centar 3, 87.970€, 46m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/trosoban-stan/67657ca0db7bca744b0a7173",
+    "photos": [
+      "https://resizer2.4zida.rs/frRJiZn8TfJuUCnly_KIlkVKKCibohRzy5dOF99pN5s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjc2NTdjYTBkYjdiY2E3NDRiMGE3MTczLzJiOGRmYTRlZDhfd20.webp",
+      "https://resizer2.4zida.rs/MkDxWa826UQjfjxzAJxb4TbKoQt0iokmdFuf2xfbjmU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjc2NTdjYTBkYjdiY2E3NDRiMGE3MTczLzFhMjA1NDdjNzVfd20.webp",
+      "https://resizer2.4zida.rs/95K58CpjsTVqfFHwwQqybN-jfJnKiBy3HAQnvaZdP-Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjc2NTdjYTBkYjdiY2E3NDRiMGE3MTczLzNjNTcwYzEwYzdfd20.webp"
+    ],
+    "tabTitle": "Trosoban stan na prodaju, Ugao Kumičićeve i Matije Gupca, 99.702€, 55m²",
+    "title": "Trosoban stan na prodaju, Ugao Kumičićeve i Matije Gubca, 96.933€, 55m²",
+    "heating": "Gas",
+    "registration": "Nije uknjiženo"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/TKoDc_BC9TuKEAJaY502mTYt0IE5EploLYrvu2cPZO0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlL2JmMTAxN2I1YWNfd20.webp",
+      "https://resizer2.4zida.rs/-4SjcOrpUI8v-TkpmOAmiqU4sfdhWP3Tt1k-xk-GoEo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlL2UwMzJiYjc3OTVfd20.webp",
+      "https://resizer2.4zida.rs/6jaJXO6xQwq-JXzcFEJhIfkO6JNxd-yInHnsx2dP5TI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlL2U0Njg0NDE2OWFfd20.webp",
+      "https://resizer2.4zida.rs/JobiZnnkqDaeTKjM1_KdWkCWRdYgmuJyIeFDvs9bNRM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlL2U0ZjQ4NDgxZjhfd20.webp",
+      "https://resizer2.4zida.rs/U_0v0DvZDWHidXTnoVQCM1yL81Vv0n_OicY2U8soMFM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlLzQ4N2EyZjJiZGRfd20.webp",
+      "https://resizer2.4zida.rs/Ex5E_LBlxv_t8aKbpE3edqBMMeX-1pr8VflsQ0CybJY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlLzMzNDYxYzdlOGNfd20.webp",
+      "https://resizer2.4zida.rs/kpFNgIFRGSJQPJQhvCXK4DEpsGhL61DP5g7NSrkJxSE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlLzZmNDAwNjExM2Ffd20.webp",
+      "https://resizer2.4zida.rs/Al5yWeg7bpIVHtceKFddzKrt1rnwSu-B4mO750Kig-M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjdmZjllOGFkODM3ZDFiZjM3MDM0MTFlL2Q4ZjFjNTQ2ZTlfd20.webp"
+    ],
+    "place": "Centar 1",
+    "title": "Četvorosoban stan na prodaju, Centar 1, 83.000€, 104m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/cetvorosoban-stan/67ff9e8ad837d1bf3703411e",
+    "tabTitle": "Četvorosoban stan na prodaju, Centar 1, 83.000€, 104m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/trosoban-stan/6a4bd9c2cee2fbc89c08d0d7",
+    "photos": [
+      "https://resizer2.4zida.rs/VroMCgMVN5Cs_b3z2wWeUr2wJbaWO3rwZdad7ZpI9z8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3L2Q5MWUwYjQ0OTVfd20.webp",
+      "https://resizer2.4zida.rs/e56oiKCR01bkLK818R5cXVlEIBmsUeihfenUpsFhJdI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3LzhjYzdiYTc3MzFfd20.webp",
+      "https://resizer2.4zida.rs/fmqBPEl0kVPdDaTjSrwrNTu0uaYVbt6RoHDKkEm2PVE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3Lzk5OTQ5ZjkwN2Vfd20.webp",
+      "https://resizer2.4zida.rs/zp1sXevj85-qJ4rpEMp_PeVt7d_STkkDh47p9v9Jkiw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3L2YwZmQ3NzRhNGJfd20.webp",
+      "https://resizer2.4zida.rs/UlJU9DJpu5SDPf19ZTrMJ3n0SFJM8jvYxJt_KUA-Iy4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3L2RmMWEzNGU1Nzhfd20.webp",
+      "https://resizer2.4zida.rs/j65f9gqfr-zOeWEw-vs3l2I_4ZUFSsIPynrHHC3uIvc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3L2Y1MGE1NmUwMDdfd20.webp",
+      "https://resizer2.4zida.rs/H0nLkR8PpxYt9ihl8UnItXkea2Wd_utIzJrMyuUF1Ws/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3LzQyOGQzYmJkMWJfd20.webp",
+      "https://resizer2.4zida.rs/v5wWab30ylfvDpSr0xXWaInA3pjPH-D4lDHh189VtRo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0YmQ5YzJjZWUyZmJjODljMDhkMGQ3LzVjMjc5NzZjNGVfd20.webp"
+    ],
+    "tabTitle": "Продается трехкомнатная квартира, Центр 1, 82 000 евро, 67 м².",
+    "title": "Trosoban stan na prodaju, Centar 1, 82.000€, 67m²",
+    "heating": "TA peć",
+    "registration": "Uknjiženo"
+  },
+  {
+    "heating": "Struja",
+    "photos": [
+      "https://resizer2.4zida.rs/cEsxOJmNKy9NXg94gJpbZ4kdI7Z1uMO7qyk7oaPQku4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxNzEzZDM4OGYzOThhYjExMGRiZWE2LzY2YjdiNmE5OGNfd20.webp",
+      "https://resizer2.4zida.rs/o6XIYPboOGg-oFrJrYvXi-fzqhXivj1IchpWgA934Hg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxNzEzZDM4OGYzOThhYjExMGRiZWE2LzM0NGQyZWU3OGNfd20.webp",
+      "https://resizer2.4zida.rs/ijRo42hyzQ7qLJM3FJaQscrOQgnPwXuCyr9ulbx1jXA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxNzEzZDM4OGYzOThhYjExMGRiZWE2LzM0NDhmMDU0MWNfd20.webp",
+      "https://resizer2.4zida.rs/IKGiFdj5AxEL8EE84bYZHC-MY9q79lkUUaKSM-frOTU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxNzEzZDM4OGYzOThhYjExMGRiZWE2LzY3ODJiYWY5ZWZfd20.webp",
+      "https://resizer2.4zida.rs/DCcUFBaJzEK7WeLunhphkh0ROCHpkgmkdSnuWGDVacg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxNzEzZDM4OGYzOThhYjExMGRiZWE2L2JmOWU2YzgyNDdfd20.webp",
+      "https://resizer2.4zida.rs/2vUhPBCOGUlu0TClEysa3DMMp-gnM3bnTes8zrQsia4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxNzEzZDM4OGYzOThhYjExMGRiZWE2LzExN2FjZWY3NWFfd20.webp",
+      "https://resizer2.4zida.rs/E-3pzKE_NSdEbK1BmH5XRz12DCY6wpeUfTVu1Bv1eFQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxNzEzZDM4OGYzOThhYjExMGRiZWE2LzViZDYzMDcxMmRfd20.webp"
+    ],
+    "place": "Kertvaroš",
+    "registration": "Uknjiženo",
+    "title": "Trosoban stan na prodaju, Geze Čata 13, 85.000€, 65m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/kertvaros-gradske-lokacije-subotica/trosoban-stan/6b1713d388f398ab110dbea6",
+    "tabTitle": "Trosoban stan na prodaju, Geze Čata 13, 85.000€, 65m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/5yW0ovlm4HExe8qUnqKwxcPfqljLaP9hzuqp2LaFB3w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMDEwZTc4N2Y0NzBiMmU1MDlhMTQxLzczZTZiODIzOWJfd20.webp",
+      "https://resizer2.4zida.rs/Orzm3sVMF5MDlfO1YhQI0uM-lCZ5Y_E9504eodtaev8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMDEwZTc4N2Y0NzBiMmU1MDlhMTQxLzNkN2M4OTgzYWZfd20.webp",
+      "https://resizer2.4zida.rs/taXNFhoMsEibJ8QJwsQO35vAymhNiYdFYJN7VDN4Vj8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMDEwZTc4N2Y0NzBiMmU1MDlhMTQxLzAyYjUwNjkyMWJfd20.webp",
+      "https://resizer2.4zida.rs/-y92C-UubIFoHCQpHLazxu2L1MQfMuBCcOz9cPjTWOo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIxMDEwZTc4N2Y0NzBiMmU1MDlhMTQxL2Q0MzM5MGQ5ZWNfd20.webp"
+    ],
+    "place": "Centar 3",
+    "title": "Dvosoban stan na prodaju, Centar 3, 87.840€, 49m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-3-gradske-lokacije-subotica/dvosoban-stan/6b1010e787f470b2e509a141",
+    "tabTitle": "Dvosoban stan na prodaju, Centar 3, 87.840€, 49m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/jednoiposoban-stan/6b0e9f2a2fd50a3dd204400b",
+    "photos": [
+      "https://resizer2.4zida.rs/cf1qI55OMsfaSXXQjBIWm9HNNhAw5um9Ln8XqPzu5pc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2NlYTNmYjNhYTRfd20.webp",
+      "https://resizer2.4zida.rs/j7b5j8ojE-ZaJxy1cDF0rdAqPs--linfKz4Qe2mnWY4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzI2M2ZiYzkwNmVfd20.webp",
+      "https://resizer2.4zida.rs/eOtTdvugWAWwRMlg0UldvtdT1qEA3jdEeumqt3rjPtM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2I4MDhlYTljNzJfd20.webp",
+      "https://resizer2.4zida.rs/4krb-a_HBmElQfDU85w_9rs-MXw_vkGnfwA-pYoyk0U/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2ZhODM0NmFiYTZfd20.webp",
+      "https://resizer2.4zida.rs/ShsLqXnTA98z46BisXOcAVPE5OIpe91d0y_n_2u37Yk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzkxNGE0ODRkMjFfd20.webp",
+      "https://resizer2.4zida.rs/SnKQJJYxxP402uvyq2JZxtdCxD-qh6YEQeZF_73OZ-w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzkwOTA4ODZlOThfd20.webp",
+      "https://resizer2.4zida.rs/sX2Y-BmnKyqzWwE1plFFxjx7ZJY_ynXtFHoqdXJODEU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzE3ZDljNWU0NWZfd20.webp",
+      "https://resizer2.4zida.rs/Ptdf-r5nOKKq3_K6iH7CqvZyTovwWyQr8idJGliy8B4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzNhYzRkM2U2M2Zfd20.webp",
+      "https://resizer2.4zida.rs/Nt0PtrDlxMYMciw-JsMvP9ZtuWz2gV5KC-R6l6QOkvU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzU4NGIwMjI0YTdfd20.webp",
+      "https://resizer2.4zida.rs/aQYwNYzoNjkQI39vtcjp38dSnP2YTjIyfOVePOJaBgU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzExZThiMTMyYzVfd20.webp",
+      "https://resizer2.4zida.rs/zS1KHSEZDjrUDjuc0OH9d43vXM712JykAmbObHI4fvQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzFlOWUwNzQ5ZmFfd20.webp",
+      "https://resizer2.4zida.rs/mSBov5viSRFUxNiF3jy9aVuL7kHeqirAN4ypbkSWi08/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzJmYmFiMTk3ODVfd20.webp",
+      "https://resizer2.4zida.rs/aW0LpfBkAn4ObwtGZXZHxIy9Y7YHYsXyhxSJDlKBr8w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzAxNjUzODBlZDZfd20.webp",
+      "https://resizer2.4zida.rs/9ICMR_awJ04bkLL-7Y2MG9UyECgi_ZTQjXteXdsCdRA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2I2MGI1NmFlNmJfd20.webp",
+      "https://resizer2.4zida.rs/Zg-7s2eGCXYsv5EbHf0WzQ4oHrBpEFdEbDTCTVDkarg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzQwYjQwMGJmODFfd20.webp",
+      "https://resizer2.4zida.rs/qguZJ-09xYkWzuwdXpVbjW0bSagwWNAm39wKggyQfl4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2I1NGQzODAwOTdfd20.webp",
+      "https://resizer2.4zida.rs/vrEZvo5vralbOn2X25NoFT1P9pU9zAJKAxX-iqKLXG4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2ZiOWQ3MmRlM2Jfd20.webp",
+      "https://resizer2.4zida.rs/j41thA58W3_o18RH7kV9wzHDPvFSic0ZMqf-FC0tQKg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2Q1ZGU4ZmQxODhfd20.webp",
+      "https://resizer2.4zida.rs/ZixksLHm9YJDfuQW8vabw_XUCdPuczh5RqEeo0i7xto/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzhkZjQ4ZDdkNDRfd20.webp",
+      "https://resizer2.4zida.rs/6Lv80Yx283NAALvXR8qCXihqVTZOt-Wc5CkkObbf1I0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2MzMGVjZTE1Yzlfd20.webp",
+      "https://resizer2.4zida.rs/MVAFTEPb7eI5wvctm1Sga0wQFAddVQ_UAuI1YH6dmQw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzU0YWEwMWFlMjFfd20.webp",
+      "https://resizer2.4zida.rs/BfaKynk40UGy8FFEE7kXLULwdPersHW7R7jjqyW5IPE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2MyOTZiMzkwMDNfd20.webp",
+      "https://resizer2.4zida.rs/GE-tdjfu75u8oWMfE3QJHHgMyG3SfQey_AXxQRSdVIE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiL2ZmNWYyNTViMDVfd20.webp",
+      "https://resizer2.4zida.rs/EoRYEr_TtJ-65uldB69YYk2pyDWxnW6VbknSJjZOohs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzI4ZmY2MjU5M2Rfd20.webp",
+      "https://resizer2.4zida.rs/_UUUBqYZdcsBrhWy5GO2-T5csZJaHTxRkpfPHHiGlAA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwZTlmMmEyZmQ1MGEzZGQyMDQ0MDBiLzRlMjAxMWEwOWZfd20.webp"
+    ],
+    "tabTitle": "Jednoiposoban stan na prodaju, Sterijina 33, 88.000€, 42m²",
+    "title": "Jednoiposoban stan na prodaju, Sterijina 33, 88.000€, 42m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/dvosoban-stan/6abe7deb1dc6f20e5c0aa0dd",
+    "photos": [],
+    "tabTitle": "Dvosoban stan na prodaju, Prozivka, 92.185€, 49m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-3-gradske-lokacije-subotica/trosoban-stan/6ae0d412b7989653a300fe18",
+    "photos": [
+      "https://resizer2.4zida.rs/10xY2MgKvtIIqFeb1dpodhpSAg5bYeBLUNInUzunsgw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzdkMThiZmRmNGFfd20.webp",
+      "https://resizer2.4zida.rs/85sqT-09vyXTXNrOPEKCOFZWDh8khAvwG0l4Jj6eahQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzBkNzdlMjhhMzRfd20.webp",
+      "https://resizer2.4zida.rs/BsNjYZ7InC4rKJr-6Kn8BHGQA0AbzlHA4MY6cFjdBBo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4Lzg1NzNiMzUzNjZfd20.webp",
+      "https://resizer2.4zida.rs/v9bF5y0odrThbDHigpyf6LIdh9n5NEQ_aVINjzd_rvk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzRjMzYxODkwY2Nfd20.webp",
+      "https://resizer2.4zida.rs/lbYm4OMuezS7H1jZIK_1s-a7o9pqr21wFUHMxwvhVB0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4L2FhOWFkMTI2Njlfd20.webp",
+      "https://resizer2.4zida.rs/2lmBSkmyWf_EBtjLChn78Pcb_X5UtF_PkLwK4BYV7pI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzQ5NTkwZWYyNGFfd20.webp",
+      "https://resizer2.4zida.rs/6Tq5DHlW2XEOhtGpM3DHHRJc0QOorM6CzxtT-6gJghY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzE1YTgzN2IxYjVfd20.webp",
+      "https://resizer2.4zida.rs/6WbJCuL3BtvtT8UlQVvrUGzpK19xw_RYHea9i2ZJCY8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4L2U0MzhiZjdmMzdfd20.webp",
+      "https://resizer2.4zida.rs/C4C7YIADJyZkMhkGyEW6KTTPk4vdZqSxsh3C2zooFmM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4L2EwOTE0MmNjNDVfd20.webp",
+      "https://resizer2.4zida.rs/fNemzGvKLEsOFYD2euw4lTMBt4-7mnrt6eZdurTNlJo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4L2YwZjA0ODc5MzRfd20.webp",
+      "https://resizer2.4zida.rs/zZeEkUIaDKWeF4E3r-76C0ZB_7CG75-JwR-22AraWck/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzVmMzg2YTYwYmZfd20.webp",
+      "https://resizer2.4zida.rs/hcuopuSdYvak7gfy7H95g5dHDQZ7uR4pYe4kQ4HqG4o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzBiYmNkN2FlZDJfd20.webp",
+      "https://resizer2.4zida.rs/xkNYJQKR5xQDW-aqFNJP7nIvxBtujJ-7s6ucSOr614E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4LzQ4YzBjOWM2ZjBfd20.webp",
+      "https://resizer2.4zida.rs/K9BgWIcLnjxjlT0tFhzzkwsMQ_N92arLKuQZJ9qcLGw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4L2I0ZDYwNmExNGNfd20.webp",
+      "https://resizer2.4zida.rs/xVXKmXvtwGP8onUWZM1USuPyTOEZSWipAhrvBo8wsK4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMGQ0MTJiNzk4OTY1M2EzMDBmZTE4L2UzMTAwZTMxMTZfd20.webp"
+    ],
+    "tabTitle": "Trosoban stan na prodaju, Centar 3, 100.000€, 81m²",
+    "title": "Trosoban stan na prodaju, Centar 3, 100.000€, 81m²"
+  },
+  {
+    "heating": "Gas",
+    "photos": [
+      "https://resizer2.4zida.rs/ftAgxVljH7JmQYLO2K8WNzULZGxGaupKT7jBjP7_kvQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmLzY0YmIzNmMzNmFfd20.webp",
+      "https://resizer2.4zida.rs/QdwcZUCnXEZMvfD6IwIxzwiUsqNpxF2C0qgfwZL5BN8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmL2I2ZTEzZWFjNGZfd20.webp",
+      "https://resizer2.4zida.rs/fHwV8PrQsksSEJYq5V38qBp46Urup5se43N7QHTPFZc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmLzg3ODI1ZDE5NTBfd20.webp",
+      "https://resizer2.4zida.rs/pFibY3Wx-tLThWVWFCqirHPtEBU2r-vFPe_oNwqt7J0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmLzliNzYxMTA4YmZfd20.webp",
+      "https://resizer2.4zida.rs/a2qXIWecNreHzUvyobKtmYHy-SQQvMNQPjbVaSMaoPg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmLzNlYzUyZTVlMWRfd20.webp",
+      "https://resizer2.4zida.rs/jkq7fUI6g0ZdPNRAmphppOrgZJe9mdvsr7tNgvgdCdQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmL2ZmMzc3ZDM2ZDJfd20.webp",
+      "https://resizer2.4zida.rs/mgD2iH5HpI72UQvY4VlhbD35Qr-5Goa3dJ-HRGSBtY8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmLzFjMGNhMzFkOGNfd20.webp",
+      "https://resizer2.4zida.rs/ijCqgJ-WQIq1ZJ8--zRPWXJw5dWk_aLGOmhWca2Ky2U/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE5OWM5YTJiYzZiODEyMzJmMGQ2YTRmLzFhNjM2ZTRiM2Vfd20.webp"
+    ],
+    "place": "Centar 1",
+    "registration": "Uknjiženo",
+    "title": "Dvoiposoban stan na prodaju, Centar 1, 79.000€, 65m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvoiposoban-stan/6a99c9a2bc6b81232f0d6a4f",
+    "tabTitle": "Dvoiposoban stan na prodaju, Centar 1, 79.000€, 65m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/8jvB0zTC5QeakVLlp26ASItfZHI6ThiBm8US09zsCiM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzLzAwNjM4NzMzODNfd20.webp",
+      "https://resizer2.4zida.rs/QNRAPNkR-U_Zu7iqdvR3ZRIiIBVRNXzoh9iYlsVLvG8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzL2RhYTUzZGUxY2Zfd20.webp",
+      "https://resizer2.4zida.rs/6A4hvBT9JYULu-Fe-EPQL_8Mit03eLFcQj2HUP5ACGY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzLzAwNDQzZjVkZTlfd20.webp",
+      "https://resizer2.4zida.rs/VLX1sWkEY1z5aaULy71RYXr3zkjOmxunjQqaYmf-MrQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzLzhkMDY3M2M0MTNfd20.webp",
+      "https://resizer2.4zida.rs/Q5H9fh4Pm_siKtuCGeT5dn0Mwh1HFqivebr_wu0TNtY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzLzFiOWRhODE3NDNfd20.webp",
+      "https://resizer2.4zida.rs/5ycUCG9u6qGGvcnCDRDKPwmFPyq2ASzydmZNPj9UTAU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzL2IzMmY5NjIyODZfd20.webp",
+      "https://resizer2.4zida.rs/dPEDPMwUAGb88SUN4eXUFetL0pm5t7l4JAVS2bsWeKk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzLzQzYzIwZDRjMDdfd20.webp",
+      "https://resizer2.4zida.rs/t8JfXlq7oxhdGfqw3l_NToN0dor4hNhFALjLhBZRUCU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiOTg0NTliMzllNjVkYWY1MDdhZWEzLzYyYWY1NTEyZjVfd20.webp"
+    ],
+    "place": "Radijalac",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Radijalac, 70.000€, 59m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/dvosoban-stan/6ab98459b39e65daf507aea3",
+    "tabTitle": "Dvosoban stan na prodaju, Radijalac, 70.000€, 59m²"
+  },
+  {
+    "heating": "Struja",
+    "photos": [
+      "https://resizer2.4zida.rs/ZFuBN0S_IZS6u0pXkSog6nqddlWRbo7jfqtVH-NuvLg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzU4YmZkNTIxMzFfd20.webp",
+      "https://resizer2.4zida.rs/YUlm3soFKy3RGrV3R73HyVdFPMZbmQPM7MKyDkBPQsw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzVhMTYyNGM5NDNfd20.webp",
+      "https://resizer2.4zida.rs/mK0k2nt6eFrtZfvQHjmYCApOAeKeb-3JDlti-weNshs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzhiZmU1ZmNjODJfd20.webp",
+      "https://resizer2.4zida.rs/3AfGUt5rzTBDh3fbYY0UQRKIFvUEFlUy6csh8cVE4Zw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzIwMTJiZmU4NWFfd20.webp",
+      "https://resizer2.4zida.rs/1Ogte6Trago6yxIqMUCscc8kNwVZuYnM9qCfa_jDzHI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxL2FkZjhjN2I3MTBfd20.webp",
+      "https://resizer2.4zida.rs/i3LTskywirFOl2vlituF0YDy3CZdD9l-RQilYHXZxLo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzBhM2RiNTY3ZGZfd20.webp",
+      "https://resizer2.4zida.rs/rcyFrs8oHzlVEVxC3om1_fAXSvEfpLuOzIPmAHB00DU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzdiY2YwZmVkMmJfd20.webp",
+      "https://resizer2.4zida.rs/A7dDkbAi2JgOWte37htlIUFE08rlqtUeGEdkyc9h8Zo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzMyZDMwYjU0N2Jfd20.webp",
+      "https://resizer2.4zida.rs/cPuRYCx5L0-Ilw3savY6geE7OU5Q1nR1YquvkcqXFDU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzNmMWRjMmRiNzhfd20.webp",
+      "https://resizer2.4zida.rs/zvj3uZbQlKF-PlPr3UqmRCXw2fOKZwYFl3tjBRbMX4g/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxLzJhMzJiNTI0NmJfd20.webp",
+      "https://resizer2.4zida.rs/gskQ31DG5qtvMhEUY8JmdbrCl9U8cRzvNYW5tgwbe5E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxL2EwMTA5MzBiZmZfd20.webp",
+      "https://resizer2.4zida.rs/qek_xSBN3r_lB6sqHKJIAwenTbJvgWikfsuk3srGI7Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1MGExNWIyNmI4YmY4Y2MxMDAzZDUxL2NjYzg1ZDYzNmVfd20.webp"
+    ],
+    "place": "Kertvaroš",
+    "registration": "Uknjiženo",
+    "title": "Dvoiposoban stan na prodaju, Partizanskih Baza 1, 63.000€, 47m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/kertvaros-gradske-lokacije-subotica/dvoiposoban-stan/6a50a15b26b8bf8cc1003d51",
+    "tabTitle": "Dvoiposoban stan na prodaju, Partizanskih Baza 1, 63.000€, 47m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/dvosoban-stan/6a3e3a1c68bad739700b682f",
+    "photos": [
+      "https://resizer2.4zida.rs/1I9N7Z38ehjQL3HvgShyWHqMfJADAr1jGAmLVH1_Q9k/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTNhMWM2OGJhZDczOTcwMGI2ODJmL2Y1MGU5OTg3ZjNfd20.webp",
+      "https://resizer2.4zida.rs/fYfwDIvrJXoImYI4KHht9H0RBa-wgVEiL0R9d5ONYrY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTNhMWM2OGJhZDczOTcwMGI2ODJmLzE3ZTBlZTJhY2Jfd20.webp",
+      "https://resizer2.4zida.rs/74aqevh5mxqQwejQivdVpMZuRyk8YZEysyTbd95TIWQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTNhMWM2OGJhZDczOTcwMGI2ODJmLzAwYmZmNGIxNDNfd20.webp",
+      "https://resizer2.4zida.rs/vyiwf0pma3K90gwaS96LXczhrC3UW2MEvVyskOVEcpA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTNhMWM2OGJhZDczOTcwMGI2ODJmLzBmNDNkZTI4Nzdfd20.webp",
+      "https://resizer2.4zida.rs/jPg572PZrNq1jthwOU7pdCzTHY0Tbf4AR3_AiHbyZEw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTNhMWM2OGJhZDczOTcwMGI2ODJmL2JkNWFmODU3NGNfd20.webp",
+      "https://resizer2.4zida.rs/Kvz7bZ3R9s2I6q3aT_y1NEqKxd8gszsJpd4EvVgQtB8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTNhMWM2OGJhZDczOTcwMGI2ODJmL2Q0MzY0NGQ1OTJfd20.webp",
+      "https://resizer2.4zida.rs/CEOA_CDfUPW2v_as-zrDAjiZXbEu7bVUKwBh4fnnikw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzZTNhMWM2OGJhZDczOTcwMGI2ODJmLzk3NTFjOWJhNDJfd20.webp"
+    ],
+    "tabTitle": "Dvosoban stan na prodaju, Prozivka, 85.000€, 65m²",
+    "title": "Dvosoban stan na prodaju, Prozivka, 85.000€, 65m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/jednoiposoban-stan/6a2d1fbea81f0f803b03e70d",
+    "photos": [
+      "https://resizer2.4zida.rs/at5mjKWYiMvZT_7RBDNh1bWvIZBmliTTfJ_7u5YLoMY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzhjNzZmZGZlZjJfd20.webp",
+      "https://resizer2.4zida.rs/3S5MIhB2g29K3RJzu64OjJA4j5Fh0BMZ0DfeIHt-ISo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2VhZWIwMDBjYzFfd20.webp",
+      "https://resizer2.4zida.rs/7qzE5rHVagwtg-O8i_zQmvVQPaYDFOLqWGwIlVI4uHw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2NhNWMyNDRhZTVfd20.webp",
+      "https://resizer2.4zida.rs/yFIKDKP7g2bPRwb3ijzTdw-dY-eXIoHtYlg_bOg9Ris/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzI0ZjRjNWQwYWVfd20.webp",
+      "https://resizer2.4zida.rs/lCI8aKa-iqknvY0XRmEwYQu4LuKAri5ZBieRdDTKP3E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzUwYmJjOGY0Yjdfd20.webp",
+      "https://resizer2.4zida.rs/pe-Hw1XTBXtOF-8yOL3CnEgWMpzeaWCPf7gO5cZmzc4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzA1NzJlMjJkMzFfd20.webp",
+      "https://resizer2.4zida.rs/dzYmn2A_6rcbF3WNTNbTA4dT79ZQv4XEWROdMTLM73E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2ZkYzNhZDM0Yjhfd20.webp",
+      "https://resizer2.4zida.rs/fPrUvRH4lbCc68Ly0n1zC44hDrGUjD3ZNTaujq5fRCE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzhlMGFhNjNjNmFfd20.webp",
+      "https://resizer2.4zida.rs/TgMHwZImN5oIfXy2O5aHwSFfsqDwW3X7IN_fHy78uMg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2RmYzcyZWNjMjhfd20.webp",
+      "https://resizer2.4zida.rs/nlaO4Jdkhbfq9h6XRZX_p85xU6Z-I09D9mpFe0bBEzQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2NmMzQ4M2JkYTdfd20.webp",
+      "https://resizer2.4zida.rs/R6ZOz8pynRYWFkXi7BsPM29qHa362bfdYapA1n3FKEE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzI3NTcyNDZmODZfd20.webp",
+      "https://resizer2.4zida.rs/XwfSSaXFzIgn4CFjRcU_UsvtcXizOycdnak1ksz7TXw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzkwZWExNjM0ZTBfd20.webp",
+      "https://resizer2.4zida.rs/B12HVn3per9BLjIkMGWIUr9ua-brTh3BeRs8dbN4ZYw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2ZlMjNmZGNlOWRfd20.webp",
+      "https://resizer2.4zida.rs/4PFMlwnGSWMreLHIddzbPrN1exRfvx3caV8iWKEn6Ng/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2EwNjRhOGY3Yjhfd20.webp",
+      "https://resizer2.4zida.rs/sEk403OAZUkdEsDeuelRuuaMZWWJQvMd5Uf7e1fb5rs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzEwZmYxYmMyYWFfd20.webp",
+      "https://resizer2.4zida.rs/rPSCpPVfLVaRlF1ynN8kEV43gyluTq-vWVh8CQr5-JI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2ZjYWM2OGUzYzNfd20.webp",
+      "https://resizer2.4zida.rs/E4_nZctRMiCafJy_BaNYemWAWlxOTJ1lyQA_HHfiJLU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2M2M2FmMjNjNWRfd20.webp",
+      "https://resizer2.4zida.rs/aeE1r2bIJGVNqOnMlDH4GNunS4WueRWoKBYDnkjM3jo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkL2ZkZDVmMGRiNTRfd20.webp",
+      "https://resizer2.4zida.rs/ItxvE3jaEJynjHb8lyFay6lY-dx3Ghz6lLvBCcx2R3w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzUwZTU4YjkyYzNfd20.webp",
+      "https://resizer2.4zida.rs/uf33CW3jvVSl-mw9ZOIcOOyxTDBoOUFYKdl7vkTTE-Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyZDFmYmVhODFmMGY4MDNiMDNlNzBkLzI4NzU1ZmYwM2Rfd20.webp"
+    ],
+    "tabTitle": "Jednoiposoban stan na prodaju, Boška Vujića, 98.000€, 49m²",
+    "title": "Jednoiposoban stan na prodaju, Boška Vujića, 98.000€, 49m²"
+  },
+  {
+    "heating": "Gas",
+    "photos": [
+      "https://resizer2.4zida.rs/Mks4NYKL3tnY0cgFxjW6k2XUutNhz_zOWH-N5GNf-I4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1OWU0MTdlMGNjMzIyM2FmMDk0MWIzLzc5MjAyMjc1ODNfd20.webp",
+      "https://resizer2.4zida.rs/qx-9X0xuENR0QfZf_HekIbYkmINzeFB3-BeGFGuHi2g/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1OWU0MTdlMGNjMzIyM2FmMDk0MWIzL2NmMWRhZmFjMDZfd20.webp",
+      "https://resizer2.4zida.rs/60cNPk1SMUjSGcNfz8p3e171mPZFsFYG9zTHPIWybTQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1OWU0MTdlMGNjMzIyM2FmMDk0MWIzLzIyOTViNjRkNzNfd20.webp",
+      "https://resizer2.4zida.rs/PB4bRriveeKmbFvDCUTgaC6Jg5FjiaKSr0MKxcT0ZAM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1OWU0MTdlMGNjMzIyM2FmMDk0MWIzL2FkZWYyYTk2ZmZfd20.webp",
+      "https://resizer2.4zida.rs/A4P1WJuMCU-gPsv-6jvzrSQA1WrFiuZGPGeCDfQS-B8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1OWU0MTdlMGNjMzIyM2FmMDk0MWIzLzRjNzE5MGU1MzFfd20.webp",
+      "https://resizer2.4zida.rs/YCrDM5fQRzov4SY_lnUKQFqdwdkEuMb-9VHN7qx9qTQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE1OWU0MTdlMGNjMzIyM2FmMDk0MWIzLzIxM2IwZjZhNzNfd20.webp"
+    ],
+    "place": "Aleksandrovo",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Aksentija Marodića 38, 85.800€, 52m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/aleksandrovo-gradske-lokacije-subotica/dvosoban-stan/6a59e417e0cc3223af0941b3",
+    "tabTitle": "Dvosoban stan na prodaju, Aksentija Marodića 38, 85.800€, 52m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/gat-gradske-lokacije-subotica/dvoiposoban-stan/6aeb12fc475eefd4ae023f0b",
+    "photos": [
+      "https://resizer2.4zida.rs/5K6VDu_orhD6zvRo6jrWLxZYlu7SIKrYu-wYzFfeg6o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzIwNmRlNTJhNGNfd20.webp",
+      "https://resizer2.4zida.rs/BvhM9StrHZ1xVxw1NJ3e3dLU6ty_EZkPk8EJfRuJPR4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzRjZDhlZTdmYTNfd20.webp",
+      "https://resizer2.4zida.rs/fcdhuvUEymQL3x3eJ6Wz4j8hUMgh-2zCjGKBvmcSelE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzNhMDFhMzQ0MjRfd20.webp",
+      "https://resizer2.4zida.rs/zObEyyLdM4NpWfkz7SigwbEvNW8i6FYCA0KSucI8AWU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiL2M4NTM5ZjZhYjNfd20.webp",
+      "https://resizer2.4zida.rs/DDrwKfdqB2LeYRoFkH2SoIILrvViXg2twskJlJ1zoys/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzVkYjJhNzI3Yzdfd20.webp",
+      "https://resizer2.4zida.rs/pjAXetDG5_huqbfqUESTQ0MY5J03W8UcCQY96KutE_w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzdkMzdjMDA5YzJfd20.webp",
+      "https://resizer2.4zida.rs/pJ04PNbL50FHjG7MqUG1maF4Sq_qaZaXp1euREkEuus/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzU1YmFiODVlYmFfd20.webp",
+      "https://resizer2.4zida.rs/eirdnODp8tx_ddQmV2z9PXawQr-D4yRSsprRxfnjxrE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzJmOWYwOTI0NWFfd20.webp",
+      "https://resizer2.4zida.rs/679riOKFuZM7B2neMgP04t4EOgK1Cku95sptTP6Rj54/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzIwYzA4Y2JmNzBfd20.webp",
+      "https://resizer2.4zida.rs/206NwuF6oetpDMvZEvCIolhgAnxipdK0zovgkhCBCiA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiL2YwYWZiZWQ2MTFfd20.webp",
+      "https://resizer2.4zida.rs/D6SJrkMal98ldRcM8QgNkPz7I_C6h9qX9xpZchQuywk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiL2NjYjk0MDgzZjNfd20.webp",
+      "https://resizer2.4zida.rs/ONuVqddUKRLaW1xFq6eAD5m_a2K8vyoedf6hfmp7CnE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzAxNTJlMTAwMTJfd20.webp",
+      "https://resizer2.4zida.rs/Qfg_A6tn3uPY_ngDopW_N4tP23zIftCuMjR8nCACWMU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlYjEyZmM0NzVlZWZkNGFlMDIzZjBiLzU3Y2IzMjMzOThfd20.webp"
+    ],
+    "tabTitle": "Dvoiposoban stan na prodaju, Marka Oreškovića, 99.444€, 50m²",
+    "title": "Dvoiposoban stan na prodaju, Marka Oreškovića, 99.444€, 50m²"
+  },
+  {
+    "heating": "Klima",
+    "photos": [
+      "https://resizer2.4zida.rs/uF7_WNL9qabD2-jcnAV4dn1ZUe5NB2EGWo-wRwTIvtY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzY2YTBkY2EzMzdfd20.webp",
+      "https://resizer2.4zida.rs/jr1_biYhdewHCpfjaAWsHN0SHSj_2n6RmmjGRSIn8VE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzg3OGJiMWVkNDVfd20.webp",
+      "https://resizer2.4zida.rs/iqAF6dq9ESfGJDNZoWJeW9wwET169oNdZ44JR-fKvpU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzL2ZlMGU5OThjZjJfd20.webp",
+      "https://resizer2.4zida.rs/7qQBJtcuiAipfnMc3CVdLtwvlL5HPqgVQUOpTXMTOn4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzZiYTA0ODc1ODhfd20.webp",
+      "https://resizer2.4zida.rs/xsxAPYNYHWqsO9KYnct1lO1oyZW5MvvhrO3umdtrpG4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzBkZWU1YmU1NWZfd20.webp",
+      "https://resizer2.4zida.rs/J3YXo4IDhQbutvNH7ourZ451XhF1QFZ02qcAUGuiHb4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzL2Y1NmUyZGZhOWJfd20.webp",
+      "https://resizer2.4zida.rs/69MDpanSvJyNaev4lTjCvLZ7SHSw1CYU_cRgxPc3IIw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzL2NjYWJmZGUyMjVfd20.webp",
+      "https://resizer2.4zida.rs/Rtt7mf049fTNTzKBB8Up716nJoixlwupzq0DmmXj52M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzllNDZmNmE0Njhfd20.webp",
+      "https://resizer2.4zida.rs/b150MeUJ2Bv5lVyVMWFNsqRGP6GEbaEZcjRF9MsTxlg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzMxM2NhOGE5YTRfd20.webp",
+      "https://resizer2.4zida.rs/C0yyWv7S3S9Cbq-M3_KoF2ZnZBtX4yXIVhkpaCAh-SQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzAwNGExYWZkMzhfd20.webp",
+      "https://resizer2.4zida.rs/UgJU3N2qj04p-5G9SrxI7BnzxhVgW3NmIUoPYNqFmS4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2IzOTFiMGM2YjIwNWQxMGQxYzkzLzRkMDNlZjNhMWZfd20.webp"
+    ],
+    "place": "Prozivka",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Prozivka, 56.000€, 53m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/dvosoban-stan/6afcb391b0c6b205d10d1c93",
+    "tabTitle": "Продается двухкомнатная квартира в Прозивке, 53 м², 56 000 евро."
+  },
+  {
+    "heating": "Podno, Gas",
+    "photos": [
+      "https://resizer2.4zida.rs/fGmYvwpVmPWXBm66aWt4FVTw7SlsJy1-jUtRUSek3d4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzk5YmYzZWQ2MzBfd20.webp",
+      "https://resizer2.4zida.rs/Q0vZjV9PN8wWmnUEEt1SDABszNzLWQyNjrehzW9OecY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjL2U2MjgwYTBjYzRfd20.webp",
+      "https://resizer2.4zida.rs/pNeDIbRuQxrlrzrAVRx_Iya0Q6iCEAleAWisXYvPZ-E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzA5YjBiNWE4NDFfd20.webp",
+      "https://resizer2.4zida.rs/L2Hpy-X55fDhhi8R72ut_aDC_S5jROrOiZbr0sn6Z_4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzBjODcxNjliNjRfd20.webp",
+      "https://resizer2.4zida.rs/_KACS7FbcVPfaBgF2gDXVDSuw20Z7ibdTmF8pQZEra4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjL2UwY2QxNjU3YzRfd20.webp",
+      "https://resizer2.4zida.rs/zCWBIGd290Y9ex0zzmxfu0s8YMH4epCcMK79jLOIXLg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzUyZDRjYjgyOTVfd20.webp",
+      "https://resizer2.4zida.rs/1D90CWldxajutusg7ExfQebOjiYVq1-TVAIcaxHAmzw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjL2I5OGRiNGQ5Yjdfd20.webp",
+      "https://resizer2.4zida.rs/XGVmSU6jm2rV4Fty9tVgeYOyYfp0WvbDTpsLRtqXtfE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzhjODRjMGMwYWRfd20.webp",
+      "https://resizer2.4zida.rs/SgyvPo6RP9KAPRDMRDc4G0lvQmiHhsn2mVJWZz-76gU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzUwN2U4NDY2YjNfd20.webp",
+      "https://resizer2.4zida.rs/jZX1O_vby8qG9D67uVcOVFONrFw4i_iC_CdilRHhEQQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjL2UzODQ0NDUwYWNfd20.webp",
+      "https://resizer2.4zida.rs/Dbu3P016yjzntuRlmpv4IIqwoi60S2gWNlJyRI6NiqE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzQxYjIyOTc1OTNfd20.webp",
+      "https://resizer2.4zida.rs/gXBmf6W0OVSOGuPhPTj1VIm9ifNcc8oecwAKCJ4RCeo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjL2NkZWYwMWQzMGVfd20.webp",
+      "https://resizer2.4zida.rs/7Kv0ppVaNIVQ3-kWHhQk-aSACGilvFYKEBRKqk9LHhs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzY3ZjdkZWZmMzhfd20.webp",
+      "https://resizer2.4zida.rs/q2ds7sI1IB6jQsan4iD7IdH_U1MWfsr0e538s_NlODM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzJjZDk5NDAwZWZfd20.webp",
+      "https://resizer2.4zida.rs/s_pv3vClN0_ZTUqBOPr-D2DCcOuz7_w6ftkczVaAry4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjLzY1NTc1YWJmMDlfd20.webp",
+      "https://resizer2.4zida.rs/17k46a5FwSpCPCeHOfiRF4ryrTRYk0JpaPZIY0B-miM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjL2RkMDllNTcwYzlfd20.webp",
+      "https://resizer2.4zida.rs/SYnUQKqpmnaaqFjH6Xi64vzFe_1JFK918mpo01vpwiY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2FlZGY1NDg2ZDA4MDllMGZhY2FjL2RlYjYxMDU1MTVfd20.webp"
+    ],
+    "place": "Dudova Šuma",
+    "registration": "U procesu uknjižavanja",
+    "title": "Dvosoban stan na prodaju, Vatroslava Lisinskog, 98.000€, 50m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/dudova-suma-gradske-lokacije-subotica/dvosoban-stan/6afcaedf5486d0809e0facac",
+    "tabTitle": "Dvosoban stan na prodaju, Vatroslava Lisinskog, 98.000€, 50m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/trosoban-stan/6a85801096db9af84204d765",
+    "photos": [
+      "https://resizer2.4zida.rs/7C9aw5TEHb4MJNP3Ud6eUtb-5QGcDoBlsPm9ovb0IMA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4NTgwMTA5NmRiOWFmODQyMDRkNzY1Lzg0NDBkMDZmMThfd20.webp",
+      "https://resizer2.4zida.rs/PTpPxNSQhEpzY69FCZ6flA7sLP2BpuRZGYgoSpb4KK4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4NTgwMTA5NmRiOWFmODQyMDRkNzY1LzhjYTRhZTdhMGNfd20.webp",
+      "https://resizer2.4zida.rs/p7kCU01bc3Kf5jaszm9tsfm57lcas6OZ_naH3gK2Vy0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4NTgwMTA5NmRiOWFmODQyMDRkNzY1L2VhZWY4M2M3YzRfd20.webp",
+      "https://resizer2.4zida.rs/MUGWm42DgUb5Mn3TEsAMcp4LCNXB97n9L6Ik_8t7Q0I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4NTgwMTA5NmRiOWFmODQyMDRkNzY1LzUyMzIyMjIwYTJfd20.webp",
+      "https://resizer2.4zida.rs/Sv18HdBMO40knrERMY-KXwirE3bIuT4Fyhhjpzyg-Yo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4NTgwMTA5NmRiOWFmODQyMDRkNzY1LzE3NjFlMWUxOWJfd20.webp",
+      "https://resizer2.4zida.rs/jQG3QJft3rSmYYx3ayGgd7qUeNKBhgAVHLSuNOZFdZU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4NTgwMTA5NmRiOWFmODQyMDRkNzY1LzY3MTA0YzEzYTRfd20.webp"
+    ],
+    "tabTitle": "Trosoban stan na prodaju, Radijalac, 85.000€, 73m²",
+    "title": "Trosoban stan na prodaju, Radijalac, 85.000€, 73m²"
+  },
+  {
+    "heating": "Struja",
+    "photos": [
+      "https://resizer2.4zida.rs/-HFRpVvc46VXNvO7ezVusDqeGS5oV1adSOwKVMV_34c/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYjBmNDI3OTc1ZGQwYmE5MDUxZmRiL2QzZDU1MTBmZjBfd20.webp",
+      "https://resizer2.4zida.rs/BPWaaVSsrHH-H0NOoK9fTeB0NOC6vVmfmitno0QtPw4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYjBmNDI3OTc1ZGQwYmE5MDUxZmRiLzdlODM3YTg1NTdfd20.webp",
+      "https://resizer2.4zida.rs/HLS-GhbOzEsSR4I6rNetcok6Xo3ylMR4wk4v4WUcd6k/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYjBmNDI3OTc1ZGQwYmE5MDUxZmRiLzBhNDUxNDRmNTNfd20.webp",
+      "https://resizer2.4zida.rs/xcqYNPPNi78iCc6gHP4xXpasmfUFf8ZgsrP9sScV_2s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYjBmNDI3OTc1ZGQwYmE5MDUxZmRiLzMwYWQ0MDBhYjNfd20.webp",
+      "https://resizer2.4zida.rs/tI5dByUOoolp8XxaomZQqF1Egb3tY8u9RG4jRax2RXc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYjBmNDI3OTc1ZGQwYmE5MDUxZmRiL2Q0YjVlMmRiZGVfd20.webp",
+      "https://resizer2.4zida.rs/Y0tuCEF0L7Eh6IRfsMvaTl1gx8rH_l6bO27HUwKjdVY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYjBmNDI3OTc1ZGQwYmE5MDUxZmRiLzVjZTZhODA5N2Nfd20.webp",
+      "https://resizer2.4zida.rs/S4KkDrbKpKvFIOYR2vzOOPZguMt06vYcLeDkwqicCQA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmYjBmNDI3OTc1ZGQwYmE5MDUxZmRiL2YzZTY0Y2U3ZTZfd20.webp"
+    ],
+    "place": "Centar 1",
+    "title": "Dvosoban stan na prodaju, Centar 1, 83.000€, 51m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/6afb0f427975dd0ba9051fdb",
+    "tabTitle": "Продается двухкомнатная квартира, Центр 1, 83 000 евро, 51 м²."
+  },
+  {
+    "heating": "Gas",
+    "photos": [
+      "https://resizer2.4zida.rs/O1jV7NUhlQeHYrei48_drljzeTcLyca4W46QSqB2RF0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFkMjA1MTk4N2UyMGNlYzNlMDE2Y2VhLzhiMDk0ZDdjNTlfd20.webp",
+      "https://resizer2.4zida.rs/E3dUWi4yoBrfAnwUCe2UrS8sjVr82_yruV9KjMwlr54/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFkMjA1MTk4N2UyMGNlYzNlMDE2Y2VhLzEyNzViOGU2NGNfd20.webp",
+      "https://resizer2.4zida.rs/8R2OnLltt20S2oMNHt4VsqcIpXwoYzks0KVgUZ8oFfU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFkMjA1MTk4N2UyMGNlYzNlMDE2Y2VhL2YwOTEzMDNkMGRfd20.webp",
+      "https://resizer2.4zida.rs/AZ7b7LnEo80hMQsBwOQ8OuQ3-J7EKslj4HCqP5Btx_8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFkMjA1MTk4N2UyMGNlYzNlMDE2Y2VhLzgzZjY1NjgxNDRfd20.webp",
+      "https://resizer2.4zida.rs/EPCry6HWlDbG5Udsou_bjdDxHYYLB1keR8kfRTKEZiQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFkMjA1MTk4N2UyMGNlYzNlMDE2Y2VhLzE2NDI1OGI4ZTNfd20.webp",
+      "https://resizer2.4zida.rs/0pTgiV9OKKfLbghzxLemBo2aeTaBu0doJ9Z0frjSa0I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFkMjA1MTk4N2UyMGNlYzNlMDE2Y2VhLzY3OTBmYzE1OGZfd20.webp"
+    ],
+    "place": "Centar 1",
+    "title": "Dvosoban stan na prodaju, Centar 1, 85.000€, 50m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/6ad2051987e20cec3e016cea",
+    "tabTitle": "Dvosoban stan na prodaju, Centar 1, 85.000€, 50m²"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/6a05add0efae879d3c05df63",
+    "photos": [
+      "https://resizer2.4zida.rs/meqh-Tt27YR_ZZSbZzfcQXdeWT8sRydENPsx1_21ROc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2EyOWExYTAyODRfd20.webp",
+      "https://resizer2.4zida.rs/wu2ZpjDyN9tcU1tDHZYPQVT9yxzi9mwztSxIfw11QU4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2EyOWM3YTRkNmNfd20.webp",
+      "https://resizer2.4zida.rs/0ZUG7-qqI4wm6kqt_Rua3IWPADyagRuShA05WPbQlRs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzLzNiMWIxNmQ2ZDZfd20.webp",
+      "https://resizer2.4zida.rs/WOGz5pxr6R4AEzlriq1Nh935pH4xQNhMBUw8q4cKfpU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzLzZmODA3YTEzNjVfd20.webp",
+      "https://resizer2.4zida.rs/RX_JVUnJi-Tj41YEDPDfJujvQN4LoEPeHxa5ndULgFM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2I4ZGNiNjViYzlfd20.webp",
+      "https://resizer2.4zida.rs/G80qtq3i3ZymZvyJ82fXMAQVkj8jm3ym-Clni6TUGT0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2RmNTFiYmZkNTBfd20.webp",
+      "https://resizer2.4zida.rs/H_OUDl1KMKCrKN4gweyY8si5oWlBG_jLG3H6pph5wW0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2ZjZTQxMDA1NjBfd20.webp",
+      "https://resizer2.4zida.rs/89TiYRUbAw1Si8E1Fzv1qJgk3V1jO_F1R5rZMBhTDaQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzLzQ0ZGZkZjc5ODRfd20.webp",
+      "https://resizer2.4zida.rs/NY_uEu4wndXgUzKH7WSZT6qeMLEz7o45CsMEKihQF7U/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzLzFkM2IwZDIyNGJfd20.webp",
+      "https://resizer2.4zida.rs/ynTcSGVlV2hFP57YkdXX8laJYnNIKgv_1X1-_Y8zpqo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2VmNTY5MDE2MzNfd20.webp",
+      "https://resizer2.4zida.rs/kCJIrL5vvHpHV56QaixWQ1yObFNYM5gf9YPuCyZJgCg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzLzJjMjZlNGI1MzVfd20.webp",
+      "https://resizer2.4zida.rs/A3n241jVefN4oCN8Uokx3xag8KRv2naV2IAYB1J7NO0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2VjMjdiYzE5NGVfd20.webp",
+      "https://resizer2.4zida.rs/WJVzcdSlEDnMgOfq2pdzHAQIQvCbWhCShZOfZxIh5vw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNWFkZDBlZmFlODc5ZDNjMDVkZjYzL2Y2N2M2NWIyOThfd20.webp"
+    ],
+    "tabTitle": "Продается двухкомнатная квартира, Центр 1, 82 900 евро, 58 м².",
+    "title": "Dvosoban stan na prodaju, Centar 1, 82.900€, 58m²",
+    "heating": "Struja",
+    "registration": "Uknjiženo"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/gat-gradske-lokacije-subotica/dvosoban-stan/69f2e4cdf62bc694490265bf",
+    "photos": [],
+    "tabTitle": "Dvosoban stan na prodaju, Gat, 100.000€, 52m²"
+  },
+  {
+    "heating": "Gas",
+    "photos": [
+      "https://resizer2.4zida.rs/xZlZNvXwvsMLO1jJn8IC1JrDcpZsl4niIO4HxlBropc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjL2U5YjAxZmJkN2Ffd20.webp",
+      "https://resizer2.4zida.rs/H9eiz3gWrMjkKGnRfJRRImjUt3qh9WejsYaLE84RCbI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzZkMWY2NjEyYmRfd20.webp",
+      "https://resizer2.4zida.rs/QCNpNBBrjLqRY4zttKN_MUxVT0uXpwVjdtnars2zE0o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzE3MzJmMmUwNDdfd20.webp",
+      "https://resizer2.4zida.rs/HHYZ5Np87aKEILfTBmKExUoxK0GXtyzEttnmgbZkgbI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzEzY2JhNTMyMTNfd20.webp",
+      "https://resizer2.4zida.rs/CfHOPF6Ils68Mi4Zy9TuxD0Eb81vPIoX6AmFQKru6c4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzgwNDFjOTYyMDhfd20.webp",
+      "https://resizer2.4zida.rs/MCwZn9e4zstTY0DwJ9xd0QbaFnEEAoX64xh9a-zZ3OM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjL2RiYWQwNWFiZTJfd20.webp",
+      "https://resizer2.4zida.rs/hcJ8GoosmNGatYI02J3DguF1hCR1LcofOWbdAKgy_P4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzllODE1NWIyNzhfd20.webp",
+      "https://resizer2.4zida.rs/66Wk5coF3R05sAvYBBIG0VpLgLjxE3hYFR11A8L4g4U/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjL2VhYjRlODYwZDJfd20.webp",
+      "https://resizer2.4zida.rs/X161YVkGqyAJnRCpv_DceL6kaItMmCKxBDdBpzx32bI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzg4OWE3MmNmNmJfd20.webp",
+      "https://resizer2.4zida.rs/nEqMCdzHnT5xYGaqYE_Mtd1xYibhB8rQ_mvBmpkKegg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjL2JhMzQwMDk3YzBfd20.webp",
+      "https://resizer2.4zida.rs/iT3bL7aF_PsgEjGnn4yHZAGVxciNM1vV7SFjE_zTk74/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjL2IyZmExYzE5ZDJfd20.webp",
+      "https://resizer2.4zida.rs/5MraQOKNA95zY77RcT0DeCFeGJuuD-LmKaePP0bUhGc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjL2EwYWY5OTMwMjVfd20.webp",
+      "https://resizer2.4zida.rs/84cVQ54wr4R5kD788qXt8kcJa6z8X6euHR53zpz1ABI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzIzZTFkODIwNjZfd20.webp",
+      "https://resizer2.4zida.rs/tp7Onyqr4QFvqO1QCv04agYZQrzcwj3acYVY-UxpVn0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyOTMxMmRiM2FmNjZmM2NiMGFhMzdjLzNkMTFiOGIxNjdfd20.webp"
+    ],
+    "place": "Centar 3",
+    "title": "Dvosoban stan na prodaju, Centar 3, 80.000€, 60m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-3-gradske-lokacije-subotica/dvosoban-stan/6a29312db3af66f3cb0aa37c",
+    "tabTitle": "Dvosoban stan na prodaju, Centar 3, 80.000€, 60m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/frRbepI3Dtj5GvPzzl8x8s2mi6vEOFFj3qtOfTs4mmc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1LzJkNDkyY2Y3YzZfd20.webp",
+      "https://resizer2.4zida.rs/a2PsOfNvagpp6WrrECiRuHbnH-7gno72PRMnRiZfG5E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1LzE2YjdkYzY4ZGJfd20.webp",
+      "https://resizer2.4zida.rs/nY7fmQwj0e2mkBUSwzWsXArk_52VyGeUmwvLv5ivE_I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1Lzc1MDI4MzM3NGNfd20.webp",
+      "https://resizer2.4zida.rs/OGkNvN0Ng0najMkHmfqO_9NFJEHpK2JyEFsT-GDhK8k/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1L2Y4NWUyYjlhYWVfd20.webp",
+      "https://resizer2.4zida.rs/_rRKAjbo2QKeDcqx-XLkvQn1NaNPqXUHVrtD9iWy37Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1LzgxZDE1ZmFhNGNfd20.webp",
+      "https://resizer2.4zida.rs/6MIBNTZDBmfsESxznJrPT3OdKLAFoQppgesvqDwwuV4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1LzhhMGJkYWU0Mzhfd20.webp",
+      "https://resizer2.4zida.rs/Nr7c4AF0MQx_QKUnrw1NQxnNE_CzafV1n-Q0KTB0gfs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1LzE2ZmJhZTJmYWZfd20.webp",
+      "https://resizer2.4zida.rs/AK1Ro2YT35s7A_CY240xIo-_gm_a_ElYIxIN7Zz1zgA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1L2U3ZDQ2YWJmMmVfd20.webp",
+      "https://resizer2.4zida.rs/5Jiwe0uaizL0q17swFNG3CIYUzCPS_GsZrjGdlRRTQI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1L2VkMmVhNmZlOTdfd20.webp",
+      "https://resizer2.4zida.rs/4pBuHqASxwyHuiPMkbKF1TEgzlO_Kvxgoyp66ytfTLQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEyYzM2OGIwNGYzNGJmMDhiMDlmZTk1L2VjOTQxYjEyNmFfd20.webp"
+    ],
+    "title": "Dvosoban stan na prodaju, Kanjižki put, 99.500€, 43m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/palic-okolne-lokacije-subotica/dvosoban-stan/6a2c368b04f34bf08b09fe95",
+    "tabTitle": "Продается двухкомнатная квартира в Канжижки-пут, 99 500 евро, 43 м²."
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvoiposoban-stan/6a3b89017b8d8a43a90d76ac",
+    "photos": [
+      "https://resizer2.4zida.rs/507A1FVChDA1SNpm2B4wEmSMiAGTzKIHHgR7_9rRtTk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjLzMxODM1YmVlOTVfd20.webp",
+      "https://resizer2.4zida.rs/x_tgvqIBCXN_uI0k7ol2kNMvYtlNzCnDzRPMA7ACzHI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjL2MwMGVlMjc3Yzlfd20.webp",
+      "https://resizer2.4zida.rs/qaQwBUIATQIzkGJ5DQJ4wGe-x4PFchShPMag1twK8yM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjL2NhNzk2MmM3MDBfd20.webp",
+      "https://resizer2.4zida.rs/ffU06wLPnl8b9KjJkfkyAfwUiPc2pO3dUw0RGBxy9Y8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjL2QwYzQ5ZWYyMDZfd20.webp",
+      "https://resizer2.4zida.rs/CQKrrKRYjyLUKrkfzJMYaG2y2ndOlx72zfYgVSa6qFM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjLzMxZGI0ZTc0Zjhfd20.webp",
+      "https://resizer2.4zida.rs/-_IS98ndUs7OjWEAwkvdRjE6a3729TXZaVO1R16qTyI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjL2FiZDlkZWI3NmRfd20.webp",
+      "https://resizer2.4zida.rs/Z2XzP2-busVGjp-SmPMwblzJmh0a0rOwcu-dqOccu8M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjLzI5NjkzZjg0ZTJfd20.webp",
+      "https://resizer2.4zida.rs/uhyU86uWJG0cLy7jB717p5I6C4JhC9OmvgSEfpAWH5Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzYjg5MDE3YjhkOGE0M2E5MGQ3NmFjL2QwYTgwNGU5MzBfd20.webp"
+    ],
+    "tabTitle": "Dvoiposoban stan na prodaju, Centar 1, 82.000€, 67m²",
+    "title": "Dvoiposoban stan na prodaju, Centar 1, 82.000€, 67m²",
+    "heating": "Struja"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/fpSc_fs5FmfAR1D5eghGWlOLa6CUrxtxX6K8k-RZbfs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhLzczYThhOTU0MjVfd20.webp",
+      "https://resizer2.4zida.rs/CYRsc9VM0EYUSVZDfBy4FQgYaJnJ4Sv1S-FKLHEzuvQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhL2NiMDE0ZjAzMDhfd20.webp",
+      "https://resizer2.4zida.rs/0CclpOiYnFeUzP0HaZpkmWZVUabwM1eXQsFlOekZq4g/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhL2NiNDMwY2U2Zjdfd20.webp",
+      "https://resizer2.4zida.rs/Tf_KY8hXGzoB2pATY0mp4-WXvsP9A6ZjmnwXNoW1j_E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhL2NmZDI5NTU5Nzdfd20.webp",
+      "https://resizer2.4zida.rs/7S96X697z0b6tWWO7tFKwNPbn8MtmQdAqLQKav6blzs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhL2U0NTc5ZTY2Nzhfd20.webp",
+      "https://resizer2.4zida.rs/YFmisTPLpKCJzZzmtq_oGgTM5gvVOBV5j9BDFjnCxjk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhLzIyZmYzMWNmODNfd20.webp",
+      "https://resizer2.4zida.rs/-tKGxRKHYwJ93NBhWpw4FialGRQKreDtPqEKkSb9cgQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhLzMwY2ZjY2ZlNTFfd20.webp",
+      "https://resizer2.4zida.rs/Y_WVl9aubvXZDddx9B6h6W04QGw5MisvCMh9KYE7jC0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhLzBkZGE0OGY2NmFfd20.webp",
+      "https://resizer2.4zida.rs/d0t3AVHnG_RGTEy9-9jgTiURd6pMEAZn6j6zxc8xWEQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhLzYzNDkxNDc3NmRfd20.webp",
+      "https://resizer2.4zida.rs/6gGj4IAD5G7D9EDkEmXvT05f7mmxAgjkF5N4SL3XuC0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmIwMGUwYTVhNjA5ODczNzdkMGVjYmZhLzYyZWUzYzkxZWRfd20.webp"
+    ],
+    "place": "Centar 1",
+    "registration": "Uknjiženo",
+    "title": "Jednosoban stan na prodaju, Centar 1, 55.000€, 43m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/jednosoban-stan/6b00e0a5a60987377d0ecbfa",
+    "tabTitle": "Jednosoban stan na prodaju, Centar 1, 55.000€, 43m²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/XdSET_jugP3tFVwmh6kO4TCf23bOVi9WAK1ydgpsl2c/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyL2MyNzRjOGVmMGVfd20.webp",
+      "https://resizer2.4zida.rs/URbupE_jdLJZOrMHf27jeIncvGJ7A0AuAiF1wGbcxng/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyLzI5MTVjY2E2MDlfd20.webp",
+      "https://resizer2.4zida.rs/ufnXknd5U-qxmNm_onx7LRF715xT7QxLE99tmCW-tl0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyL2FiY2Y5MzYyYzFfd20.webp",
+      "https://resizer2.4zida.rs/kAur8j8s_d8ZUgQXtAtGR3h0cj9kFt5TnAAeT5KvUBk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyL2QyYjVjZTBjYzBfd20.webp",
+      "https://resizer2.4zida.rs/spzGI-GR6xLe0P7aVZrhwJ0cQQ-dn-FWZk62UBlMjwY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyLzQyZjlmYTBkYWZfd20.webp",
+      "https://resizer2.4zida.rs/wlFJy-hQ6zeHE9kFD_94ERqDoVs_jnMTjmEM3v9_Ayc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyL2Q2ODljYWMwM2Ffd20.webp",
+      "https://resizer2.4zida.rs/9FoKpsPLxL5OZlW0SDY7dVoOcTQJlZRWLaFa2fuigxw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyLzdiMDlmNzI1NzFfd20.webp",
+      "https://resizer2.4zida.rs/Cq90aT8WmbICJykdkI4ov2LX4_CK97g4XKkEQe8ITUg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyL2IzOTQ2MGFjY2Nfd20.webp",
+      "https://resizer2.4zida.rs/0yHpEslira5dzIl2wlQp2Kk8_RmPxV7h7BbicKzmxaU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyL2JmMzIxZjMyOTZfd20.webp",
+      "https://resizer2.4zida.rs/g5qpXdINnIhxl7b3L7NvcFK7d7FYCJNpaMilzIpD3_E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjllYjYzYjI4NDI4Njg1MDI4MGMxNDEyL2I3NzMxOTJlY2Vfd20.webp"
+    ],
+    "place": "Centar 1",
+    "title": "Dvosoban stan na prodaju, Centar 1, 86.400€, 64m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/69eb63b284286850280c1412",
+    "tabTitle": "Продается двухкомнатная квартира, Центр 1, 86 400 евро, 64 м²"
+  },
+  {
+    "heating": "Centralno",
+    "photos": [
+      "https://resizer2.4zida.rs/G0yjyhCBlezXA_ZOBZgEA2FxBzLvs-Igl8STYTt77jQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1Lzg5ZDNmMGNkNzNfd20.webp",
+      "https://resizer2.4zida.rs/FnfLlS5FY4m5WM8H23lCGf7g-oWJRrZKhckQY7Wh-rM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1LzkzMzY2MmVhNjdfd20.webp",
+      "https://resizer2.4zida.rs/ktI8OZZwA6ql-C-URaMKb_ft53snQRwL6CEpzKqqtoM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1L2FiYWRkZDU0MWFfd20.webp",
+      "https://resizer2.4zida.rs/qDzEpngmN9TKF0QXFCKOUxGFgxkd7t2gbG-dDaqiGJU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1LzZiMzczNzBlYzlfd20.webp",
+      "https://resizer2.4zida.rs/4H5XEY9UTBf6m1KIbJ1126QnyMnGaJtSSAy9hlvRBBM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1L2YxODgxNDc3ZTZfd20.webp",
+      "https://resizer2.4zida.rs/XJnMwbOxiGTq8maOQ_W1OnSmcpWNyVIRfas3_dmRfWs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1LzhhYWVjMWQ4NTJfd20.webp",
+      "https://resizer2.4zida.rs/irQBJlq-p2IfCLmd4SxMDvE2iGfyWXI-LeSuMdil-zw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1LzE5YWE0YjMyNzVfd20.webp",
+      "https://resizer2.4zida.rs/J9VSIT1Y8rZdA-wtUvXBU1WHWBy4fiPIfQu-Fw4KpRw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjlkNDAzMzM2NjY4ZTFjMWJkMGUwODQ1Lzk0NzYyYmFiODNfd20.webp"
+    ],
+    "place": "Centar 1",
+    "registration": "Uknjiženo",
+    "title": "Dvosoban stan na prodaju, Aleja Maršala Tita 22, 73.000€, 54m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/centar-1-gradske-lokacije-subotica/dvosoban-stan/69d403336668e1c1bd0e0845",
+    "tabTitle": "Dvosoban stan na prodaju, Aleja Maršala Tita 22, 73.000€, 54m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/wcUsKuKd7gOY1DNH_4YQExK1YFSqBuaCxlW4WpPeyDg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzUwODM1ZWJhMzlfd20.webp",
+      "https://resizer2.4zida.rs/Eg2q_xxW0EI3o02vtBg6F0kgAWLqIvTvp2LhBUO5SV4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1L2Q2N2NlZTFkYzJfd20.webp",
+      "https://resizer2.4zida.rs/NLoYeSpHIIMsfeRBk28AAEMYBVYnhu3VcU1kd_FI62M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1Lzc1Zjg5ZGFjMTVfd20.webp",
+      "https://resizer2.4zida.rs/okaiaCFxcyuWgoSSaFAI_aDK-5PwIkQlLZYAl3Hh9C8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzJhZWQ2OTM3ZjNfd20.webp",
+      "https://resizer2.4zida.rs/w8I3A_ypaiK30ceXUvfTsVQNdrRleC45m9gi3ZBFxQc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzY1MjMyNmEzZTNfd20.webp",
+      "https://resizer2.4zida.rs/NDBI11jnkfs0PtQJynR96svs4x4gAk7G7BbxIhPWxUU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzM4ODlhMTc3MmNfd20.webp",
+      "https://resizer2.4zida.rs/eQd1UdlubUOwT3b8VpYeN7SfYTkgwi26HX1dnVuj8iY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1L2UzMTQ2YzAzMDVfd20.webp",
+      "https://resizer2.4zida.rs/oAxlmrNh6s-vZgV76nhuLgwigv6XYMvKY0kSfAi2udw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1L2YzOTQyNzQxMmJfd20.webp",
+      "https://resizer2.4zida.rs/tTYN7pE8L1xpvkepBU7_elmQtoiPgctAnmv9-d487Gs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1L2EwNzFjZDczYzFfd20.webp",
+      "https://resizer2.4zida.rs/O5CMhu5xcOONUsm0wla_QiZ4JW4-DjZJEi8hAWbLtMo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzY1OWVmY2YzMmFfd20.webp",
+      "https://resizer2.4zida.rs/cq_SIF37BoQ30LGzS0TOWu_vBmIKarat98IckLa7IZA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1L2RhMmE3ZjA2NDNfd20.webp",
+      "https://resizer2.4zida.rs/cG1VgTVws2KqOj0-C5Xy8XUNU-cc3TMyNILjSrWeFkM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzVmZjUxYzdlMzBfd20.webp",
+      "https://resizer2.4zida.rs/VbvmRiSWhm1dQYGtUUw6zGoHrKuHZleAJuxXLYKzJmI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzllNjA3MGMyZDJfd20.webp",
+      "https://resizer2.4zida.rs/NhgS7EimksZQEJXTxEDd4O-8Y-s-d9QfbOpmr9HggA8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzRhNDgwMmM0OTBfd20.webp",
+      "https://resizer2.4zida.rs/usd6uIC5JMXxh6gcUTK8bB4HjrfJcTu0LXj_SoIhpgI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzIyMjBhZTI0MjFfd20.webp",
+      "https://resizer2.4zida.rs/Asbr_nqA1N-7MwyxmEZPbARN08MZqbhQUzNL4s6p5s0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1L2ZjZTBkMzZhNTZfd20.webp",
+      "https://resizer2.4zida.rs/pwCcetoUtcTDEy3p6bhGMY5nooz3pkkVLzpjDWAQ2WY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzZmOGNmZjEzY2Nfd20.webp",
+      "https://resizer2.4zida.rs/-_-n8sZHGqdYkv4H9hOYLg6H4FEnWL1pSzeuGhHQ6yQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1LzQ5NmQ0ZTY5Zjhfd20.webp",
+      "https://resizer2.4zida.rs/C0qPqpR3KDUHnHmoHXptMn9oQRynTLSivVDY529Yx10/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjljNmMxMjQ3NGM0YWRjOWQ3MDU2YWI1Lzk4MDRkOTMyYjNfd20.webp"
+    ],
+    "place": "Radijalac",
+    "title": "Trosoban stan na prodaju, Radijalac, 89.000€, 66m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/radijalac-gradske-lokacije-subotica/trosoban-stan/69c6c12474c4adc9d7056ab5",
+    "tabTitle": "Trosoban stan na prodaju, Radijalac, 89.000€, 66m²"
+  },
+  {
+    "heating": "Gas",
+    "photos": [
+      "https://resizer2.4zida.rs/RKKSuGruredA65v9crR7g9LqFW48e50IUtCplCWik0I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5L2QwNWE5ZjE2YzZfd20.webp",
+      "https://resizer2.4zida.rs/cgfMHXGI-gn7SQxaXHUgMtLFqrqJL-wkkE5rLYdbqO0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5LzAyZmM2NzdhMmZfd20.webp",
+      "https://resizer2.4zida.rs/zFDii71hBzVqpA8vYnJDXGHVVERo99RiaZhnLTiBU6Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5L2UxMTg2M2I5MWFfd20.webp",
+      "https://resizer2.4zida.rs/STbtTs-FrhXxfv9MR9qjr3TBXlv04jZ5HAidIB4oBgc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5LzJkNTc5MWM5ZmZfd20.webp",
+      "https://resizer2.4zida.rs/85cAm7Budsm0xkq_mXYkl23RTE4mR0TGc9zJBpfJ9xU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5L2FiNDVkZjNjNzRfd20.webp",
+      "https://resizer2.4zida.rs/OvmXm6PcFwK5ZnLZLi-BpB-D1dMTb5eikQhjRZdS-JM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5LzAxYjg0YjEyODFfd20.webp",
+      "https://resizer2.4zida.rs/dugFvV2ymv-_R6OnP0JpiKlfKEgaUcYm5t2854lIW7A/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5L2Y3NWVhMjdkMjlfd20.webp",
+      "https://resizer2.4zida.rs/ceZHLiqLsadqjFC3_ryzmIc1xvHLItjBNb9d6BzEl5s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5LzczODZlOGIwN2Rfd20.webp",
+      "https://resizer2.4zida.rs/03Be39NJUCsqbTRyFXqFPWGo-XQwpP63g7C6jSBeoNQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5L2VkOTJmMTRkYjFfd20.webp",
+      "https://resizer2.4zida.rs/D2KWiiZ4qXGADouBt-dsdTUE1r81k3kkcfnRIefux-U/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5LzJjYTMwMTgyY2Nfd20.webp",
+      "https://resizer2.4zida.rs/WRaznl4njwlHecbrbTNCsa9xDZMwB0kWd9RgSr8onhY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5L2FkZjRkNTcxNDBfd20.webp",
+      "https://resizer2.4zida.rs/XmsjViaSw1JXIeSsrhmSjU21-FdN0pxt1IGlIfnIigU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5L2EwMDc0NDBmZjRfd20.webp",
+      "https://resizer2.4zida.rs/TTeW2tuhqkDFslpFDxfI4Zm3yGXYebxf1_CXQtVN3UQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFlMWI4MGU4NDVlYjUzMDJlMDllMDc5Lzg4YzM5NjVkNWFfd20.webp"
+    ],
+    "place": "Kertvaroš",
+    "registration": "U procesu uknjižavanja",
+    "title": "Trosoban stan na prodaju, Kireška, 95.760€, 63m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/kertvaros-gradske-lokacije-subotica/trosoban-stan/6ae1b80e845eb5302e09e079",
+    "tabTitle": "Продается трехкомнатная квартира в Кирешке, 99 800 евро, 63 м²."
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-stanova/kertvaros-gradske-lokacije-subotica/dvosoban-stan/6a8c180d8832a41ecc062388",
+    "photos": [
+      "https://resizer2.4zida.rs/oXm_FJFlUOrsAtkZUJAiAHWDb0QdB38W-D6ZsfqgpKk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4LzIwMjU5YjUxODdfd20.webp",
+      "https://resizer2.4zida.rs/eXj_A6blXiHMgeCN-bt9wvNAH1dzdpXb7hr5ytfALyE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4L2YzNTNjZTVlZDhfd20.webp",
+      "https://resizer2.4zida.rs/VVATChvgk1kewNanUoWIxWnJ0NIefIC7nfTqeaCu5K4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4LzhjZmMzNzUxYWJfd20.webp",
+      "https://resizer2.4zida.rs/AdXIwmRu6ZipFev-daB4wj56ae76xoHmSovGOXXRybs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4L2Q4YzQ1YTI1NjRfd20.webp",
+      "https://resizer2.4zida.rs/lPglLHQ7OQcfhcGpZB71GBEqqWdZDB4dMTB_UjNn5Ps/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4LzE3ODJlODJmZWVfd20.webp",
+      "https://resizer2.4zida.rs/liIZrqLiQ7iY-Z6XO2OYfPeLHEMpWLm7SgUjfeuvUDk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4LzM1M2ZlMjA0MjNfd20.webp",
+      "https://resizer2.4zida.rs/Pj5LlEAcbTNIotI81XkF69dCbhujKHYSAUdbuRt_teI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4LzFkZDFiNjViNWRfd20.webp",
+      "https://resizer2.4zida.rs/eC1jUNg_fWlFc55p9FBXhiX0k-N4JdsANeLXNkU9buQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4L2ZlNmIwMjc2ZjRfd20.webp",
+      "https://resizer2.4zida.rs/5z6xdbJufego7u_VSBXQxl2ilQMXp4bQvhTN336G0Dw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4L2QzNjUyZjM4NDRfd20.webp",
+      "https://resizer2.4zida.rs/_T1eryk6D2y1wlD3621Oz37_alk7RkAsnYFuhn2S3oM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4LzNlNGNiM2NkYzJfd20.webp",
+      "https://resizer2.4zida.rs/RoOkkN1eu90ehO69Nn6BcB_bnk0COjEv4Cw3z06tM6w/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE4YzE4MGQ4ODMyYTQxZWNjMDYyMzg4L2VlODkyN2UyMWNfd20.webp"
+    ],
+    "tabTitle": "Dvosoban stan na prodaju, Zetska, 71.000€, 53m²",
+    "title": "Dvosoban stan na prodaju, Zetska, 71.000€, 53m²",
+    "heating": "TA peć",
+    "registration": "Uknjiženo"
+  },
+  {
+    "heating": "Podno",
+    "photos": [
+      "https://resizer2.4zida.rs/CfmCbjUbM8ssqlDb4XMOmnFnCdMC2hlDmY5y_fr62lE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4LzdkOWRhOWIzNmJfd20.webp",
+      "https://resizer2.4zida.rs/NfSExBqWCbictC4u6zEIx8OdVwP0hJAq1Jc89MZedeM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4Lzk3NzU4MWZhZWFfd20.webp",
+      "https://resizer2.4zida.rs/AbAOCuLORXYdXIqqOFPhYlZg8QRo_NRrqxfee0vQujA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4LzA5ZjI3Y2M5NTVfd20.webp",
+      "https://resizer2.4zida.rs/oixR8bJrMtuWslU75PfPARtsvUQt8azQCw_NjwBY4Bc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4L2QzZDM3MTIwMTRfd20.webp",
+      "https://resizer2.4zida.rs/9QdxH50J8Tf6F4XiQktXEp5Fi_5jwx26JjFQ149Ju7I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4L2RmYzJkMDMwMTBfd20.webp",
+      "https://resizer2.4zida.rs/f88jBqI1OjOstjeRDiGV6ULKhetkomZMcPcJqfzHzzs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4L2FmNjI0MDliOTNfd20.webp",
+      "https://resizer2.4zida.rs/GUNqhuCdLpoFZl0De0FprWbBkM-aVmThoilNmsx5W_s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4LzZkYjA3MDNhMzFfd20.webp",
+      "https://resizer2.4zida.rs/FmFynqhbEREcKlOzEWKyTCUA7-o5poJqCIaNKVBeSbs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4Lzg2MWViMGRhNTlfd20.webp",
+      "https://resizer2.4zida.rs/7OwUDzea7_qDL4aDznDyP1MuoY40aXx28opCqvRH4uE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4LzViMGUxZWY0NjJfd20.webp",
+      "https://resizer2.4zida.rs/p2eM50qPKSZADscdm50IUXf5QGsX8aai4xiwQQAZI0Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4L2M4NzYyMTc1Mjdfd20.webp",
+      "https://resizer2.4zida.rs/QQz8lXvfQ40Wl8Hb29sbjdrONLQwmZfN27T4o5TogJ4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzOGZhNzBjOTJiNTk2ZWRlMDdhMDE4L2E4OTUwZDk4MWFfd20.webp"
+    ],
+    "place": "Prozivka",
+    "registration": "U procesu uknjižavanja",
+    "title": "Dvosoban stan na prodaju, Prozivka, 98.850€, 61m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/prozivka-gradske-lokacije-subotica/dvosoban-stan/6a38fa70c92b596ede07a018",
+    "tabTitle": "Dvosoban stan na prodaju, Prozivka, 98.850€, 61m²"
+  },
+  {
+    "heating": "Klima",
+    "photos": [
+      "https://resizer2.4zida.rs/WbrbwJhnMxNwgttp_Lhcfw7c1aBIBRC3wiDk377s4B0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2L2Y2YjhjNjRiMjNfd20.webp",
+      "https://resizer2.4zida.rs/99n1kgHxclvcypWRKYCjR7qPc3TDYvecIsNatnB8Ins/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2Lzg3OGE4OTQwMTJfd20.webp",
+      "https://resizer2.4zida.rs/tfPYUkZdtnUN0vpZpXFPafLlmQILQHbDtzmJ6kpwCfo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2LzQzMzZhOGM3NWFfd20.webp",
+      "https://resizer2.4zida.rs/sMMHc1y29Hda73xQJg5RZgiuai9pbwRgk8Osr_97EjU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2LzRkYjBjM2FlM2Zfd20.webp",
+      "https://resizer2.4zida.rs/aYyXVb74tou6Y9ekRxr7C_LucKXKwOZHVat5KNPPsUA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2LzU1MGJiMDIzNWJfd20.webp",
+      "https://resizer2.4zida.rs/q8Elbfjm7gPBK7ZN1cTFk1Cubfj9U4ND3dIEneQr8hM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2LzEwOTcxMTMwNDNfd20.webp",
+      "https://resizer2.4zida.rs/stbqZ3ZvYV2D5nrtMBzDbxlemMvjev6kbPY0fyTJFc0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2LzkzZGMyYWEwYzlfd20.webp",
+      "https://resizer2.4zida.rs/HRDrcx1_K0-LCQE-61-NZrtVeJAblbajc6xMEsdsQIw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2L2NmOTM3YjJmODNfd20.webp",
+      "https://resizer2.4zida.rs/yg1Kag8cnStdYH3fY_gj0q0ob7_ThrYZJReATkNwgy0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2L2Q3NmQwMTI0MjFfd20.webp",
+      "https://resizer2.4zida.rs/R5LjKuAadzh5NvrhPe45V2wNFSk2-OknVCpq2hX0WNo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2Lzc4NGNhMDJhYWVfd20.webp",
+      "https://resizer2.4zida.rs/Gd_ExPDDHQTGXurAAhZ3oI7gAW3YFtTQI3nmwZlvNyA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEwNDdmZmQ2ZGQ5ODg0NGRjMDdhYzY2LzgyYzliOGY2NzNfd20.webp"
+    ],
+    "place": "Kertvaroš",
+    "registration": "Uknjiženo",
+    "title": "Trosoban stan na prodaju, Segedinski Put, 90.000€, 72m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/kertvaros-gradske-lokacije-subotica/trosoban-stan/6a047ffd6dd98844dc07ac66",
+    "tabTitle": "Trosoban stan na prodaju, Segedinski Put, 90.000€, 72m²"
+  },
+  {
+    "photos": [
+      "https://resizer2.4zida.rs/1Dt62fUK5FMQvNl0ddf_GmUnaruMj4xwUGC-Vjd6K6A/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2RjMTYyMjE0MTZfd20.webp",
+      "https://resizer2.4zida.rs/HjEqrRzLfdKQc_fFmWuTNzdgY1ttjR4tR9Uu1rX7uS0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2YzZmRkZTZkMzlfd20.webp",
+      "https://resizer2.4zida.rs/lBte-3HBVjiSU2ANIrT0aQ58BD6Pwv2eHnxLKOq9vLQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3LzNjZDI3ZjVlMDZfd20.webp",
+      "https://resizer2.4zida.rs/0sFe68FPqJ1WSv2v157W6YJIwiRlcNteUkxfkK95iSM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3LzQ0MWM1MDYwZDRfd20.webp",
+      "https://resizer2.4zida.rs/cjVq7eaiuTVc0hh0iTUrOkB5hBmQbfJfv2vqL1AP1nM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3LzY2MzQ4ZjNmODNfd20.webp",
+      "https://resizer2.4zida.rs/prp94ZrOj6ZJ9x3ubfKy-DHPN0VW0ckE7CixI7K67hs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3Lzg5MmZkNjQwNmJfd20.webp",
+      "https://resizer2.4zida.rs/vyFi0_sBI7cSGyb9SCY0SSI891PSQdPKQ1vLQgM77tU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3LzJjOGI2ODhmNTZfd20.webp",
+      "https://resizer2.4zida.rs/VBFKFjhP11I78Tc94oeIsrP2v7C0nUabLyNz94HOFNE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3LzcyYjM3YmQ5NGNfd20.webp",
+      "https://resizer2.4zida.rs/jLqmHRb9AKdEMo0zs20bSDe08x1bO91MAg1gkMRHwhc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2VkMjkwYzgyOGZfd20.webp",
+      "https://resizer2.4zida.rs/lO5civ_Xv9tTPZkErfE8ftW9dOPgeGdOgBPj0N0E4Xs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3LzQwZmRjODYzNTVfd20.webp",
+      "https://resizer2.4zida.rs/KMWE_xCJawg-0PPqgEooVm72_6iQp8HJWQlAuM1YxfA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2ZjNmI1MDBjN2Ffd20.webp",
+      "https://resizer2.4zida.rs/mWL6axGcCuO1wfY_pGb2hi4DJSU0ckYR_Gm7VPFIDWk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3LzJiNjY0YjU4ZDBfd20.webp",
+      "https://resizer2.4zida.rs/ULSadPKlX6nO5d3LpWchQchBJe8zwBnQbZeYY8KrK5Q/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2ZmNTg1YThiM2Nfd20.webp",
+      "https://resizer2.4zida.rs/LDKrMCOWaUTIt3ILiQkePTUhQqNVCnw5bacpWf6tglM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2MyNjA4M2ZkZjhfd20.webp",
+      "https://resizer2.4zida.rs/1UelfitTec949SKfxQR4fReSuZKb1Jy86V8p_in99IU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2JmOWNhYWI5MjBfd20.webp",
+      "https://resizer2.4zida.rs/rOnc0Uf_WX-HMGR1Exo1UiPXe5QaUV1sPfmfO52LImI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE3YjQyNmI5MmFkMDA4M2ZkMDkwOTI3L2ZiNmZjNDczOTFfd20.webp"
+    ],
+    "place": "Novi Grad",
+    "title": "Dvosoban stan na prodaju, Novi Grad, 80.000€, 55m²",
+    "url": "https://www.4zida.rs/prodaja-stanova/novi-grad-gradske-lokacije-subotica/dvosoban-stan/6a7b426b92ad0083fd090927",
+    "tabTitle": "Dvosoban stan na prodaju, Novi Grad, 80.000€, 55m²"
+  },
+  {
+    "url": "https://www.4zida.rs/novogradnja/radijalac-gradske-lokacije-subotica/bomax/tolstojeva-central/5509/16317",
+    "label": "Tolstojeva central",
+    "title": "Trosoban stan na prodaju, Novogradnja, Radijalac, 66.01m²",
+    "place": "Radijalac",
+    "area": 66.01,
+    "heating": "Podno",
+    "registration": "Nije uknjiženo",
+    "kind": "Новостройка",
+    "photos": [
+      "https://resizer2.4zida.rs/YBY8hyJjjysiYWCqd2eKnTFY8DT5pyhqk56cZuDKSkY/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNDY3MzI4MjM1c2xkd1FiRlo.webp",
+      "https://resizer2.4zida.rs/XhIS126oZvFZiH1P15cCLIUDxDgTcgQvLac_XLVNcuQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNDg2MjA1NDY0WXZsc3pnUG8.webp",
+      "https://resizer2.4zida.rs/tAwymozHYxeLv1jc4--eeQIjnE6QAlu0otScii6kMUI/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNDkyMzg4OTg4cEhpU3RkSVg.webp",
+      "https://resizer2.4zida.rs/Ur2g0_pa_8igmUNTkGb9A-lrlzTNtME1ixz22KweYCQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNDk2MDQwOTg3RXFqdmdwSHc.webp",
+      "https://resizer2.4zida.rs/nIgl4AwC-9AeK6xDzuy7_fLEZq6f3QQv_eTgwpIucc0/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNDk5NTUyNTg3RW10ZUpJVlU.webp",
+      "https://resizer2.4zida.rs/-nmTgNh2am-4jFugZQmJ8kigbPt1MeKXDLgMtxvcsyE/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNTAyODg0Mzc1d29Hc0ZBVnU.webp",
+      "https://resizer2.4zida.rs/Q6uIkspavb7EHMUs1OIdd818y1vEG1D3zlDUpp5RK3o/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNTA1NzQ0NzI2dVBwWlVUdGE.webp",
+      "https://resizer2.4zida.rs/cseQ8e7-RaPapE1XSx6-wZNF_D6qelg1y5qGvBkFMxU/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNTA4MTQxMjc2Rk1RQUx5U3c.webp",
+      "https://resizer2.4zida.rs/YZUMYawzT2sVm7HIdgfwsl6vSmHz7kGlAsVz5pVQNfQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI4Ny8xNzU0NTEzNTEwODU0ODc3UVZPWGFHZmo.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/novogradnja/radijalac-gradske-lokacije-subotica/bomax/tolstojeva-central/5509/16270",
+    "label": "Tolstojeva central",
+    "title": "Trosoban stan na prodaju, Novogradnja, Radijalac, 54.42m²",
+    "place": "Radijalac",
+    "area": 54.42,
+    "heating": "Podno",
+    "registration": "Nije uknjiženo",
+    "kind": "Новостройка",
+    "photos": [
+      "https://resizer2.4zida.rs/05V__vhIf5bAoUvGRnyKTHAkw0X9Q8IFNkzZDxBa4sw/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgxOTY3MjQyNjMwcEx6R1BzbEE.webp",
+      "https://resizer2.4zida.rs/c21twGeAvsbaDCixVwxzUFw9y1IUnx25Wuqu3wAUa-4/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgxOTk2MTQwODU0ZHlKUUVzcW4.webp",
+      "https://resizer2.4zida.rs/PM2GOvgxjCWK4fVnPLeElNUhzzxJr4QOzzO5kZ5qFiA/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgxOTk5Nzk2NTgxU0pNTEdDWmM.webp",
+      "https://resizer2.4zida.rs/JLzfVo0pSyp4I1XRxXObK7QJdYB9kQ5h_O-XbAvbJdg/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgyMDE2MjkyODEzR2Z0WkZQVkw.webp",
+      "https://resizer2.4zida.rs/X5Am3pCIHkMAFrMDTpnKLuHWdJg_3coRd96jAYnwhbk/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgyMDM4NzMxNzc5dm9Rd0RPeFg.webp",
+      "https://resizer2.4zida.rs/uCe016TrvAW7oFFob5hEHidWT4kkGyptEPUXYUnoBbs/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgyMDQzNTQ1NTM2bUp3TU9ORWc.webp",
+      "https://resizer2.4zida.rs/nrSbEjXyYdsFLepQxOSSf4X_Vy6-ltDzc4ec7feEMeA/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgyMDU0MDI4MjM1V1FCaHlBWnQ.webp",
+      "https://resizer2.4zida.rs/aYf40F8hS998eho2TtizTTPSbergUomJGGZGsnZzuFU/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgyMDgzOTQxNjUxSVNPcGRNQW4.webp",
+      "https://resizer2.4zida.rs/6ESg0v9zrRy0M-V1mSmsUFQOp01DEax8rFUMiZ6tY_s/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgyMDg4OTg4MzA0dm9OVWRockU.webp",
+      "https://resizer2.4zida.rs/_56labjxkkiRnQ24h4xpNCWslMC5cx7sGWarN1Uuu_8/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTI0MS8xNzU0NDgyMTE2NzAxNjY0YlRWd0p0T0w.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/novogradnja/radijalac-gradske-lokacije-subotica/bomax/tolstojeva-central/5509/16363",
+    "label": "Tolstojeva central",
+    "title": "Trosoban stan na prodaju, Novogradnja, Radijalac, 66.31m²",
+    "place": "Radijalac",
+    "area": 66.31,
+    "heating": "Podno",
+    "registration": "Nije uknjiženo",
+    "kind": "Новостройка",
+    "photos": [
+      "https://resizer2.4zida.rs/YAaabaLWUx51g7HJFwZCs7DdeZivDiYKN-wUeQXn37c/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NTQxMTYwMzY5WlV0V2lzRWg.webp",
+      "https://resizer2.4zida.rs/SrBXTFdo6G-va_2xXevMn4jlqKMJiDXRGqOos9qELAc/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NTc2MjMzNTg4ZXRoVWNyVkc.webp",
+      "https://resizer2.4zida.rs/g1SlPa4NKlXFdDFlIo3AkLszN8g5xyF67TDl8E42PyM/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NTkzNTc5ODUxS1h2YVVEb2U.webp",
+      "https://resizer2.4zida.rs/esnrB7qyKMzKHvi4ZgOcz-wovPbYY4XFAtycXT7uF7U/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NTk1Mzg3NjczSmhmQlB6Um0.webp",
+      "https://resizer2.4zida.rs/tST3snJCSN7VR96uMLqEZgvgsMbWMxcdbi8o_8oxbIA/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NjAxMjgyMjEwT2RUY0FWYmg.webp",
+      "https://resizer2.4zida.rs/REfORZVOreplvVYlsfdBEZhmeFoPk8ARk0ehBNdLNyQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NjAzNTc0OTI5cXRQZ0d6V08.webp",
+      "https://resizer2.4zida.rs/gS7rgJv6kQ7PyinfEz-HsLmUHWf7ZVHFAZFNcvKkfXk/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NjA1MjExNjk4ZGFCZ2NyUkY.webp",
+      "https://resizer2.4zida.rs/hMlLRRaqPmGqY5fhUQ5jtJKsHJL3vyV_rpw-SEQULYk/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NjA2NjY5NTYwSFV5alNWWGE.webp",
+      "https://resizer2.4zida.rs/lyl3PFQ760c_WHxvhyAyNULCgu7X7DHXfuD7y10JROE/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNTUwOS8xMTMzMi8xNzU0NTU0NjEwMzg2MDU0dlB6TnRTS0E.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/novogradnja/radijalac-gradske-lokacije-subotica/city-izgradnja-doo/radijalac-ugao-cara-lazara-i-petra-lekovica/7712/22759",
+    "label": "Radijalac - ugao Cara Lazara i Petra Lekovića",
+    "title": "Dvosoban stan na prodaju, Novogradnja, Radijalac, 49.18m²",
+    "place": "Radijalac",
+    "area": 49.18,
+    "heating": "Podno",
+    "registration": "Nije uknjiženo",
+    "kind": "Новостройка",
+    "photos": [
+      "https://resizer2.4zida.rs/oBb8PrUWbr5BXYDhdBOCN3GbrhUOm2wN-eeaJAhI0VA/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNzcxMi8xNTg5Mi8xNzk2Mjk3MTQyMDAyMzkzR1REV3Zoa2c.webp",
+      "https://resizer2.4zida.rs/jpr8qQx4W1hBailv0mLBD0uI3Kb1CSASxWVS6QnxAdk/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNzcxMi8xNTg5Mi8xNzk2Mjk3MTQxOTExNzUwTkRFc3BXVVM.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/novogradnja/radijalac-gradske-lokacije-subotica/city-izgradnja-doo/radijalac-ugao-cara-lazara-i-petra-lekovica/7712/22769",
+    "label": "Radijalac - ugao Cara Lazara i Petra Lekovića",
+    "title": "Dvosoban stan na prodaju, Novogradnja, Radijalac, 49.78m²",
+    "place": "Radijalac",
+    "area": 49.78,
+    "heating": "Podno",
+    "registration": "Nije uknjiženo",
+    "kind": "Новостройка",
+    "photos": [
+      "https://resizer2.4zida.rs/sPVs0IifBJBfQqtKGS94J5KXIcaqNwS7-yHXDmupwq0/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNzcxMi8xNTkwNS8xNzk2Mjk4MDExOTgwNzAwWUplcmZPakU.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/novogradnja/prozivka-gradske-lokacije-subotica/bomax/urban-oasis/4075/12886",
+    "label": "Urban Oasis",
+    "title": "Trosoban stan na prodaju, Novogradnja, Prozivka, 54.2m²",
+    "place": "Prozivka",
+    "area": 54.2,
+    "heating": "Centralno",
+    "registration": "Nije uknjiženo",
+    "kind": "Новостройка",
+    "photos": [
+      "https://resizer2.4zida.rs/tMe-G4rXPd1HkyPA2y9yaZfvLR2G4mQGzfzJ0_wYTqs/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNDA3NS84NzgyLzE3MzQzNTcxNzM4NDQ5NjdOYnNwSW9sQQ.webp",
+      "https://resizer2.4zida.rs/C1ZZZU5JTpZ_PqVgs8tuC5hquvWIeTRGMYbFlPc3pn4/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNDA3NS84NzgyLzE3MzQzNTcxNzQyMzczMzVvVUJLRUlBaA.webp",
+      "https://resizer2.4zida.rs/qwizbrh1TNrcxyJHDOtWUNXtVVpm5F3wefPNqUr1eBY/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNDA3NS84NzgyLzE3MzQzNTcxNzQ1ODM5NzFjWk5HS0RXbg.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/novogradnja/prozivka-gradske-lokacije-subotica/prestige-line-invest-doo-subotica/matije-gupca-81/6441/18538",
+    "label": "Matije Gupca 81",
+    "title": "Dvosoban stan na prodaju, Novogradnja, Prozivka, 49.32m²",
+    "place": "Prozivka",
+    "area": 49.32,
+    "heating": "Gas, Podno",
+    "registration": "U procesu uknjižavanja",
+    "kind": "Новостройка",
+    "photos": [
+      "https://resizer2.4zida.rs/dxAVYHkaavi-uuKErivv6D1pj6BjX0BMHe_Qm2t85ds/rs:fit:1920:1080:0/bG9jYWw6Ly8vbmcvNjQ0MS8xMjk0MC8xNzY3OTU1MDYzNjcwMTUzb2J3aldQcFQ.webp"
+    ]
+  },
+  {
+    "url": "https://www.subotica.com/nekretnine/stan-novi-grad-id148385.html",
+    "linked4zida": "https://www.4zida.rs/prodaja-stanova/novi-grad-gradske-lokacije-subotica/dvosoban-stan/6a2a656bad4466af6202c0a6",
+    "label": "Novi Grad",
+    "place": "Novi Grad",
+    "area": 55,
+    "price": 80000,
+    "kind": "2 комнаты",
+    "heating": "Struja",
+    "photos": [
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2lzy1yjbiywe0yza.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2lzjlotdkmwq5zmy.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2lze0njc2y2vlm2q.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2lzu5owvjy2m3mty.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2l2vmmthmogi0nwy.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2l2uzztvkmzg1ywu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2lzbkmjljmmeymdk.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2lzrhzmzlnguzzji.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2l2u1nzgwy2jmnzm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/3/8/5/148385/148385-bg9jyww6ly8vnmeyyty1nmjhzdq0njzhzjyymdjjmge2lzy1yjbiywe0yza_0.jpg"
+    ]
+  },
+  {
+    "url": "https://nadjinekretnine.com/nekretnine-oglas/stanovi/656324/subotica-ker-dvosoban-renoviran-stan-u-lepom-i-mirnom-kraju-id-2225",
+    "label": "Ker",
+    "place": "Ker",
+    "price": 78000,
+    "area": 52,
+    "kind": "2 комнаты",
+    "heating": "TA peć",
+    "photos": [
+      "https://sunekretninebonus.rs/photos/257002225_5_20260804162511.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_1_20260804162510.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_2_20260804162510.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_3_20260804162510.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_4_20260804162511.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_7_20260804162512.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_8_20260804162513.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_9_20260804162513.jpg",
+      "https://sunekretninebonus.rs/photos/257002225_6_20260804162512.jpg"
+    ]
+  },
+  {
+    "url": "https://nadjinekretnine.com/nekretnine-oglas/stanovi/643130/kertvaros-id-920",
+    "label": "Дуплекс в Kertvaroš",
+    "place": "Kertvaroš",
+    "price": 120000,
+    "area": 94,
+    "kind": "4 комнаты",
+    "heating": "Gas",
+    "photos": [
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/3-1.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/4-2.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/5-2.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/6-2.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/7-1.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/9.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/10.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/12.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/13.jpg",
+      "https://nidax-nekretnine.rs/wp-content/uploads/2026/03/13-1.jpg"
+    ]
+  }
+];
+</script>
+<script>
+window.houseListings = [
+  {
+    "url": "https://www.subotica.com/nekretnine/kuca-centar-1-id148939.html",
+    "label": "Cara Lazara",
+    "place": "Centar 1",
+    "kind": "Дом в общем дворе",
+    "price": 65000,
+    "area": 55,
+    "land": 120,
+    "landNote": "Около 120 м², прилегающая часть общего двора по описанию",
+    "heating": "TA peć, Klima",
+    "photos": [
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzmxownmnzg2njq.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lznhogjkyzi5ogi.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzmwmzy4zgqymjm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzk1nty2nwvmotg.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzixzdu4njbjztk.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2l2m4zgu5ymuyztu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2l2fmmtiymtflmtu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzyxyza2ntk1nwu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzqzyzrlmwy0zwy.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzc5zwixodgxywu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzhkytayzjbizgm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2l2y4ngiymzq5zty.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzlhndu3mjm5zmm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2l2fmntrjmmrkowu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lze3nwi5mzk4ymu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzlkzjdmztqzzgu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2l2jhmwm2ntqxzti.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzvkndrmyjzkzje.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzawztnlm2uwytu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/9/3/9/148939/148939-bg9jyww6ly8vnjlmmzrlnjjindc3mtg4yjrhmdi5ndi2lzmxownmnzg2njq_0.jpg"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-kuca/pescara-gradske-lokacije-subotica/dvoetazna/6afcc672a624b7e2560dd9d3",
+    "label": "Gelegunja",
+    "place": "Peščara",
+    "kind": "Двухэтажный дом",
+    "price": 75000,
+    "area": 180,
+    "land": 1000,
+    "landNote": "В описании 1 000 м², в характеристиках 10 000 м². Уточнить у продавца.",
+    "heating": "Centralno, Čvrsto gorivo",
+    "registration": "Uknjiženo",
+    "photos": [
+      "https://resizer2.4zida.rs/okv7gkb7dHxQhAFrsETOIu65M_u_NqS__ANrfBZX0DU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2EzMWJhOWE2N2Nfd20.webp",
+      "https://resizer2.4zida.rs/Igi42sniMbqJ3_voDSpLcsunt0P2xD1YmhXI5pnptmU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzgzZGM3NDI1NGRfd20.webp",
+      "https://resizer2.4zida.rs/thnfOaVMqpWcKS3VNJsiApgevvUkc5e2KgD2kDQwDZo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzMzYTkzYWMzNzRfd20.webp",
+      "https://resizer2.4zida.rs/XFfD7Ho9mmFILloCMrlxB8Kc6XA0yFHnDNDcSiLz5WY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzY5NmU3ZDhlZjBfd20.webp",
+      "https://resizer2.4zida.rs/yNuJQ2lUvYfB2Iiilzo3TbnSO456Q6SF1nizVq65Sjw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzBjMmZmYzhjOGRfd20.webp",
+      "https://resizer2.4zida.rs/2bF5PHEFmijJVZ0bJF7FujqNyK-H_SIDZx16TZyuz5o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzk4ZTI1NTUzYjJfd20.webp",
+      "https://resizer2.4zida.rs/VovKxkYNGVTi7o-DNQxm9ylrVt5FvZY2Vvxvv7yqrJA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2JmODE1ODgyNDhfd20.webp",
+      "https://resizer2.4zida.rs/-PmFLOnfHFtPQB_mZmyU-3ELXgSJ-BWb8a_TyN7EQBs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2Y5YzI3MDAzYjlfd20.webp",
+      "https://resizer2.4zida.rs/WYzqOfI8S7rFV7hE_PAd18sqcwPy-FTEF_4tKx422c0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2RkNjY4OWJhOWZfd20.webp",
+      "https://resizer2.4zida.rs/SsParMU9eZSLJbNa9MVmV-cRhQirymlQmpqRxFzv0hE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzMzOGQ0ODgzOWZfd20.webp",
+      "https://resizer2.4zida.rs/zQ1flWRRE3T6sd9L1hCDdPMfnU8jSUNQFc_5Ie4dtRs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzVlZGNkZDJkNzVfd20.webp",
+      "https://resizer2.4zida.rs/g52EJBiZyyhH8GUaGtCILLJv9OUAZGwkmVvndq0GtUU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2VjY2RhZTBiNjlfd20.webp",
+      "https://resizer2.4zida.rs/O5Lc02w_lZDp3dQJD-xkFkRlWOfcQtaHTxS15aqm7rM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzgyZTk4YWM1ZWJfd20.webp",
+      "https://resizer2.4zida.rs/dAPjV9KNr2biLxgcOESMebWWp3Bskqdw748HxvOzcWE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzIyZDhhYzViM2Vfd20.webp",
+      "https://resizer2.4zida.rs/d9XjcQFtZt4VdLCl9ya9ZXjc0OJvrmyET7oUvxvXNwY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzgwZDNmM2ZiMDhfd20.webp",
+      "https://resizer2.4zida.rs/__dc3axAeEVgE1_7a0y9IxDNuEwGIpiE6ExRr9D7-JM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2ZhODFjMTU1Zjhfd20.webp",
+      "https://resizer2.4zida.rs/6yeA3GHzCqnLnHmFz_Z3h-Gz79gX-cdtj5OIH7AV4Rg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzkwNjNmNzlhMjhfd20.webp",
+      "https://resizer2.4zida.rs/V3Jf03sJ5V6o4pBdgSD7RS3Tjnsztc21pJcGqxPfdS8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzZhNDJkODg2YTlfd20.webp",
+      "https://resizer2.4zida.rs/n4bX9gQDMh1UUB5yN5ZmfA8oNXPSFBnr5Ru3Nya6UAc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2JlMWU3M2M0OWRfd20.webp",
+      "https://resizer2.4zida.rs/7e16byyISrFnRVyYU46dv2PWoeBa3ytwsXtlYIgvkmI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2FmYjVmYTNhODlfd20.webp",
+      "https://resizer2.4zida.rs/GFs7XhPAC96SGbut3RB-ZJjWKNGzvsCOTdfCjj_S2mU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2U5Mzg2OTlhNTJfd20.webp",
+      "https://resizer2.4zida.rs/sIRhQvYkAO_Cwjws1MSAXJ9LFdQipnkX7LAB_e8uWuc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzYzNWFjMmY3N2Rfd20.webp",
+      "https://resizer2.4zida.rs/ByV-mwDtRR1PDiBRo4EV77-_x-HySs8O6qeDPLvWF0Y/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzQzYWEyZTgyNTdfd20.webp",
+      "https://resizer2.4zida.rs/K_szoFKjDi0ZyANVsC6kp-B8GBRaRSE_rV1owpDYVx8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzL2U1NjJlZTYyMWJfd20.webp",
+      "https://resizer2.4zida.rs/VQwZ27ZIRtSeiJEx6SttnI5I9MA1IZb3tH-jJ0QxoX0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFmY2M2NzJhNjI0YjdlMjU2MGRkOWQzLzE0NDIzYjY2NWRfd20.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-kuca/mali-bajmok-gradske-lokacije-subotica/jednoetazna/6aafd7598f97c849ec08ac27",
+    "label": "Franje Kluza",
+    "place": "Mali Bajmok",
+    "kind": "Одноэтажный дом",
+    "price": 53000,
+    "area": 70,
+    "land": 350,
+    "heating": "Struja",
+    "registration": "Delimično uknjiženo",
+    "photos": [
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2y4nwu4zwezmmu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzkyzdiyogninjy.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2i1zjy2njqxmza.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2e1m2yxzjblzja.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzvhzmqyntc2yzg.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzuzmzjkyme1nwm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2rintblymvhnwm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzq0nzkzzty5mtk.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzzmodu5mdkzntq.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2qzodk5ymm5ngi.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzvlmdmyztm0nme.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzqwyti5zta4ytq.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzlmmtgwnjvjmji.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2qzmgjhywuwyty.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2uwzmrmmgqxztu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2qymzi0njy3mjm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzi4yzq1mda1odm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzy1zjbhzdaynzu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2q4odqwowzmzda.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzyzztbkndu1ogy.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2m4ythhn2y4n2e.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzg1zje5ztljm2e.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzvinguxztfmzje.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzywymuymtawowu.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lze5ntc5zjg0zgm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzcxngu5njhmmti.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3lzm1yzuwmgzhnjm.jpg",
+      "https://www.subotica.com/files/_thumb/750x9999/real_estate/5/3/0/149530/149530-bg9jyww6ly8vnmfhzmq3ntk4zjk3yzg0owvjmdhhyzi3l2y4nwu4zwezmmu_0.jpg"
+    ],
+    "alternate": "https://www.subotica.com/nekretnine/kuca-franje-kluza-id149530.html"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-kuca/aleksandrovo-gradske-lokacije-subotica/jednoetazna/6a4d2bf7d89043e1f600a9e7",
+    "label": "Aleksandrovo",
+    "place": "Aleksandrovo",
+    "kind": "Одноэтажный дом",
+    "price": 69900,
+    "area": 102,
+    "land": 511,
+    "heating": "Kaljeva peć",
+    "registration": "Uknjiženo",
+    "photos": [
+      "https://resizer2.4zida.rs/Gc7tx7KC4FpORa1WGfGB13qGcu3Azy0EHZOmlIg-Ajg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzZlODgwNzIyYTJfd20.webp",
+      "https://resizer2.4zida.rs/-MeIODa4Hqg0EmIc0w_6GzDlKCep_vMXCbh7Wuv1QeU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzIxMDMyYWFiNjBfd20.webp",
+      "https://resizer2.4zida.rs/lEIUvstceCpzNI1vub5X3AtkleM7rzAWutxnMHsQ7MY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2U1ZTBkZDgxNWZfd20.webp",
+      "https://resizer2.4zida.rs/5m9Nq73ph8RR43_e0GbnwILnA9lLLxk8d1Tlvs895d4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzdhYWU5ODJkOGVfd20.webp",
+      "https://resizer2.4zida.rs/cZKMFAftk6mZR80efaOGJacqqA_TU509Bw8zBq7Rclo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2NmMDJkMGRhMGNfd20.webp",
+      "https://resizer2.4zida.rs/1qFK3eF4tVpR3W6OWO9UU9hCAJ7sZP9Uy-KxLgNPI5g/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzNjYWMzYWY1MjBfd20.webp",
+      "https://resizer2.4zida.rs/wj46aq0Z0fvgt5z3IIW90a6vfuOgVNXG0vgMxced7Ak/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzA3ZDI3NDcyNjJfd20.webp",
+      "https://resizer2.4zida.rs/bb3iBWRGRcrZRQDydM9rIcjSvCHuDGTQyiKOy-GVRwM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2IwZTAyYTVkMzlfd20.webp",
+      "https://resizer2.4zida.rs/Bu33u-kxsZqwFCOPZV6LWm2KblMe8xDsNvrFaDAJMn0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3Lzc3YjZhNjY3Y2Rfd20.webp",
+      "https://resizer2.4zida.rs/aEGa6mxVC9vtknLpbnqsiAGF0jl9kC7tzRUaf6473CQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzI0NDExOTIyODFfd20.webp",
+      "https://resizer2.4zida.rs/Vhvue6a71APebDknzhI6rr6iiLwh3cSlO23JgoNO06A/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzdkZWI4YTlmNmFfd20.webp",
+      "https://resizer2.4zida.rs/M_rhjmPArKbFi581e34fgAYH7JQkeneGJ6RYFuj3Ueo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2VjNmUyZmVkYjNfd20.webp",
+      "https://resizer2.4zida.rs/dCCl-YroJQvZSXiSAMg8x9IOOj60jgq-f8Uz6sa_0_M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzNhMjdjMmUxZWVfd20.webp",
+      "https://resizer2.4zida.rs/6654YvTMIkmFrAf8GhsUhkzC6RgTpzyyE3p_zPmhNxg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzNlNzAyYzU0ZWRfd20.webp",
+      "https://resizer2.4zida.rs/Oq-gyEvHbXEMcmaldoJHnMHjmIlFB6D0E6Iq5f0huBs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2Q0MmMxMTliMzBfd20.webp",
+      "https://resizer2.4zida.rs/uP6sUgeAFTCBM-GkOH7m6hCaqYgt5xINtG0V3kWLkLA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2RiMjgwMWFmYjRfd20.webp",
+      "https://resizer2.4zida.rs/vOR1gC9e8arOUNRlz1GXEtOu08mHBnBrENz5wnNmRwI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2QyYzkyYjAzMWZfd20.webp",
+      "https://resizer2.4zida.rs/MxUFXOBsAL6PXs-cnVGkwqKQAZaGUE4hjEEmFyw2b28/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2RlMGI0MGFhMzhfd20.webp",
+      "https://resizer2.4zida.rs/MVO-C6pSjhBA2OGcimLqhxfkfJuJUCHLgplwmvUWiWo/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzcwNGM1N2JjNDRfd20.webp",
+      "https://resizer2.4zida.rs/TZTUXHzSlHgA5PBga5YBZ42hKWQBcAzMDuabi7H4bX8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2E4Yzc1ZjkwMzVfd20.webp",
+      "https://resizer2.4zida.rs/tjyTHDIKvyZ0X3gOoCwY2kIawIaOjIAex45U-xFgWSA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzNmMTkxZGNhZjhfd20.webp",
+      "https://resizer2.4zida.rs/rUsb4_fV_6e0z3GWgUTock1V8BrQuDM65as-fBUBi48/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2VhOTkwNzgyNzVfd20.webp",
+      "https://resizer2.4zida.rs/dRo50mztdQFCYOxUWdKcBjvmyh-mTMw7d6Up70qBTQE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3LzA3YTZkY2JkNzRfd20.webp",
+      "https://resizer2.4zida.rs/54iTJ8TsIoV14hQtjOx41Oa_a4A0LPpytmLem8E1zWA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmE0ZDJiZjdkODkwNDNlMWY2MDBhOWU3L2YwMmMyYTc5OGFfd20.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-kuca/aleksandrovo-gradske-lokacije-subotica/jednoetazna/6a35dddd23d1d58a1f0c2fc3",
+    "label": "Bikovački Put",
+    "place": "Aleksandrovo",
+    "kind": "Салаш",
+    "price": 37000,
+    "area": 106,
+    "land": 10000,
+    "landNote": "Около 1 га всего: 2 100 м² с домом и две соседние сельхозземли по описанию.",
+    "heating": "Čvrsto gorivo",
+    "registration": "Uknjiženo",
+    "photos": [
+      "https://resizer2.4zida.rs/bZhCm3lZ5TpB4jqznQxq6g57COapJdmyfcWcWEB_ftg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2JhNTg4NzZhNDBfd20.webp",
+      "https://resizer2.4zida.rs/0GCswnkJgPpaADYq4mgzp_0czr6X_8bq0AF03ux6NAg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2ZjYjJiOWFkMWVfd20.webp",
+      "https://resizer2.4zida.rs/bkCpptb3GZnyZQIe1m1_Nxap2mqUViNn3bAWTOiwx3k/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzRiNzM4ZjQ0ZGRfd20.webp",
+      "https://resizer2.4zida.rs/xyKnxJtq3nlVVJi3XsqG9DGVWEG2TaEmD0WGHGuCEjs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzg5ODdlMWZlMTNfd20.webp",
+      "https://resizer2.4zida.rs/2Un5qgxW4Ak_qV6KL9Hf7LogM09d4glnboLIymxl1OU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2M3YTk5NzU4YmNfd20.webp",
+      "https://resizer2.4zida.rs/2_9GYRHTx5Xq1imb2IH3yYcwHKxX3_xi0Q40ciMDj2I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2Y0OTFjNGM3MjJfd20.webp",
+      "https://resizer2.4zida.rs/R4HhTdKy5Krhw-p4oYh8Mez2PTgTs3goqTekOjf1Cz8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzVjODA1YzIxMDBfd20.webp",
+      "https://resizer2.4zida.rs/6haDvKnL6bMTUbwYgfpV33zFIu7K5HDVb2_X5abCTbc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2FlY2RhYzNjZGRfd20.webp",
+      "https://resizer2.4zida.rs/U8iBaxwqReLt-CUoMqLqpQ1ZsHNzNk9JC7kvpfJojUw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzA1ODUxMmRmMjhfd20.webp",
+      "https://resizer2.4zida.rs/rIKBF7ZuYECL_U4c3fIwCsS6Hi14PV5if5BF38XS78g/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2NiMmQzZjc4NDBfd20.webp",
+      "https://resizer2.4zida.rs/YfkYibv9nyQVzkE_hRxxr8iUABOXXyfAK1V8Ht99hYc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzZiMzU1YzliMjVfd20.webp",
+      "https://resizer2.4zida.rs/5C94p4rmV79Yu_enJmO_lzhFMEIOD4vU8OyPxlRl22o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2ZjMDI5NzhiMWVfd20.webp",
+      "https://resizer2.4zida.rs/EsYwrH7XfeD7iPetSBYyAJ2tqKBc04zEcMez3NKjQMs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzIzODJhZmUxZmNfd20.webp",
+      "https://resizer2.4zida.rs/tYA81a-UM4de6iutOInxlaej7y0_q3AEkKHG-uFPw4o/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzg4OWYzNDRjYzVfd20.webp",
+      "https://resizer2.4zida.rs/EqQe_hY8RJ5L26zvrGOTilzaRYPusq4J_GnFY0kL00E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2UwODcxYzE3ZThfd20.webp",
+      "https://resizer2.4zida.rs/O6r2pfJuzotymXYv98NX0gEbyiwnnDUM0lNvKRwUNJY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2JlMjQ2NWU3N2Vfd20.webp",
+      "https://resizer2.4zida.rs/AG5fix8jJVX5gR8pcn1E3-ZwZkZT7F4wDszTREhCwfw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2ZmYmJkMjJkZDlfd20.webp",
+      "https://resizer2.4zida.rs/rwP76-Sd3jmu_eeGJ8ZapQm2AOqng1o7jRHQpaqpt6A/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzgwYjIzMGNjZTVfd20.webp",
+      "https://resizer2.4zida.rs/OXY1QRcqi933zJG33c-KyUDOZtFu85VuhDXC6VgWikA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzRhZDkzNGI0N2Zfd20.webp",
+      "https://resizer2.4zida.rs/S3yrLh-pw7wGT_Zh9l3tgneDc--Pr8vNTahx-ozCTFc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2I2M2ZlNWQ4YWRfd20.webp",
+      "https://resizer2.4zida.rs/dZ4fsFUMqX9FM6NHIVx3SIj-TjeayhG7DHvCussLp8E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzMwZTE3NjU3NDVfd20.webp",
+      "https://resizer2.4zida.rs/bR4XdvYbOxkn6jqmhgHnUVu7h3wAu3vo1Tv_WFGOhNA/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzcyY2JlMjY3ZDJfd20.webp",
+      "https://resizer2.4zida.rs/gFYDscv1qfYR5lCYbxWqjN_RT9hgXYUFMTeiwVx70gs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzLzhjYzYzMjQ5YTZfd20.webp",
+      "https://resizer2.4zida.rs/yo8ZfF1UGd5A9ylzM7TSumGOLdBOwRrqL_HgOrdAYmY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmEzNWRkZGQyM2QxZDU4YTFmMGMyZmMzL2UxOWY4YzJmMTZfd20.webp"
+    ],
+    "alternate": "https://www.kupujemprodajem.com/nekretnine-prodaja/kuce/aleksandrovo-subotica/oglas/197300700"
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-kuca/palic-okolne-lokacije-subotica/jednoetazna/6ab84403e5b6f2c40e0c7129",
+    "label": "Palić",
+    "place": "Palić",
+    "kind": "Одноэтажный дом",
+    "price": 89000,
+    "area": 62,
+    "land": 268,
+    "heating": "Podno",
+    "registration": "Uknjiženo",
+    "photos": [
+      "https://resizer2.4zida.rs/hiXxAefh6DjHSa7hErc4evomcPtOSh9Q1eQhQMjjomU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5LzE5M2VmMmNlMzZfd20.webp",
+      "https://resizer2.4zida.rs/Kh3KaI9Qp93MnfYffPvHFKVzC8MtPgdoPP6jp6aUGbI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5Lzk5MjhhMGM5YzRfd20.webp",
+      "https://resizer2.4zida.rs/slzQw6fsPAq8qTxWICqIT-T-pRoBCikaBPV1GHHnmR8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5Lzc2ZDk4OGQ4NDhfd20.webp",
+      "https://resizer2.4zida.rs/YXmgrV4trPINXKp-x6ahutcNBQ_iBJfoYppC1ZSKkR4/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5LzlmNWZkZDA1MjZfd20.webp",
+      "https://resizer2.4zida.rs/ddziWKt2FwpqpCDnEJm_L5V7f5s8mHuuGsJ5YGCuwio/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5LzY3NThiMjg5NGNfd20.webp",
+      "https://resizer2.4zida.rs/nyClw0MN9KdE6e4d-VBzXYiOyQ9hKf4Uo9rX1pQ5ePY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5L2IwNjBkMmQxZDZfd20.webp",
+      "https://resizer2.4zida.rs/kZord3GW9Jj-XL81i5URNXHver3NrF4j2rtXg1LBTOM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5L2M5YjlhMTNkODlfd20.webp",
+      "https://resizer2.4zida.rs/k4bhBUIcF9k95KsPWDo-t4V12ODUMzaroitIkkA6294/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5LzgzNGI5OGFiNjNfd20.webp",
+      "https://resizer2.4zida.rs/yGRmczs0-_2LYwcHFnx6-UYc3J2prbvMsXyNuwQPnNs/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5L2RjNTI2ZDQ2ZDFfd20.webp",
+      "https://resizer2.4zida.rs/rdKdsdsKxclUgrTfINRYkfvlO214nyMr3rWknzm151E/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5L2MyZjU0NzlmYjNfd20.webp",
+      "https://resizer2.4zida.rs/7d8pParP09tj9gy3yMAX7R7R7UqYi0n4QKLGv3gYSaE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5LzE3YzIyMjMxNzdfd20.webp",
+      "https://resizer2.4zida.rs/myqCh_fFVec8Myy-0gUUVCwJR1S1-j5KTP2t9MDhA9I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5LzQ4YTI2YWMwN2Nfd20.webp",
+      "https://resizer2.4zida.rs/JL3MSR6fnaZ5SiYu5-j8uhwnwgyBkVGlJP5ZPB51TAc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5L2IzNjEyZDA3OTlfd20.webp",
+      "https://resizer2.4zida.rs/v4m6xgfrwSLYt8vw4WEdPSqSKCPXVjvt3Nff30jmEfE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNmFiODQ0MDNlNWI2ZjJjNDBlMGM3MTI5LzVlOGEyNDI1ZTZfd20.webp"
+    ]
+  },
+  {
+    "url": "https://www.4zida.rs/prodaja-kuca/pescara-gradske-lokacije-subotica/dvoetazna/672e0188568aec462e0a0809",
+    "label": "Peščara",
+    "place": "Peščara",
+    "kind": "Двухэтажный дом",
+    "price": 75000,
+    "area": 111,
+    "land": 3558,
+    "landNote": "3 558 м² в характеристиках. В описании указан яблоневый сад 1 500 м².",
+    "heating": "Struja",
+    "registration": "Nije uknjiženo",
+    "photos": [
+      "https://resizer2.4zida.rs/pb_86uLE2X2zsfh_Ov4JPPbHvYTyepgZH3AOqKYscMQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2RlMzBhY2NlN2Ffd20.webp",
+      "https://resizer2.4zida.rs/w9EiAW10qHo8fNaTpdCQWfHKnRNME5vkJrGpXYYajEY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2M4MjZkMjkwZDdfd20.webp",
+      "https://resizer2.4zida.rs/XW0OgV57xSa26i9OA5GTlPe3Bsc3YtDtxbO7Nc6coQk/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2RmMjcwM2MxZWFfd20.webp",
+      "https://resizer2.4zida.rs/8phNGaXnNjciEc9dyCHwab8qUOyvpZTEUr-ZOokrqcc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2U1YWQ0MzQ1MDRfd20.webp",
+      "https://resizer2.4zida.rs/g6ozOUGll8LNlbJ30JQf_fvTvPOBM0h6A9ob3JWVUUw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzZjYzM3ZTc4MDNfd20.webp",
+      "https://resizer2.4zida.rs/u4XvKaD4o-vnbb0zsuq3yPeGTDfr4mfMF91-H3wF-lM/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzQ5NTY4ZTI5Zjlfd20.webp",
+      "https://resizer2.4zida.rs/Zf9LfwYfuln_G6I5v-fh0iIkCGUvSH3D8YvL7JBb-1c/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzJiNGRhNGQ0MTdfd20.webp",
+      "https://resizer2.4zida.rs/I0XRXp2Ue7hDMH7QyZplrmla_UfcvmQLumVmoBFLs2M/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzgyMWY2ODg4NTlfd20.webp",
+      "https://resizer2.4zida.rs/uWgB_73kJUJ4OvvjNkFB0JfEc0BVEpqbavM6Iy7nNos/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5Lzg3MjRhNjExNjhfd20.webp",
+      "https://resizer2.4zida.rs/gXRBOjPaTCq3rZYtkX-UGtct87O4t67dOuAlhiEaP0I/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2I4ZDcxYTNhNmRfd20.webp",
+      "https://resizer2.4zida.rs/PsNfL9vE0TorkHuUCBO2MOM0By_7qKExtDj27zPsSpE/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2VhYjg2YTZmZmRfd20.webp",
+      "https://resizer2.4zida.rs/asHHyM9yUwcQSPvM_zh0-MNLYjQF9D2JT4OvBuGMb1s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2YwMjZmYTM1ODRfd20.webp",
+      "https://resizer2.4zida.rs/ZT_76B-zxWctjJTQTTfyaErCyc2pZ2G5MvYDG2Md1lw/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzM5MzM5ZWIzYmNfd20.webp",
+      "https://resizer2.4zida.rs/prodaPNYxeBj1pPhlXQAsFeM0eyeTNmAMRzIp7mA3TQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2E0NzAzZWNiMGFfd20.webp",
+      "https://resizer2.4zida.rs/go7g936Jq5OOE5Lte7Yx6sA_XjRFTUnnVjyoekMht34/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzYxZjAwNDRjYjlfd20.webp",
+      "https://resizer2.4zida.rs/vQWkFvk6Ydhfk1KRP8b38eJJ9HgDDYObODlYQtUz0wU/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzZmMDIyMGE5ZGNfd20.webp",
+      "https://resizer2.4zida.rs/RSRvPRHZaSKNJc7-Y5Q1YUdzughDStU-kly-uR0vN8s/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzUwOGRhMDM1YThfd20.webp",
+      "https://resizer2.4zida.rs/H5oU_F3vdgVw5X4eKbeflyIhs7sEzjgXBXE3NKFKiTY/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzZlODk1ZjI0ODNfd20.webp",
+      "https://resizer2.4zida.rs/7eSY39EWzLkNFbEJDrobsKPdGEaoOqEHZorlWAFhQX8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2M0NDgzYjc1OTdfd20.webp",
+      "https://resizer2.4zida.rs/HqF5vO1Kf_QvI4osilc3wijyX2C9Oiud5tFum2MLdSc/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2E3MzEzNDE5MGRfd20.webp",
+      "https://resizer2.4zida.rs/_m0L0QDTPi4bo0Xn4-OfBC1pzO8kwcKafJOZ4sBNJPI/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzEwNWQ2ZjNhNjlfd20.webp",
+      "https://resizer2.4zida.rs/zt2pVt-HZdWP5WHDdz7jzTsUtsxDeLtNp1y73EHNdtg/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzE5NDU0NGY2ZGZfd20.webp",
+      "https://resizer2.4zida.rs/slb98Y6EoW44fMtum0oB3xl2CYu1yXk99G8TJCQkimQ/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5LzhkMmJhMDkxMThfd20.webp",
+      "https://resizer2.4zida.rs/QRgq-MUpIcGdj_CLgMsxjdBofG0zB2IOfiCaJXktrY0/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2I0NWVjMzRhYTlfd20.webp",
+      "https://resizer2.4zida.rs/1-zQv2NnkmTq9xKCQX2Upt3dDNYhqGje0oQk08MMBo8/rs:fit:1920:1080:0/bG9jYWw6Ly8vNjcyZTAxODg1NjhhZWM0NjJlMGEwODA5L2E5NmQ1YjQ0M2Vfd20.webp"
+    ]
+  },
+  {
+    "url": "https://www.kupujemprodajem.com/nekretnine-prodaja/kuce/mali-bajmok-subotica/oglas/197830003",
+    "label": "Mali Bajmok",
+    "place": "Mali Bajmok",
+    "kind": "Одноэтажный дом",
+    "price": 78000,
+    "area": 91,
+    "heating": "Klima",
+    "registration": "Uknjiženo",
+    "photos": [
+      "https://images.kupujemprodajem.com/photos/oglasi/3/00/197830003/big-197830003_6b111f0dd3a743-47001477mini_JKIZ0481.webp",
+      "https://images.kupujemprodajem.com/photos/oglasi/3/00/197830003/big-197830003_6b111f0e06f385-73257708mini_IMG_4494.webp",
+      "https://images.kupujemprodajem.com/photos/oglasi/3/00/197830003/big-197830003_6b111f0e2fa5b3-13373327mini_IMG_4493.webp",
+      "https://images.kupujemprodajem.com/photos/oglasi/3/00/197830003/big-197830003_6b111f0e5bb6c1-82004163mini_RTGO0043.webp",
+      "https://images.kupujemprodajem.com/photos/oglasi/3/00/197830003/big-197830003_6b111f0e8c6ad0-65857751mini_HZZA1695.webp"
+    ],
+    "landNote": "Единица площади в объявлении требует уточнения."
+  },
+  {
+    "url": "https://nadjinekretnine.com/nekretnine-oglas/kuce/618538/subotica-bajmok-velika-kuca-sa-velikim-placem-i-vocnjakom-id-1908",
+    "label": "Дом с фруктовым садом",
+    "place": "Bajmok",
+    "kind": "Дом",
+    "price": 60000,
+    "area": 263,
+    "heating": "TA peć",
+    "registration": "Uknjiženo",
+    "photos": [
+      "https://sunekretninebonus.rs/photos/257001908_15_20250712070950.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_5_20250712070946.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_6_20250712070946.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_3_20250712070945.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_9_20250712070948.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_2_20250712070945.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_4_20250712070946.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_7_20250712070947.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_8_20250712070947.jpg",
+      "https://sunekretninebonus.rs/photos/257001908_10_20250712070948.jpg"
+    ]
+  }
+];
+</script>
+<script>
+'use strict';
+
+const get = id => document.getElementById(id);
+const whole = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+const decimal = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+const euro = value => Number.isFinite(value) ? whole.format(value) + ' €' : '—';
+const statusLabels = { yes: 'Зарегистрировано', no: 'Не зарегистрировано', partial: 'Частично зарегистрировано', pending: 'На оформлении', unknown: 'Не указано' };
+const heatingLabels = { Centralno: 'Центральное', Gas: 'Газ', Struja: 'Электричество', Etažno: 'Индивидуальное', Podno: 'Тёплый пол', Klima: 'Кондиционер', TA: 'Теплоаккумулятор', 'TA peć': 'Теплоаккумулятор', 'Toplotna pumpa': 'Тепловой насос', Pelet: 'Пеллеты', Norveški: 'Электроконвекторы', 'Kaljeva peć': 'Изразцовая печь', 'Čvrsto gorivo': 'Твёрдое топливо' };
+const districtLabels = { 'centar-1':'Centar 1', 'centar-2':'Centar 2', 'centar-3':'Centar 3', radijalac:'Radijalac', prozivka:'Prozivka', kertvaros:'Kertvaroš', 'novo-selo':'Novo Selo', 'bajski-put':'Bajski Put', 'novi-grad':'Novi Grad', 'dudova-suma':'Dudova šuma', aleksandrovo:'Aleksandrovo', gat:'Gat', palic:'Palić' };
+const typeLabels = { Jednosoban:'1 комната', Jednoiposoban:'1,5 комнаты', Dvosoban:'2 комнаты', Dvoiposoban:'2,5 комнаты', Trosoban:'3 комнаты', Troiposoban:'3,5 комнаты', Četvorosoban:'4 комнаты' };
+const storageKey = 'subotica-priorities-v1';
+let ratings = {};
+try { ratings = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+const state = { section: 'apartments', view: 'all', sort: 'order', direction: 1 };
+const gallery = get('gallery');
+let currentListing = null;
+let currentPhoto = 0;
+let focusBeforeGallery;
+let touchStart;
+
+function normalize(row, order) {
+  const url = new URL(row.url);
+  const heading = [row.title, row.tabTitle].find(value => value && /€|евро/i.test(value)) || '';
+  const amount = heading.match(/(\d[\d.\u00a0 ]*)\s*(?:€|евро)/i) || heading.match(/€\s*([\d.\u00a0 ]+)/);
+  const size = heading.match(/(\d+(?:[,.]\d+)?)\s*м?m?²/u) || heading.match(/(\d+(?:[,.]\d+)?)\s*(?:m2|м2)/iu);
+  const price = row.price ?? (amount ? Number(amount[1].replace(/[^\d]/g, '')) : null);
+  const area = row.area ?? (size ? Number(size[1].replace(',', '.')) : null);
+  const districtSlug = url.pathname.split('/')[2]?.split(/-(?:gradske|okolne)-lokacije/)[0];
+  const district = row.place || districtLabels[districtSlug] || districtSlug?.replaceAll('-', ' ') || '—';
+  const street = row.label || heading.match(/na prodaju,\s*(.*?),\s*[\d.\s]+€/i)?.[1]
+    || heading.match(/квартир[аы](?: с мансардой)?[, ]+(.+?),\s*(?:€\s*)?[\d .]+(?:\s*(?:€|евро)|,)/i)?.[1] || district;
+  const type = url.pathname.split('/')[3]?.split('-')[0];
+  const kind = row.kind || typeLabels[heading.split(' ')[0]] || ({jednosoban:'1 комната', jednoiposoban:'1,5 комнаты', dvosoban:'2 комнаты', dvoiposoban:'2,5 комнаты', trosoban:'3 комнаты', cetvorosoban:'4 комнаты'})[type] || 'Квартира';
+  const sourceStatus = row.registration?.toLowerCase() || '';
+  const registration = {
+    'uknjiženo': 'yes',
+    'nije uknjiženo': 'no',
+    'delimično uknjiženo': 'partial',
+    'u procesu uknjižavanja': 'pending'
+  }[sourceStatus] || 'unknown';
+  const heating = row.heating?.split(/,\s*/).map(item => heatingLabels[item] || item).join(', ') || '';
+  return { url: url.href, id: url.pathname.split('/').at(-1), title: street, district, kind, price, area, alternate: row.alternate,
+    unit: price > 0 && area > 0 ? price / area : null, land: row.land, landNote: row.landNote, heating, registration,
+    photos: [...new Set(row.photos || [])], order, source: url.hostname.replace(/^www\./, '') };
+}
+
+const sections = {
+  apartments: { rows: (window.apartmentListings || []).map(normalize), title: 'Квартиры Суботицы', singular: 'Квартира', plural: 'квартир' },
+  houses: { rows: (window.houseListings || []).map(normalize), title: 'Дома Суботицы и окрестностей', singular: 'Дом', plural: 'домов' }
+};
+let listings = sections.apartments.rows;
+const byId = new Map([...sections.apartments.rows, ...sections.houses.rows].map(row => [row.id, row]));
+const euroUnit = value => Number.isFinite(value) ? whole.format(value) + ' €/м²' : '—';
+const rating = row => Math.max(0, Math.min(5, Number(ratings[row.id]) || 0));
+
+function median(values) {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  if (!sorted.length) return null;
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+function node(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+function makeImage(url, label) {
+  const image = node('img');
+  image.src = url;
+  image.alt = label;
+  image.loading = 'lazy';
+  image.referrerPolicy = 'no-referrer';
+  return image;
+}
+function makeRow(row) {
+  const tr = node('tr');
+  const first = node('td');
+  const apartment = node('div', undefined, 'apartment');
+  if (row.photos.length) {
+    const button = node('button', undefined, 'preview');
+    button.type = 'button';
+    button.dataset.gallery = row.id;
+    button.setAttribute('aria-label', 'Открыть фото — ' + row.title + ' (' + row.photos.length + ')');
+    const photo = makeImage(row.photos[0], '');
+    photo.addEventListener('error', () => { photo.remove(); button.prepend('Фото'); });
+    button.append(photo, node('span', row.photos.length));
+    apartment.append(button);
+  } else {
+    apartment.append(node('div', 'Фото недоступны', 'preview'));
+  }
+  const meta = node('div');
+  const link = node('a', undefined, 'listing-link');
+  link.href = row.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.title = 'Открыть объявление на ' + row.source + ' в новой вкладке';
+  link.append(node('span', row.title, 'listing-title'),
+    node('span', 'Открыть объявление', 'listing-action'));
+  const info = node('small', row.kind + ' · ' + row.source);
+  if (row.alternate) {
+    const alternate = node('a', new URL(row.alternate).hostname.replace(/^www\./, ''));
+    alternate.href = row.alternate;
+    alternate.target = '_blank';
+    alternate.rel = 'noopener noreferrer';
+    info.append(' · ', alternate);
+  }
+  meta.append(link, info);
+  apartment.append(meta);
+  first.append(apartment);
+  const status = node('td');
+  status.append(node('span', statusLabels[row.registration], 'status ' + row.registration));
+  const priority = node('td');
+  const stars = node('div', undefined, 'stars');
+  stars.setAttribute('role', 'group');
+  stars.setAttribute('aria-label', 'Оценка — ' + row.title);
+  for (let number = 1; number <= 5; number += 1) {
+    const active = number <= rating(row);
+    const button = node('button', active ? '★' : '☆', active ? 'on' : '');
+    button.type = 'button';
+    button.dataset.rate = row.id;
+    button.dataset.value = number;
+    button.setAttribute('aria-label', 'Оценить на ' + number + ' из 5');
+    button.setAttribute('aria-pressed', String(number === rating(row)));
+    button.title = number === rating(row) ? 'Снять оценку' : number + ' из 5';
+    stars.append(button);
+  }
+  priority.append(stars);
+  tr.append(first, node('td', row.district), node('td', euro(row.price), 'num price'),
+    node('td', row.area ? decimal.format(row.area) + ' м²' : '—', 'num'));
+  if (state.section === 'houses') {
+    const land = node('td', undefined, 'land-cell');
+    land.append(node('span', row.land ? decimal.format(row.land) + ' м²' : '—', 'num'));
+    if (row.landNote) land.append(node('small', row.landNote));
+    tr.append(land);
+  }
+  tr.append(node('td', row.unit ? whole.format(row.unit) : '—', 'num unit'),
+    node('td', row.heating || '—'), status, priority);
+  return tr;
+}
+function filterAndSort() {
+  const search = get('search').value.trim().toLowerCase();
+  const district = get('district').value;
+  const registration = get('registration').value;
+  return listings.filter(row => (!district || district === row.district) &&
+    (!registration || registration === row.registration) &&
+    (state.view === 'all' || rating(row) > 0) &&
+    (!search || (row.title + ' ' + row.district).toLowerCase().includes(search)))
+    .sort((a, b) => {
+      const first = state.sort === 'rating' ? rating(a) : a[state.sort];
+      const second = state.sort === 'rating' ? rating(b) : b[state.sort];
+      if (first == null) return second == null ? a.order - b.order : 1;
+      if (second == null) return -1;
+      return (first - second) * state.direction || a.order - b.order;
+    });
+}
+
+function openSection(section) {
+  state.section = section;
+  state.view = 'all';
+  state.sort = 'order';
+  state.direction = 1;
+  const { rows, title, singular, plural } = sections[section];
+  listings = rows;
+  document.title = title;
+  get('page-title').textContent = title;
+  get('property-heading').textContent = singular;
+  get('land-heading').hidden = section !== 'houses';
+  get('all-listings').textContent = section === 'houses' ? 'Все дома' : 'Все квартиры';
+  document.querySelectorAll('[data-section]').forEach(link => {
+    if (link.dataset.section === section) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  const photoCount = listings.filter(row => row.photos.length).length;
+  get('dataset-note').textContent = photoCount < listings.length
+    ? 'Объявления из открытых вкладок Chrome. Фото загружены для ' + photoCount + ' из ' + listings.length + ' ' + plural + '.'
+    : 'Объявления из открытых вкладок Chrome. Нажми на фото, чтобы открыть галерею.';
+  get('total').textContent = listings.length;
+  get('median').textContent = euro(median(listings.map(row => row.price)));
+  get('median-unit').textContent = euroUnit(median(listings.map(row => row.unit)));
+  const districts = [...new Set(listings.map(row => row.district))].sort();
+  get('district').replaceChildren(new Option('Все районы', ''), ...districts.map(value => new Option(value, value)));
+  for (const id of ['search', 'district', 'registration']) get(id).value = '';
+  render();
+}
+
+function sectionFromLocation() {
+  return window.location.hash === '#houses' ? 'houses' : 'apartments';
+}
+
+function render() {
+  const visible = filterAndSort();
+  get('rows').replaceChildren(...visible.map(makeRow));
+  get('empty').hidden = visible.length > 0;
+  get('shown').textContent = 'Показано ' + visible.length + ' из ' + listings.length;
+  get('rated-count').textContent = listings.filter(row => rating(row)).length;
+  document.querySelectorAll('[data-view]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
+  document.querySelectorAll('[data-sort]').forEach(button => {
+    const active = button.dataset.sort === state.sort;
+    const th = button.closest('th');
+    if (active) th.setAttribute('aria-sort', state.direction === 1 ? 'ascending' : 'descending');
+    else th.removeAttribute('aria-sort');
+    button.querySelector('span').textContent = active ? (state.direction === 1 ? '↑' : '↓') : '↕';
+  });
+}
+
+function showPhoto(index, moveThumbnail = false) {
+  const count = currentListing.photos.length;
+  currentPhoto = (index + count) % count;
+  const hero = get('hero');
+  hero.hidden = false;
+  get('photo-error').hidden = true;
+  hero.src = currentListing.photos[currentPhoto];
+  hero.alt = currentListing.title + ', фото ' + (currentPhoto + 1);
+  get('counter').textContent = (currentPhoto + 1) + ' из ' + count;
+  [...get('strip').children].forEach((button, position) => {
+    button.setAttribute('aria-current', String(position === currentPhoto));
+    if (moveThumbnail && position === currentPhoto) button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+}
+function openGallery(row, trigger) {
+  currentListing = row;
+  focusBeforeGallery = trigger;
+  get('gallery-title').textContent = row.title + ' · ' + (row.price ? euro(row.price) : decimal.format(row.area) + ' м²');
+  get('gallery-source').href = row.url;
+  get('prev').hidden = row.photos.length < 2;
+  get('next').hidden = row.photos.length < 2;
+  get('strip').replaceChildren(...row.photos.map((url, index) => {
+    const button = node('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Фото ' + (index + 1));
+    button.append(makeImage(url, ''));
+    button.addEventListener('click', () => showPhoto(index, true));
+    return button;
+  }));
+  showPhoto(0);
+  gallery.showModal();
+  get('strip').scrollLeft = 0;
+}
+
+window.addEventListener('hashchange', () => {
+  const section = sectionFromLocation();
+  if (section !== state.section) openSection(section);
+});
+for (const id of ['district', 'registration']) get(id).addEventListener('change', render);
+get('search').addEventListener('input', render);
+get('reset').addEventListener('click', () => {
+  for (const id of ['search', 'district', 'registration']) get(id).value = '';
+  state.view = 'all';
+  render();
+  get('search').focus();
+});
+document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
+  state.view = button.dataset.view;
+  render();
+}));
+document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
+  const key = button.dataset.sort;
+  state.direction = state.sort === key ? -state.direction : key === 'rating' ? -1 : 1;
+  state.sort = key;
+  render();
+}));
+get('rows').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.gallery) openGallery(byId.get(button.dataset.gallery), button);
+  if (button.dataset.rate) {
+    const row = byId.get(button.dataset.rate);
+    const value = Number(button.dataset.value);
+    if (value === rating(row)) delete ratings[row.id];
+    else ratings[row.id] = value;
+    try { localStorage.setItem(storageKey, JSON.stringify(ratings)); } catch {}
+    render();
+    const nextFocus = document.querySelector('[data-rate="' + row.id + '"][data-value="' + value + '"]');
+    (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
+  }
+});
+get('hero').referrerPolicy = 'no-referrer';
+get('hero').addEventListener('error', () => {
+  get('hero').hidden = true;
+  get('photo-error').hidden = false;
+});
+get('close').addEventListener('click', () => gallery.close());
+get('prev').addEventListener('click', () => showPhoto(currentPhoto - 1, true));
+get('next').addEventListener('click', () => showPhoto(currentPhoto + 1, true));
+gallery.addEventListener('close', () => {
+  focusBeforeGallery?.focus({ preventScroll: true });
+  touchStart = undefined;
+});
+gallery.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPhoto(currentPhoto + (event.key === 'ArrowLeft' ? -1 : 1), true);
+  }
+});
+get('stage').addEventListener('touchstart', event => { touchStart = event.changedTouches[0].screenX; }, { passive: true });
+get('stage').addEventListener('touchend', event => {
+  const offset = event.changedTouches[0].screenX - touchStart;
+  if (Math.abs(offset) > 45) showPhoto(currentPhoto + (offset < 0 ? 1 : -1), true);
+  touchStart = undefined;
+}, { passive: true });
+openSection(sectionFromLocation());
+</script>
+</body></html>
