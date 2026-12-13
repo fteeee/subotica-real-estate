@@ -1972,7 +1972,15 @@ const cityLabels = {
 };
 const noCity = 'Город не указан';
 const importedDistricts = {
-  '4zida.rs:6afa23568940183ad407a930': 'Centar 2'
+  '4zida.rs:6afa23568940183ad407a930': 'Centar 2',
+  '4zida.rs:6afb0c908cb74cf7b50eefec': 'Mali Radanovac'
+};
+const verifiedHousePlots = {
+  '4zida.rs:69b4040f36e4b98dd9032195': { area: 788 },
+  '4zida.rs:6aaa55537c66c361ed0b687f': { area: 400 },
+  '4zida.rs:6ad21b1c8e03eaf17508a341': { area: 595 },
+  '4zida.rs:6a197fc5c3e93b21e408a786': { note: 'Общий двор. Площадь участка не указана.' },
+  '4zida.rs:6afb0c908cb74cf7b50eefec': { area: 380, note: 'В описании указано 380 м², в характеристиках объявления другая величина. Уточнить у продавца.' }
 };
 const typeLabels = { Jednosoban:'1 комната', Jednoiposoban:'1,5 комнаты', Dvosoban:'2 комнаты', Dvoiposoban:'2,5 комнаты', Trosoban:'3 комнаты', Troiposoban:'3,5 комнаты', Četvorosoban:'4 комнаты' };
 const apiOrigin = 'https://subotica-ratings.fteeee50971.chatgpt.site';
@@ -2041,8 +2049,9 @@ function normalize(row, order, defaultCity) {
     'u procesu uknjižavanja': 'pending'
   }[sourceStatus] || 'unknown';
   const heating = row.heating?.split(/,\s*/).map(item => heatingLabels[item] || item).join(', ') || '';
+  const plot = verifiedHousePlots[row.id];
   return { url: url.href, id: row.id || url.pathname.split('/').at(-1), title: street, city, district, kind, price, area, alternate: row.alternate,
-    unit: price > 0 && area > 0 ? price / area : null, land: row.land, landNote: row.landNote, heating, registration,
+    unit: price > 0 && area > 0 ? price / area : null, land: plot?.area ?? row.land, landNote: plot?.note ?? row.landNote, heating, registration,
     photos: [...new Set(row.photos || [])], order, source: url.hostname.replace(/^www\./, ''), ratingUnavailable: row.ratingUnavailable };
 }
 
