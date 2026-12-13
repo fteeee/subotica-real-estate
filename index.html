@@ -1549,6 +1549,7 @@ window.houseListings = [
     area: 140,
     land: 600,
     heating: 'Pelet, Podno',
+    photoFile: 'mali-zvornik-140-photos.json',
     ratingUnavailable: true
   },
   {
@@ -1561,6 +1562,7 @@ window.houseListings = [
     area: 120,
     land: 600,
     heating: 'Klima',
+    photoFile: 'mali-zvornik-120-photos.json',
     ratingUnavailable: true
   },
   {
@@ -2106,7 +2108,7 @@ function normalize(row, order, defaultCity) {
   const plot = verifiedHousePlots[row.id];
   return { url: url.href, id: row.id || url.pathname.split('/').at(-1), title: street, city, district, kind, price, area, alternate: row.alternate,
     unit: price > 0 && area > 0 ? price / area : null, land: plot?.area ?? row.land, landNote: plot?.note ?? row.landNote, heating, registration,
-    photos: [...new Set(row.photos || [])], order, source: url.hostname.replace(/^www\./, ''), ratingUnavailable: row.ratingUnavailable };
+    photos: [...new Set(row.photos || [])], photoFile: row.photoFile, order, source: url.hostname.replace(/^www\./, ''), ratingUnavailable: row.ratingUnavailable };
 }
 
 const sections = {
@@ -2183,6 +2185,23 @@ async function refreshListings() {
       render();
     }
   } catch {}
+}
+
+async function loadHousePhotos(rows) {
+  const pending = rows.filter(row => row.photoFile && !row.photos.length && !row.loadingPhotos);
+  if (!pending.length) return;
+  await Promise.allSettled(pending.map(async row => {
+    row.loadingPhotos = true;
+    try {
+      const response = await fetch(row.photoFile);
+      if (!response.ok) return;
+      const photos = await response.json();
+      row.photos = photos.filter(url => typeof url === 'string' && url.startsWith('data:image/jpeg;base64,'));
+    } finally {
+      row.loadingPhotos = false;
+    }
+  }));
+  if (state.section === 'houses') render();
 }
 
 function importFeedback(message = '', error = false) {
@@ -2301,7 +2320,7 @@ function makeRow(row) {
     button.append(photo, node('span', row.photos.length));
     apartment.append(button);
   } else {
-    apartment.append(node('div', 'Фото недоступны', 'preview'));
+    apartment.append(node('div', row.loadingPhotos ? 'Загружаю фото…' : 'Фото недоступны', 'preview'));
   }
   const meta = node('div');
   const link = node('a', undefined, 'listing-link');
@@ -2409,6 +2428,7 @@ function openSection(section) {
   });
   get('catalog-feedback').textContent = '';
   for (const id of ['district', 'registration']) get(id).value = '';
+  if (section === 'houses') loadHousePhotos(rows);
   renderSummary();
   render();
 }
