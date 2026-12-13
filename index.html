@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <title>Недвижимость Суботицы</title>
 <style>
@@ -50,16 +51,9 @@ tbody tr:hover{background:#f7faff}
 .property-nav{display:flex;gap:4px}
 .property-nav a{border-radius:8px;padding:8px 12px;color:var(--muted);font-weight:650;text-decoration:none}
 .property-nav a:hover,.property-nav a[aria-current=page]{background:#e8effd;color:#1d4489}
-.rating-toolbar{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:0 16px 12px}
-#rating-profile{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.875rem}
-#rating-profile input{width:12em;min-width:0;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 8px;font:inherit}
-#rating-profile button{padding:6px 10px;border:0;border-radius:7px;background:#e8effd;color:#1d4489;font:inherit;font-weight:650}
-#rating-feedback{margin:0;font-size:.875rem;color:var(--muted)}
-.shared-rating{margin-bottom:4px;font-size:.875rem;color:#1d4489}
-.shared-rating summary{cursor:pointer;white-space:nowrap}
-.votes{padding-left:18px;margin:4px 0;color:#142338}
-.votes li{overflow-wrap:anywhere}
-.local-rating{display:block;margin-top:4px;color:var(--muted);font-size:.8rem}
+.rating-cell{text-align:center}
+#rating-feedback{margin:0;padding:0 16px 8px;font-size:.875rem;color:var(--muted)}
+#rating-feedback:empty{padding:0}
 .land-cell small{display:block;min-width:100px;max-width:170px;margin-top:3px;color:var(--muted);font-size:.8rem}
 .status.partial{background:#fff0d7;color:#764603}
 .listing-link{display:block}
@@ -74,7 +68,7 @@ tbody tr:hover{background:#f7faff}
 .status{display:inline-block;border-radius:6px;padding:4px 7px;font-size:.81rem;line-height:1.25;background:#edf1f6;color:#40536b}
 .status.yes{background:#e0f4eb;color:#14583f}
 .status.no,.status.pending{background:#fff0d7;color:#764603}
-.stars{display:flex;white-space:nowrap}
+.stars{display:flex;justify-content:center;white-space:nowrap}
 .stars button{background:none;border:0;color:#596d86;padding:3px;font-size:1.25rem;line-height:1}
 .stars button.on,.stars button:hover{color:var(--gold)}
 .stars button:focus-visible{z-index:1}
@@ -124,9 +118,6 @@ body:has(#gallery[open]){overflow:hidden}
 @media(max-width:800px){.frame{width:calc(100% - 24px)}.overview{padding-top:28px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 12px}}
 @media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.filters input{width:100%;grid-column:1/-1}.filters select{width:100%}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
 </style>
-
-
-
 </head>
 <body>
 <header class="masthead">
@@ -163,21 +154,14 @@ body:has(#gallery[open]){overflow:hidden}
         </select>
       </div>
     </div>
-    <div class="rating-toolbar">
-      <form id="rating-profile">
-        <label for="rating-name">Имя для оценок</label>
-        <input id="rating-name" name="rating-name" maxlength="32" required placeholder="Имя или псевдоним">
-        <button type="submit">Сохранить имя</button>
-      </form>
-      <p id="rating-feedback" role="status">Загружаю общие оценки…</p>
-    </div>
+    <p id="rating-feedback" role="status">Загружаю оценки…</p>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th id="property-heading" scope="col">Квартира</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th scope="col"><button data-sort="rating">Приоритет <span></span></button></th></tr></thead>
+      <thead><tr><th id="property-heading" scope="col">Квартира</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
-    <footer><span id="shown" aria-live="polite"></span><span>Регистрация указана по объявлению. Оценки с именем видны всем посетителям сайта.</span></footer>
+    <footer><span id="shown" aria-live="polite"></span><span>Регистрация указана по объявлению.</span></footer>
   </section>
 </main>
 <dialog id="gallery" aria-labelledby="gallery-title">
@@ -1801,21 +1785,13 @@ const statusLabels = { yes: 'Зарегистрировано', no: 'Не зар
 const heatingLabels = { Centralno: 'Центральное', Gas: 'Газ', Struja: 'Электричество', Etažno: 'Индивидуальное', Podno: 'Тёплый пол', Klima: 'Кондиционер', TA: 'Теплоаккумулятор', 'TA peć': 'Теплоаккумулятор', 'Toplotna pumpa': 'Тепловой насос', Pelet: 'Пеллеты', Norveški: 'Электроконвекторы', 'Kaljeva peć': 'Изразцовая печь', 'Čvrsto gorivo': 'Твёрдое топливо' };
 const districtLabels = { 'centar-1':'Centar 1', 'centar-2':'Centar 2', 'centar-3':'Centar 3', radijalac:'Radijalac', prozivka:'Prozivka', kertvaros:'Kertvaroš', 'novo-selo':'Novo Selo', 'bajski-put':'Bajski Put', 'novi-grad':'Novi Grad', 'dudova-suma':'Dudova šuma', aleksandrovo:'Aleksandrovo', gat:'Gat', palic:'Palić' };
 const typeLabels = { Jednosoban:'1 комната', Jednoiposoban:'1,5 комнаты', Dvosoban:'2 комнаты', Dvoiposoban:'2,5 комнаты', Trosoban:'3 комнаты', Troiposoban:'3,5 комнаты', Četvorosoban:'4 комнаты' };
-const ratingsUrl = 'https://subotica-ratings.fteeee50971.chatgpt.site/ratings';
-const profileKey = 'subotica-rating-profile-v1';
+const ratingsUrl = 'https://subotica-ratings.fteeee50971.chatgpt.site/ratings/slots';
+const ratingSlots = ['S', 'M'];
 const sharedRatings = new Map();
 const pendingRatings = new Set();
-let localRatings = {};
-let profile = { name: '', key: '' };
-try {
-  localRatings = JSON.parse(localStorage.getItem('subotica-priorities-v1') || '{}') || {};
-  profile = JSON.parse(localStorage.getItem(profileKey) || 'null') || profile;
-} catch {}
-let ownVoter = '';
 let ratingVersion = 0;
 let ratingsReady = false;
 let ratingSnapshot = '';
-let pendingFirstRating;
 const state = { section: 'apartments', view: 'all', sort: 'order', direction: 1 };
 const gallery = get('gallery');
 let currentListing = null;
@@ -1856,34 +1832,12 @@ const sections = {
 let listings = sections.apartments.rows;
 const byId = new Map([...sections.apartments.rows, ...sections.houses.rows].map(row => [row.id, row]));
 const euroUnit = value => Number.isFinite(value) ? whole.format(value) + ' €/м²' : '—';
-const ratingsFor = row => sharedRatings.get(row.id) || [];
-const rating = row => ratingsFor(row).find(entry => entry.voter === ownVoter)?.stars || 0;
-const averageRating = row => {
-  const entries = ratingsFor(row);
-  return entries.length ? entries.reduce((sum, entry) => sum + entry.stars, 0) / entries.length : null;
-};
+const ratingKey = (listingId, slot) => listingId + ':' + slot;
+const rating = (listingId, slot) => sharedRatings.get(ratingKey(listingId, slot)) || 0;
+const isRated = row => ratingSlots.some(slot => rating(row.id, slot));
 
-function hex(bytes) {
-  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-}
-
-async function identifyVoter() {
-  if (!profile.key) return;
-  const bytes = new TextEncoder().encode(profile.key);
-  ownVoter = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
-}
-
-function ratingFeedback(text = 'Выбери звёзды рядом с объявлением, чтобы поделиться оценкой.') {
-  get('rating-feedback').textContent = text;
-}
-
-function replaceRatings(entries) {
-  sharedRatings.clear();
-  for (const entry of entries) {
-    const group = sharedRatings.get(entry.listingId) || [];
-    group.push(entry);
-    sharedRatings.set(entry.listingId, group);
-  }
+function ratingFeedback(message = '') {
+  get('rating-feedback').textContent = message;
 }
 
 async function refreshRatings() {
@@ -1895,54 +1849,47 @@ async function refreshRatings() {
     if (version !== ratingVersion || pendingRatings.size) return;
     const nextSnapshot = JSON.stringify(entries);
     if (!ratingsReady || ratingSnapshot !== nextSnapshot) {
-      replaceRatings(entries);
-      ratingSnapshot = nextSnapshot;
       const wasReady = ratingsReady;
+      sharedRatings.clear();
+      for (const { listingId, slot, stars } of entries) {
+        sharedRatings.set(ratingKey(listingId, slot), stars);
+      }
+      ratingSnapshot = nextSnapshot;
       ratingsReady = true;
       render();
       if (!wasReady) ratingFeedback();
     }
   } catch {
-    if (!ratingsReady) ratingFeedback('Общие оценки пока недоступны. Попробуй обновить страницу.');
+    if (!ratingsReady) ratingFeedback('Оценки пока недоступны. Попробуй обновить страницу.');
   }
 }
 
-async function saveRating(id, value) {
-  if (pendingRatings.has(id)) return;
+async function saveRating(listingId, slot, value) {
   if (!ratingsReady) {
-    ratingFeedback('Не удалось загрузить общие оценки. Попробуй ещё раз.');
     await refreshRatings();
     if (!ratingsReady) return;
   }
-  if (!profile.name) {
-    pendingFirstRating = { id, value };
-    ratingFeedback('Укажи имя или псевдоним. Он будет виден рядом с оценкой.');
-    get('rating-name').focus();
-    return;
-  }
-
-  const row = byId.get(id);
-  const stars = value === rating(row) ? 0 : value;
-  pendingRatings.add(id);
+  const key = ratingKey(listingId, slot);
+  if (pendingRatings.has(key)) return;
+  const stars = value === rating(listingId, slot) ? 0 : value;
+  pendingRatings.add(key);
   ratingVersion += 1;
-  ratingFeedback('Сохраняю оценку…');
+  ratingFeedback('Сохраняю оценку ' + slot + '…');
   try {
     const response = await fetch(ratingsUrl, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ listingId: id, key: profile.key, name: profile.name, stars })
+      body: JSON.stringify({ listingId, slot, stars })
     });
     if (!response.ok) throw new Error('Rating not saved');
-    const entry = await response.json();
-    const others = ratingsFor(row).filter(current => current.voter !== ownVoter);
-    if (entry.stars) others.push(entry);
-    sharedRatings.set(id, others);
+    if (stars) sharedRatings.set(key, stars);
+    else sharedRatings.delete(key);
     ratingSnapshot = '';
-    ratingFeedback(stars ? 'Оценка опубликована и видна всем.' : 'Оценка снята.');
+    ratingFeedback(stars ? slot + ' · ' + stars + ' из 5 сохранено.' : 'Оценка ' + slot + ' снята.');
   } catch {
-    ratingFeedback('Оценка не сохранилась. Попробуй ещё раз.');
+    ratingFeedback('Оценка ' + slot + ' не сохранилась. Попробуй ещё раз.');
   } finally {
-    pendingRatings.delete(id);
+    pendingRatings.delete(key);
     ratingVersion += 1;
     render();
   }
@@ -2005,38 +1952,6 @@ function makeRow(row) {
   first.append(apartment);
   const status = node('td');
   status.append(node('span', statusLabels[row.registration], 'status ' + row.registration));
-  const priority = node('td');
-  const entries = ratingsFor(row);
-  const average = averageRating(row);
-  if (entries.length) {
-    const summary = node('details', undefined, 'shared-rating');
-    const label = decimal.format(Math.round(average * 10) / 10) + ' из 5 · ' + entries.length;
-    summary.append(node('summary', label));
-    const votes = node('ul', undefined, 'votes');
-    for (const entry of entries) {
-      votes.append(node('li', entry.name + ' · ' + entry.stars + '/5'));
-    }
-    summary.append(votes);
-    priority.append(summary);
-  }
-  const stars = node('div', undefined, 'stars');
-  stars.setAttribute('role', 'group');
-  stars.setAttribute('aria-label', 'Оценка — ' + row.title);
-  for (let number = 1; number <= 5; number += 1) {
-    const active = number <= rating(row);
-    const button = node('button', active ? '★' : '☆', active ? 'on' : '');
-    button.type = 'button';
-    button.dataset.rate = row.id;
-    button.dataset.value = number;
-    button.setAttribute('aria-label', 'Оценить на ' + number + ' из 5');
-    button.setAttribute('aria-pressed', String(number === rating(row)));
-    button.title = number === rating(row) ? 'Снять оценку' : number + ' из 5';
-    stars.append(button);
-  }
-  priority.append(stars);
-  if (!rating(row) && Number(localRatings[row.id]) > 0) {
-    priority.append(node('small', 'Личная оценка на этом устройстве ' + localRatings[row.id] + '/5', 'local-rating'));
-  }
   tr.append(first, node('td', row.district), node('td', euro(row.price), 'num price'),
     node('td', row.area ? decimal.format(row.area) + ' м²' : '—', 'num'));
   if (state.section === 'houses') {
@@ -2046,20 +1961,43 @@ function makeRow(row) {
     tr.append(land);
   }
   tr.append(node('td', row.unit ? whole.format(row.unit) : '—', 'num unit'),
-    node('td', row.heating || '—'), status, priority);
+    node('td', row.heating || '—'), status, ...ratingSlots.map(slot => makeRatingCell(row, slot)));
   return tr;
 }
+function makeRatingCell(row, slot) {
+  const cell = node('td', undefined, 'rating-cell');
+  const stars = node('div', undefined, 'stars');
+  const selected = rating(row.id, slot);
+  stars.setAttribute('role', 'group');
+  stars.setAttribute('aria-label', 'Оценка ' + slot + ' — ' + row.title);
+  for (let number = 1; number <= 5; number += 1) {
+    const active = number <= selected;
+    const button = node('button', active ? '★' : '☆', active ? 'on' : '');
+    button.type = 'button';
+    button.dataset.rate = row.id;
+    button.dataset.slot = slot;
+    button.dataset.value = number;
+    button.setAttribute('aria-label', 'Оценить на ' + number + ' из 5');
+    button.setAttribute('aria-pressed', String(number === selected));
+    button.title = number === selected ? 'Снять оценку' : number + ' из 5';
+    stars.append(button);
+  }
+  cell.append(stars);
+  return cell;
+}
+
 function filterAndSort() {
   const search = get('search').value.trim().toLowerCase();
   const district = get('district').value;
   const registration = get('registration').value;
+  const slot = ratingSlots.includes(state.sort) ? state.sort : null;
   return listings.filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
-    (state.view === 'all' || ratingsFor(row).length > 0) &&
+    (state.view === 'all' || isRated(row)) &&
     (!search || (row.title + ' ' + row.district).toLowerCase().includes(search)))
     .sort((a, b) => {
-      const first = state.sort === 'rating' ? averageRating(a) : a[state.sort];
-      const second = state.sort === 'rating' ? averageRating(b) : b[state.sort];
+      const first = slot ? rating(a.id, slot) || null : a[state.sort];
+      const second = slot ? rating(b.id, slot) || null : b[state.sort];
       if (first == null) return second == null ? a.order - b.order : 1;
       if (second == null) return -1;
       return (first - second) * state.direction || a.order - b.order;
@@ -2104,7 +2042,7 @@ function render() {
   get('rows').replaceChildren(...visible.map(makeRow));
   get('empty').hidden = visible.length > 0;
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + listings.length;
-  get('rated-count').textContent = listings.filter(row => ratingsFor(row).length).length;
+  get('rated-count').textContent = listings.filter(isRated).length;
   document.querySelectorAll('[data-view]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
   document.querySelectorAll('[data-sort]').forEach(button => {
@@ -2112,7 +2050,8 @@ function render() {
     const th = button.closest('th');
     if (active) th.setAttribute('aria-sort', state.direction === 1 ? 'ascending' : 'descending');
     else th.removeAttribute('aria-sort');
-    button.querySelector('span').textContent = active ? (state.direction === 1 ? '↑' : '↓') : '↕';
+    const indicator = button.querySelector('span');
+    if (indicator) indicator.textContent = active ? (state.direction === 1 ? '↑' : '↓') : '↕';
   });
 }
 
@@ -2168,7 +2107,7 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
 }));
 document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.sort;
-  state.direction = state.sort === key ? -state.direction : key === 'rating' ? -1 : 1;
+  state.direction = state.sort === key ? -state.direction : ratingSlots.includes(key) ? -1 : 1;
   state.sort = key;
   render();
 }));
@@ -2177,33 +2116,13 @@ get('rows').addEventListener('click', async event => {
   if (!button) return;
   if (button.dataset.gallery) openGallery(byId.get(button.dataset.gallery), button);
   if (button.dataset.rate) {
-    const id = button.dataset.rate;
+    const { rate: id, slot } = button.dataset;
     const value = Number(button.dataset.value);
-    await saveRating(id, value);
+    await saveRating(id, slot, value);
     if (document.activeElement === document.body) {
-      const nextFocus = document.querySelector('[data-rate="' + id + '"][data-value="' + value + '"]');
+      const nextFocus = document.querySelector('[data-rate="' + CSS.escape(id) + '"][data-slot="' + slot + '"][data-value="' + value + '"]');
       (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
     }
-  }
-});
-get('rating-name').value = profile.name || '';
-get('rating-profile').addEventListener('submit', async event => {
-  event.preventDefault();
-  const name = get('rating-name').value.trim();
-  if (!name) return;
-  const key = profile.key || hex(crypto.getRandomValues(new Uint8Array(16)));
-  try {
-    localStorage.setItem(profileKey, JSON.stringify({ name, key }));
-    profile = { name, key };
-    await identifyVoter();
-    ratingFeedback();
-    if (pendingFirstRating) {
-      const { id, value } = pendingFirstRating;
-      pendingFirstRating = undefined;
-      await saveRating(id, value);
-    }
-  } catch {
-    ratingFeedback('Браузер не сохраняет профиль. Разреши хранение данных сайта, чтобы ставить и менять оценки.');
   }
 });
 get('hero').referrerPolicy = 'no-referrer';
@@ -2231,7 +2150,7 @@ get('stage').addEventListener('touchend', event => {
   touchStart = undefined;
 }, { passive: true });
 openSection(sectionFromLocation());
-identifyVoter().catch(() => {}).then(refreshRatings);
+refreshRatings();
 window.setInterval(() => { if (!document.hidden) refreshRatings(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshRatings(); });
 </script>
