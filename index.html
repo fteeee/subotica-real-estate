@@ -47,6 +47,14 @@ tbody tr:hover{background:#f7faff}
 .apartment a{font-weight:720;text-decoration:none;color:#172a45}
 .apartment a:hover,.apartment a:focus-visible{text-decoration:underline;color:var(--blue)}
 .apartment small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.listing-actions{align-self:flex-start;flex:none;margin-inline-start:auto;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:1.35rem;line-height:1}
+.listing-actions:hover{background:#e8effd;color:#1d4489}
+#listing-menu{position:fixed;inset:auto;margin:0;width:144px;padding:4px;border:1px solid var(--line);border-radius:9px;background:var(--paper);box-shadow:0 6px 24px #20344b26}
+#delete-listing{display:block;width:100%;padding:8px 12px;border:0;border-radius:5px;background:transparent;text-align:left;color:#a12620}
+#delete-listing:hover{background:#fff1f0}
+#listing-toast{position:fixed;z-index:2;inset:auto 16px 16px auto;max-width:calc(100% - 32px);padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);box-shadow:0 6px 24px #20344b26;font-size:.875rem}
+#listing-toast:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.text-button{padding:0;border:0;background:transparent;color:var(--blue);text-decoration:underline}
 .property-nav{display:flex;gap:4px}
 .property-nav a{border-radius:8px;padding:8px 12px;color:var(--muted);font-weight:650;text-decoration:none}
 .property-nav a:hover,.property-nav a[aria-current=page]{background:#e8effd;color:#1d4489}
@@ -182,9 +190,17 @@ body:has(#gallery[open]){overflow:hidden}
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
-    <footer><span id="shown" aria-live="polite"></span><span>Регистрация указана по объявлению.</span></footer>
+    <footer><span id="shown" aria-live="polite"></span><button id="restore-listing" class="text-button" type="button" hidden>Восстановить последнее удалённое</button><span>Регистрация указана по объявлению.</span></footer>
   </section>
 </main>
+<div id="listing-menu" popover>
+  <button id="delete-listing" type="button" autofocus>Удалить</button>
+</div>
+<div id="listing-toast" hidden>
+  <span id="listing-toast-message" role="status"></span>
+  <button id="undo-listing" class="text-button" type="button">Отменить</button>
+  <button id="dismiss-listing-toast" class="listing-actions" type="button" aria-label="Закрыть уведомление">×</button>
+</div>
 <dialog id="import-dialog" aria-labelledby="import-title">
   <form id="import-form">
     <h2 id="import-title">Добавить квартиру</h2>
@@ -2106,11 +2122,43 @@ const sections = {
 };
 let listings = sections.apartments.rows;
 const byId = new Map([...sections.apartments.rows, ...sections.houses.rows].map(row => [row.id, row]));
+const removedListingsKey = 'subotica-removed-listings';
+let removedListings = readRemovedListings();
+let menuListingId;
 const importDialog = get('import-dialog');
 const importUrl = get('import-url');
 const importSubmit = get('import-submit');
 const importCancel = get('import-cancel');
 let importSection;
+
+function readRemovedListings() {
+  try {
+    const ids = JSON.parse(window.localStorage.getItem(removedListingsKey));
+    return new Set(Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function updateRemovedListings() {
+  let saved = false;
+  try {
+    window.localStorage.setItem(removedListingsKey, JSON.stringify([...removedListings]));
+    saved = true;
+  } catch {}
+  renderSummary();
+  render();
+  return saved;
+}
+
+function restoreLastListing() {
+  const id = [...removedListings].at(-1);
+  if (!removedListings.delete(id)) return;
+  updateRemovedListings();
+  get('listing-toast').hidden = true;
+  const button = document.querySelector('[data-listing-actions="' + CSS.escape(id) + '"]');
+  (button || get('all-listings')).focus({ preventScroll: true });
+}
 
 function appendImported(row) {
   const section = sections[row.section];
@@ -2272,7 +2320,12 @@ function makeRow(row) {
     info.append(' · ', alternate);
   }
   meta.append(link, info);
-  apartment.append(meta);
+  const actions = node('button', '⋮', 'listing-actions');
+  actions.type = 'button';
+  actions.dataset.listingActions = row.id;
+  actions.setAttribute('aria-label', 'Действия с объявлением — ' + row.title);
+  actions.setAttribute('popovertarget', 'listing-menu');
+  apartment.append(meta, actions);
   first.append(apartment);
   const status = node('td');
   status.append(node('span', statusLabels[row.registration], 'status ' + row.registration));
@@ -2319,7 +2372,7 @@ function makeRatingCell(row, slot) {
 
 function listingsInCity() {
   const city = get('city').value;
-  return city ? listings.filter(row => row.city === city) : listings;
+  return listings.filter(row => !removedListings.has(row.id) && (!city || row.city === city));
 }
 
 function filterAndSort() {
@@ -2364,7 +2417,7 @@ function renderSummary() {
   get('dataset-note').textContent = 'Нажми на фото, чтобы открыть галерею объявления.';
   const city = get('city');
   const selectedCity = city.value;
-  const cities = [...new Set([...byId.values()].map(row => row.city))].sort((a, b) => a.localeCompare(b, 'ru'));
+  const cities = [...new Set([...byId.values()].filter(row => !removedListings.has(row.id)).map(row => row.city))].sort((a, b) => a.localeCompare(b, 'ru'));
   city.replaceChildren(new Option('Все города', ''), ...cities.map(value => new Option(value, value)));
   city.value = cities.includes(selectedCity) ? selectedCity : '';
   const cityRows = listingsInCity();
@@ -2385,9 +2438,11 @@ function sectionFromLocation() {
 function render() {
   const visible = filterAndSort();
   const cityRows = listingsInCity();
+  get('listing-menu').hidePopover?.();
   get('rows').replaceChildren(...visible.map(makeRow));
   get('empty').hidden = visible.length > 0;
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + cityRows.length;
+  get('restore-listing').hidden = removedListings.size === 0;
   get('rated-count').textContent = cityRows.filter(isRated).length;
   document.querySelectorAll('[data-view]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
@@ -2508,6 +2563,14 @@ document.querySelectorAll('[data-sort]').forEach(button => button.addEventListen
 get('rows').addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.dataset.listingActions) {
+    const bounds = button.getBoundingClientRect();
+    const menu = get('listing-menu');
+    menuListingId = button.dataset.listingActions;
+    menu.style.left = Math.max(8, Math.min(bounds.right - 144, window.innerWidth - 152)) + 'px';
+    menu.style.top = (bounds.bottom + 56 <= window.innerHeight ? bounds.bottom + 4 : Math.max(8, bounds.top - 48)) + 'px';
+    return;
+  }
   if (button.dataset.gallery) openGallery(byId.get(button.dataset.gallery), button);
   if (button.dataset.rate) {
     const { rate: id, slot } = button.dataset;
@@ -2518,6 +2581,29 @@ get('rows').addEventListener('click', async event => {
       (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
     }
   }
+});
+get('delete-listing').addEventListener('click', () => {
+  if (!byId.has(menuListingId) || removedListings.has(menuListingId)) return;
+  removedListings.add(menuListingId);
+  const saved = updateRemovedListings();
+  get('listing-toast-message').textContent = saved
+    ? 'Объявление удалено из списка в этом браузере.'
+    : 'Объявление удалено до перезагрузки страницы.';
+  get('listing-toast').hidden = false;
+  get('undo-listing').focus({ preventScroll: true });
+});
+for (const id of ['undo-listing', 'restore-listing']) get(id).addEventListener('click', restoreLastListing);
+get('dismiss-listing-toast').addEventListener('click', () => {
+  get('listing-toast').hidden = true;
+  get('restore-listing').focus({ preventScroll: true });
+});
+document.addEventListener('scroll', () => get('listing-menu').hidePopover?.(), { capture: true, passive: true });
+window.addEventListener('storage', event => {
+  if (event.key !== removedListingsKey && event.key !== null) return;
+  removedListings = readRemovedListings();
+  get('listing-toast').hidden = true;
+  renderSummary();
+  render();
 });
 get('hero').referrerPolicy = 'no-referrer';
 get('hero').addEventListener('error', () => {
