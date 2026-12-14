@@ -204,7 +204,7 @@ body:has(#gallery[open]){overflow:hidden}
     </details>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col" hidden><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
+      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
@@ -2414,7 +2414,6 @@ function makeRow(row, score) {
 }
 function makeRatingCell(row, slot) {
   const cell = node('td', undefined, 'rating-cell');
-  cell.hidden = slot === 'S';
   if (row.ratingUnavailable) {
     const status = node('span', '—', 'subtle');
     status.setAttribute('aria-label', 'Общая оценка ' + slot + ' для этого объявления недоступна');
