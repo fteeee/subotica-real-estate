@@ -91,11 +91,14 @@ tbody tr:hover{background:#f7faff}
 .verification-trigger:hover{border-color:#ccd7e4;background:#f2f6fc}
 .verification-progress{color:#526882;font-size:1rem;letter-spacing:.065em}
 .verification-progress strong{color:var(--gold);font-weight:inherit}
-#verification-dialog{width:min(100% - 32px,460px);max-height:calc(100dvh - 32px);padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;box-shadow:0 14px 52px #20344b38}
-#verification-dialog::backdrop{background:#13243f50}
+.verification-trigger .verification-empty{background:transparent;color:var(--muted)}
+.verification-trigger [hidden]{display:none}
+#verification-dialog{position:fixed;inset:auto;margin:0;width:min(calc(100vw - 24px),390px);max-height:calc(100dvh - 24px);padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;box-shadow:0 10px 32px #20344b2c}
 .verification-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .verification-header h2{margin:2px 0 4px;font-size:1.25rem}
 #verification-title-detail{margin:0;overflow-wrap:anywhere}
+.verification-state{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:.9rem}
+#verification-state{min-height:34px;padding:4px 8px;border:1px solid #ccd7e4;border-radius:7px;background:var(--paper);color:inherit}
 #verification-checks{list-style:none;margin:14px 0 4px;padding:0}
 #verification-checks li{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;min-height:48px;border-bottom:1px solid var(--line);font-size:.9rem}
 #verification-checks .stars button{width:30px;height:36px}
@@ -246,17 +249,24 @@ body:has(#gallery[open]){overflow:hidden}
     </div>
   </form>
 </dialog>
-<dialog id="verification-dialog" aria-labelledby="verification-title" aria-describedby="verification-title-detail">
+<div id="verification-dialog" popover role="dialog" aria-labelledby="verification-title" aria-describedby="verification-title-detail">
   <div class="verification-header">
     <div>
       <h2 id="verification-title">Проверка</h2>
       <p id="verification-title-detail" class="subtle"></p>
     </div>
-    <form method="dialog"><button class="listing-actions" type="submit" aria-label="Закрыть проверку" autofocus>×</button></form>
+    <button id="verification-close" class="listing-actions" type="button" aria-label="Закрыть проверку">×</button>
   </div>
+  <label class="verification-state" for="verification-state">Статус
+    <select id="verification-state">
+      <option value="empty">Пусто</option>
+      <option value="pending">На проверке</option>
+      <option value="verified">Проверено</option>
+    </select>
+  </label>
   <ul id="verification-checks"></ul>
   <p id="verification-feedback" role="status"></p>
-</dialog>
+</div>
 <dialog id="gallery" aria-labelledby="gallery-title">
   <header class="gallery-header">
     <div>
@@ -2097,6 +2107,7 @@ const verificationCriteria = {
 const verificationDialog = get('verification-dialog');
 const pendingVerification = new Set();
 let verificationRatings = new Map();
+let verificationStatuses = new Map();
 let verificationVersion = 0;
 let verificationReady = false;
 let verificationListing = null;
@@ -2285,17 +2296,27 @@ const ratingKey = (listingId, slot) => listingId + ':' + slot;
 const rating = (listingId, slot) => sharedRatings.get(ratingKey(listingId, slot)) || 0;
 const isRated = row => ratingSlots.some(slot => rating(row.id, slot));
 
+function verificationStatus(id) {
+  const complete = Object.keys(verificationCriteria).length;
+  const count = Object.values(verificationRatings.get(id) || {}).filter(Number.isInteger).length;
+  return verificationStatuses.get(id) || (count === complete ? 'verified' : count ? 'pending' : 'empty');
+}
+
 function updateVerificationTrigger(button) {
   const row = byId.get(button.dataset.verification);
   const checks = verificationRatings.get(row.id) || {};
-  const count = Object.keys(checks).length;
+  const count = Object.values(checks).filter(Number.isInteger).length;
   const total = Object.keys(verificationCriteria).length;
+  const state = verificationStatus(row.id);
   const progress = button.querySelector('.verification-progress');
   const status = button.querySelector('.status');
   progress.replaceChildren(node('strong', '★'.repeat(count)), '☆'.repeat(total - count));
-  status.textContent = count === total ? 'Проверено' : count ? 'На проверке' : '—';
-  status.className = 'status' + (count === total ? ' yes' : count ? ' pending' : '');
-  const description = count ? status.textContent + ', ' + count + ' из ' + total + ' параметров' : 'проверка не начата';
+  progress.hidden = state !== 'verified';
+  status.hidden = state === 'verified';
+  status.textContent = state === 'pending' ? 'На проверке' : '—';
+  status.className = 'status ' + (state === 'pending' ? 'pending' : 'verification-empty');
+  const description = state === 'verified' ? 'Проверено, ' + count + ' из ' + total + ' параметров оценены' :
+    state === 'pending' ? 'На проверке' : 'пусто';
   button.setAttribute('aria-label', 'Проверка — ' + row.title + ', ' + description);
 }
 
@@ -2314,8 +2335,34 @@ function makeVerificationCell(row) {
   return cell;
 }
 
+function verificationTrigger(id) {
+  return get('rows').querySelector('[data-verification="' + CSS.escape(id) + '"]');
+}
+
+function positionVerificationDialog() {
+  const trigger = verificationTrigger(verificationListing.id);
+  if (!trigger) {
+    verificationDialog.hidePopover();
+    return;
+  }
+  const bounds = trigger.getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = verificationDialog;
+  const left = Math.min(Math.max(12, bounds.right - width), window.innerWidth - width - 12);
+  const below = bounds.bottom + 6;
+  const top = below + height <= window.innerHeight - 12 ? below :
+    Math.max(12, bounds.top - height - 6);
+  verificationDialog.style.left = left + 'px';
+  verificationDialog.style.top = top + 'px';
+}
+
 function updateVerificationDialog() {
-  if (!verificationDialog.open) return;
+  if (!verificationDialog.matches(':popover-open')) return;
+  const id = verificationListing.id;
+  const state = verificationStatus(id);
+  const picker = get('verification-state');
+  picker.value = state;
+  picker.disabled = pendingVerification.has(ratingKey(id, 'status'));
+  get('verification-checks').hidden = state !== 'verified';
   const checks = verificationRatings.get(verificationListing.id) || {};
   for (const item of get('verification-checks').children) {
     const criterion = item.dataset.criterion;
@@ -2332,9 +2379,14 @@ function updateVerificationDialog() {
       button.title = selected ? 'Снять оценку' : value + ' из 5';
     }
   }
+  positionVerificationDialog();
 }
 
-function openVerification(row) {
+function openVerification(row, trigger) {
+  if (verificationDialog.matches(':popover-open') && verificationListing.id === row.id) {
+    verificationDialog.hidePopover();
+    return;
+  }
   verificationListing = row;
   get('verification-title-detail').textContent = row.title;
   get('verification-feedback').textContent = verificationReady ? '' : 'Загружаю проверки…';
@@ -2355,8 +2407,9 @@ function openVerification(row) {
     return item;
   });
   get('verification-checks').replaceChildren(...items);
-  verificationDialog.showModal();
+  if (!verificationDialog.matches(':popover-open')) verificationDialog.showPopover({ source: trigger });
   updateVerificationDialog();
+  get('verification-state').focus({ preventScroll: true });
   if (!verificationReady) refreshVerification();
 }
 
@@ -2365,7 +2418,7 @@ async function refreshVerification() {
   try {
     const response = await fetch(verificationUrl, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('Verification unavailable');
-    const { checks } = await response.json();
+    const { checks, statuses = [] } = await response.json();
     if (version !== verificationVersion || pendingVerification.size) return;
     const next = new Map();
     for (const { listingId, criterion, stars } of checks) {
@@ -2373,29 +2426,29 @@ async function refreshVerification() {
       next.get(listingId)[criterion] = stars;
     }
     verificationRatings = next;
+    verificationStatuses = new Map(statuses.map(({ listingId, status }) => [listingId, status]));
     if (!verificationReady) get('verification-feedback').textContent = '';
     verificationReady = true;
     get('rows').querySelectorAll('[data-verification]').forEach(updateVerificationTrigger);
     updateVerificationDialog();
   } catch {
-    if (!verificationReady) get('verification-feedback').textContent = 'Не удалось загрузить проверки. Нажми на звезду, чтобы повторить.';
+    if (!verificationReady) get('verification-feedback').textContent = 'Не удалось загрузить проверки. Измени статус, чтобы повторить.';
   }
 }
 
-async function saveVerification(row, criterion, value) {
+async function saveVerification(row, change) {
   if (!verificationReady) {
     await refreshVerification();
     if (!verificationReady) return;
   }
-  const key = ratingKey(row.id, criterion);
+  const { criterion, status, stars } = change;
+  const key = ratingKey(row.id, criterion || 'status');
   if (pendingVerification.has(key)) return;
   pendingVerification.add(key);
   verificationVersion += 1;
-  const existing = verificationRatings.get(row.id) || {};
-  const stars = existing[criterion] === value ? 0 : value;
   updateVerificationDialog();
   const report = message => {
-    if (verificationDialog.open && verificationListing.id === row.id) {
+    if (verificationDialog.matches(':popover-open') && verificationListing.id === row.id) {
       get('verification-feedback').textContent = message;
     }
   };
@@ -2404,19 +2457,23 @@ async function saveVerification(row, criterion, value) {
     const response = await fetch(verificationUrl, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ listingId: row.id, criterion, stars }),
+      body: JSON.stringify({ listingId: row.id, ...change }),
       signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error('Verification not saved');
-    const checks = verificationRatings.get(row.id) || {};
-    if (stars) checks[criterion] = stars;
-    else delete checks[criterion];
-    verificationRatings.set(row.id, checks);
-    const trigger = get('rows').querySelector('[data-verification="' + CSS.escape(row.id) + '"]');
+    if (status) {
+      verificationStatuses.set(row.id, status);
+    } else {
+      const checks = verificationRatings.get(row.id) || {};
+      if (stars) checks[criterion] = stars;
+      else delete checks[criterion];
+      verificationRatings.set(row.id, checks);
+    }
+    const trigger = verificationTrigger(row.id);
     if (trigger) updateVerificationTrigger(trigger);
-    report(stars ? 'Оценка сохранена.' : 'Оценка снята.');
+    report(status ? 'Статус сохранён.' : stars ? 'Оценка сохранена.' : 'Оценка снята.');
   } catch {
-    report('Оценка не сохранилась. Попробуй ещё раз.');
+    report('Не удалось сохранить изменение. Попробуй ещё раз.');
   } finally {
     pendingVerification.delete(key);
     verificationVersion += 1;
@@ -2822,7 +2879,7 @@ get('rows').addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.verification) {
-    openVerification(byId.get(button.dataset.verification));
+    openVerification(byId.get(button.dataset.verification), button);
     return;
   }
   if (button.dataset.listingActions) {
@@ -2847,12 +2904,23 @@ get('rows').addEventListener('click', async event => {
 get('verification-checks').addEventListener('click', event => {
   const button = event.target.closest('button[data-value]');
   if (!button || button.getAttribute('aria-disabled') === 'true') return;
-  saveVerification(verificationListing, button.closest('li').dataset.criterion, Number(button.dataset.value));
+  const criterion = button.closest('li').dataset.criterion;
+  const value = Number(button.dataset.value);
+  const stars = verificationRatings.get(verificationListing.id)?.[criterion] === value ? 0 : value;
+  saveVerification(verificationListing, { criterion, stars });
 });
-verificationDialog.addEventListener('close', () => {
-  const trigger = get('rows').querySelector('[data-verification="' + CSS.escape(verificationListing.id) + '"]');
-  trigger?.focus({ preventScroll: true });
-  verificationListing = null;
+get('verification-state').addEventListener('change', event => {
+  saveVerification(verificationListing, { status: event.target.value });
+});
+get('verification-close').addEventListener('click', () => {
+  verificationDialog.hidePopover();
+  verificationTrigger(verificationListing.id)?.focus({ preventScroll: true });
+});
+document.addEventListener('scroll', event => {
+  if (event.target !== verificationDialog && verificationDialog.matches(':popover-open')) positionVerificationDialog();
+}, { capture: true, passive: true });
+window.addEventListener('resize', () => {
+  if (verificationDialog.matches(':popover-open')) positionVerificationDialog();
 });
 get('delete-listing').addEventListener('click', () => {
   if (!byId.has(menuListingId) || removedListings.has(menuListingId)) return;
