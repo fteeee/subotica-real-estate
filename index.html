@@ -87,8 +87,14 @@ tbody tr:hover{background:#f7faff}
 .verification-cell{text-align:center;vertical-align:middle}
 .verification-trigger{display:inline-grid;justify-items:center;gap:3px;min-width:112px;padding:5px 6px;border:1px solid transparent;border-radius:8px;background:transparent;white-space:nowrap}
 .verification-trigger:hover{border-color:#ccd7e4;background:#f2f6fc}
-.verification-progress{color:#526882;font-size:1rem;letter-spacing:.065em}
-.verification-star{position:relative;display:inline-block}
+#rating-filter{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 6px;border:1px solid #ccd7e4;border-radius:8px;background:#fff;white-space:nowrap}
+#rating-filter-all{border:0;background:transparent;color:var(--muted);font-size:.875rem;padding:5px 4px;border-radius:5px}
+#rating-filter-all[aria-pressed=true]{color:#1d4489;background:#e8effd}
+#rating-filter .stars button{padding:3px 2px;min-width:22px}
+@media(max-width:400px){#rating-filter{grid-column:1/-1;justify-content:flex-start}#city{grid-column:1/-1}}
+.verification-progress{display:flex;align-items:center;justify-content:center;color:#596d86;font-size:1.25rem;line-height:1;padding-block:3px}
+.verification-star{position:relative;display:inline-block;margin-inline:3px}
+.verification-star.on{color:var(--gold)}
 .verification-star strong{position:absolute;inset:0;color:var(--gold);font-weight:inherit;clip-path:inset(0 var(--unfilled) 0 0)}
 .verification-trigger .verification-empty{background:transparent;color:var(--muted)}
 .verification-trigger [hidden]{display:none}
@@ -205,15 +211,16 @@ body:has(#gallery[open]){overflow:hidden}
   <section class="workspace" aria-label="Сравнение недвижимости">
     <div class="toolbar">
       <div class="filters" aria-label="Фильтры">
-        <select id="rating-filter" aria-label="Оценка S или M" title="Оценка в любой из колонок S или M">
-          <option value="">Оценки: все</option>
-          <option value="rated">С оценкой</option>
-          <option value="1">1 ★</option>
-          <option value="2">2 ★</option>
-          <option value="3">3 ★</option>
-          <option value="4">4 ★</option>
-          <option value="5">5 ★</option>
-        </select>
+        <div id="rating-filter" role="group" aria-label="Минимальная оценка S или M">
+          <button id="rating-filter-all" type="button" data-min-rating="0" aria-label="Все оценки" aria-pressed="true">Все</button>
+          <div class="stars" aria-label="Минимум звёзд">
+            <button type="button" data-min-rating="1" aria-label="От 1 из 5" title="Не ниже 1 из 5 в S или M" aria-pressed="false">☆</button>
+            <button type="button" data-min-rating="2" aria-label="От 2 из 5" title="Не ниже 2 из 5 в S или M" aria-pressed="false">☆</button>
+            <button type="button" data-min-rating="3" aria-label="От 3 из 5" title="Не ниже 3 из 5 в S или M" aria-pressed="false">☆</button>
+            <button type="button" data-min-rating="4" aria-label="От 4 из 5" title="Не ниже 4 из 5 в S или M" aria-pressed="false">☆</button>
+            <button type="button" data-min-rating="5" aria-label="От 5 из 5" title="Не ниже 5 из 5 в S или M" aria-pressed="false">☆</button>
+          </div>
+        </div>
         <select id="city" aria-label="Город"><option value="">Все города</option></select>
         <select id="district" aria-label="Район"><option value="">Все районы</option></select>
         <select id="registration" aria-label="Регистрация">
@@ -2136,7 +2143,7 @@ const pendingRatings = new Set();
 let ratingVersion = 0;
 let ratingsReady = false;
 let ratingSnapshot = '';
-const state = { section: 'apartments', sort: 'order', direction: 1 };
+const state = { section: 'apartments', minRating: 0, sort: 'order', direction: 1 };
 const gallery = get('gallery');
 let currentListing = null;
 let currentPhoto = 0;
@@ -2247,7 +2254,7 @@ function restoreLastListing() {
   updateRemovedListings();
   get('listing-toast').hidden = true;
   const button = document.querySelector('[data-listing-actions="' + CSS.escape(id) + '"]');
-  (button || get('rating-filter')).focus({ preventScroll: true });
+  (button || get('rating-filter-all')).focus({ preventScroll: true });
 }
 
 function appendImported(row) {
@@ -2340,7 +2347,10 @@ function updateVerificationTrigger(button) {
   const stars = Array.from({ length: 5 }, (_, index) => {
     const star = node('span', '☆', 'verification-star');
     const fill = Math.max(0, Math.min(1, mean - index));
-    if (fill) {
+    if (fill === 1) {
+      star.textContent = '★';
+      star.classList.add('on');
+    } else if (fill) {
       star.style.setProperty('--unfilled', (100 * (1 - fill)) + '%');
       star.append(node('strong', '★'));
     }
@@ -2786,7 +2796,6 @@ function listingsInCity() {
 function filterAndSort(scores) {
   const district = get('district').value;
   const registration = get('registration').value;
-  const ratingFilter = get('rating-filter').value;
   const slot = ratingSlots.includes(state.sort) ? state.sort : null;
   const verificationRank = { empty: 0, pending: 1, verified: 2 };
   const sortValue = row => state.sort === 'score' ? scores.get(row) :
@@ -2794,8 +2803,7 @@ function filterAndSort(scores) {
     slot ? rating(row.id, slot) || null : row[state.sort];
   return listingsInCity().filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
-    (!ratingFilter || (ratingFilter === 'rated' ? isRated(row) :
-      ratingSlots.some(slot => rating(row.id, slot) === Number(ratingFilter)))))
+    (!state.minRating || ratingSlots.some(slot => rating(row.id, slot) >= state.minRating)))
     .sort((a, b) => {
       const first = sortValue(a);
       const second = sortValue(b);
@@ -2807,7 +2815,7 @@ function filterAndSort(scores) {
 
 function openSection(section) {
   state.section = section;
-  get('rating-filter').value = '';
+  state.minRating = 0;
   const isApartmentSection = section === 'apartments';
   state.sort = isApartmentSection ? 'score' : 'order';
   state.direction = isApartmentSection ? -1 : 1;
@@ -2862,6 +2870,15 @@ function render() {
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + cityRows.length;
   get('restore-listing').hidden = removedListings.size === 0;
   get('rated-count').textContent = cityRows.filter(isRated).length;
+  for (const button of get('rating-filter').querySelectorAll('[data-min-rating]')) {
+    const value = Number(button.dataset.minRating);
+    button.setAttribute('aria-pressed', String(value === state.minRating));
+    if (value) {
+      const filled = value <= state.minRating;
+      button.textContent = filled ? '★' : '☆';
+      button.classList.toggle('on', filled);
+    }
+  }
   document.querySelectorAll('[data-sort]').forEach(button => {
     const active = button.dataset.sort === state.sort;
     const th = button.closest('th');
@@ -2953,7 +2970,14 @@ window.addEventListener('hashchange', () => {
   const section = sectionFromLocation();
   if (section !== state.section) openSection(section);
 });
-for (const id of ['district', 'registration', 'rating-filter']) get(id).addEventListener('change', render);
+for (const id of ['district', 'registration']) get(id).addEventListener('change', render);
+get('rating-filter').addEventListener('click', event => {
+  const button = event.target.closest('button[data-min-rating]');
+  if (!button) return;
+  const value = Number(button.dataset.minRating);
+  state.minRating = state.minRating === value ? 0 : value;
+  render();
+});
 get('city').addEventListener('change', () => {
   get('district').value = '';
   renderSummary();
@@ -2961,7 +2985,7 @@ get('city').addEventListener('change', () => {
 });
 get('reset').addEventListener('click', () => {
   for (const id of ['city', 'district', 'registration']) get(id).value = '';
-  get('rating-filter').value = '';
+  state.minRating = 0;
   renderSummary();
   render();
   get('city').focus();
@@ -2995,7 +3019,7 @@ get('rows').addEventListener('click', async event => {
     await saveRating(id, slot, value);
     if (document.activeElement === document.body) {
       const nextFocus = document.querySelector('[data-rate="' + CSS.escape(id) + '"][data-slot="' + slot + '"][data-value="' + value + '"]');
-      (nextFocus || get('rating-filter')).focus({ preventScroll: true });
+      (nextFocus || get('rating-filter-all')).focus({ preventScroll: true });
     }
   }
 });
