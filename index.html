@@ -90,7 +90,8 @@ tbody tr:hover{background:#f7faff}
 .verification-trigger{display:inline-grid;justify-items:center;gap:3px;min-width:112px;padding:5px 6px;border:1px solid transparent;border-radius:8px;background:transparent;white-space:nowrap}
 .verification-trigger:hover{border-color:#ccd7e4;background:#f2f6fc}
 .verification-progress{color:#526882;font-size:1rem;letter-spacing:.065em}
-.verification-progress strong{color:var(--gold);font-weight:inherit}
+.verification-star{position:relative;display:inline-block}
+.verification-star strong{position:absolute;inset:0;color:var(--gold);font-weight:inherit;clip-path:inset(0 var(--unfilled) 0 0)}
 .verification-trigger .verification-empty{background:transparent;color:var(--muted)}
 .verification-trigger [hidden]{display:none}
 #verification-dialog{position:fixed;inset:auto;margin:0;width:min(calc(100vw - 24px),480px);max-height:calc(100dvh - 24px);padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;box-shadow:0 10px 32px #20344b2c}
@@ -2104,7 +2105,8 @@ const verificationCriteria = {
   heating: 'Отопление',
   district: 'Район',
   floor: 'Этаж / лифт',
-  issues: 'Отсутствие скрытых проблем'
+  issues: 'Отсутствие скрытых проблем',
+  like: 'Нравится'
 };
 const verificationDialog = get('verification-dialog');
 const pendingVerification = new Set();
@@ -2299,25 +2301,44 @@ const rating = (listingId, slot) => sharedRatings.get(ratingKey(listingId, slot)
 const isRated = row => ratingSlots.some(slot => rating(row.id, slot));
 
 function verificationStatus(id) {
-  const complete = Object.keys(verificationCriteria).length;
-  const count = Object.values(verificationRatings.get(id) || {}).filter(Number.isInteger).length;
-  return verificationStatuses.get(id) || (count === complete ? 'verified' : count ? 'pending' : 'empty');
+  const checks = verificationRatings.get(id) || {};
+  // Preserve the inferred status of objects already checked before the sixth criterion was added.
+  const legacyComplete = ['registration', 'heating', 'district', 'floor', 'issues'].every(key => Number.isInteger(checks[key]));
+  const { count } = verificationScore(id);
+  return verificationStatuses.get(id) || (legacyComplete ? 'verified' : count ? 'pending' : 'empty');
+}
+
+function verificationScore(id) {
+  const checks = verificationRatings.get(id) || {};
+  const values = Object.keys(verificationCriteria).map(key => checks[key])
+    .filter(value => Number.isInteger(value) && value >= 1 && value <= 5);
+  return { count: values.length, mean: values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0 };
 }
 
 function updateVerificationTrigger(button) {
   const row = byId.get(button.dataset.verification);
-  const checks = verificationRatings.get(row.id) || {};
-  const count = Object.values(checks).filter(Number.isInteger).length;
+  const { count, mean } = verificationScore(row.id);
   const total = Object.keys(verificationCriteria).length;
   const state = verificationStatus(row.id);
   const progress = button.querySelector('.verification-progress');
   const status = button.querySelector('.status');
-  progress.replaceChildren(node('strong', '★'.repeat(count)), '☆'.repeat(total - count));
+  const stars = Array.from({ length: 5 }, (_, index) => {
+    const star = node('span', '☆', 'verification-star');
+    const fill = Math.max(0, Math.min(1, mean - index));
+    if (fill) {
+      star.style.setProperty('--unfilled', (100 * (1 - fill)) + '%');
+      star.append(node('strong', '★'));
+    }
+    return star;
+  });
+  progress.replaceChildren(...stars);
+  const scoreLabel = count ? mean.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' из 5' : 'Оценок пока нет';
+  button.title = state === 'verified' ? scoreLabel + ' · ' + count + ' из ' + total + ' критериев' : '';
   progress.hidden = state !== 'verified';
   status.hidden = state === 'verified';
   status.textContent = state === 'pending' ? 'На проверке' : '—';
   status.className = 'status ' + (state === 'pending' ? 'pending' : 'verification-empty');
-  const description = state === 'verified' ? 'Проверено, ' + count + ' из ' + total + ' параметров оценены' :
+  const description = state === 'verified' ? 'Проверено, ' + scoreLabel + ', ' + count + ' из ' + total + ' параметров оценены' :
     state === 'pending' ? 'На проверке' : 'пусто';
   button.setAttribute('aria-label', 'Проверка — ' + row.title + ', ' + description);
 }
