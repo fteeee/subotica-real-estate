@@ -86,6 +86,21 @@ tbody tr:hover{background:#f7faff}
 .stars button{background:none;border:0;color:#596d86;padding:3px;font-size:1.25rem;line-height:1}
 .stars button.on,.stars button:hover{color:var(--gold)}
 .stars button:focus-visible{z-index:1}
+.verification-cell{text-align:center;vertical-align:middle}
+.verification-trigger{display:inline-grid;justify-items:center;gap:3px;min-width:112px;padding:5px 6px;border:1px solid transparent;border-radius:8px;background:transparent;white-space:nowrap}
+.verification-trigger:hover{border-color:#ccd7e4;background:#f2f6fc}
+.verification-progress{color:#526882;font-size:1rem;letter-spacing:.065em}
+.verification-progress strong{color:var(--gold);font-weight:inherit}
+#verification-dialog{width:min(100% - 32px,460px);max-height:calc(100dvh - 32px);padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;box-shadow:0 14px 52px #20344b38}
+#verification-dialog::backdrop{background:#13243f50}
+.verification-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.verification-header h2{margin:2px 0 4px;font-size:1.25rem}
+#verification-title-detail{margin:0;overflow-wrap:anywhere}
+#verification-checks{list-style:none;margin:14px 0 4px;padding:0}
+#verification-checks li{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;min-height:48px;border-bottom:1px solid var(--line);font-size:.9rem}
+#verification-checks .stars button{width:30px;height:36px}
+#verification-checks li[aria-busy=true] .stars{opacity:.6}
+#verification-feedback{margin:8px 0 0;min-height:1.25em;font-size:.875rem;color:var(--muted)}
 footer{display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap;padding:14px 17px;font-size:.8125rem;color:var(--muted)}
 #empty{padding:30px 16px;text-align:center}
 #reset{background:none;border:0;text-decoration:underline;color:var(--blue)}
@@ -204,7 +219,7 @@ body:has(#gallery[open]){overflow:hidden}
     </details>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
+      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="verification-cell" scope="col">Проверка</th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
@@ -230,6 +245,17 @@ body:has(#gallery[open]){overflow:hidden}
       <button id="import-submit" class="primary-button" type="submit">Добавить</button>
     </div>
   </form>
+</dialog>
+<dialog id="verification-dialog" aria-labelledby="verification-title" aria-describedby="verification-title-detail">
+  <div class="verification-header">
+    <div>
+      <h2 id="verification-title">Проверка</h2>
+      <p id="verification-title-detail" class="subtle"></p>
+    </div>
+    <form method="dialog"><button class="listing-actions" type="submit" aria-label="Закрыть проверку" autofocus>×</button></form>
+  </div>
+  <ul id="verification-checks"></ul>
+  <p id="verification-feedback" role="status"></p>
 </dialog>
 <dialog id="gallery" aria-labelledby="gallery-title">
   <header class="gallery-header">
@@ -2060,6 +2086,20 @@ const typeLabels = { Jednosoban:'1 комната', Jednoiposoban:'1,5 комн�
 const apiOrigin = 'https://subotica-ratings.fteeee50971.chatgpt.site';
 const ratingsUrl = apiOrigin + '/ratings/slots';
 const listingsUrl = apiOrigin + '/listings';
+const verificationUrl = apiOrigin + '/verification';
+const verificationCriteria = {
+  registration: 'Регистрация',
+  heating: 'Отопление',
+  district: 'Район',
+  floor: 'Этаж / лифт',
+  issues: 'Отсутствие скрытых проблем'
+};
+const verificationDialog = get('verification-dialog');
+const pendingVerification = new Set();
+let verificationRatings = new Map();
+let verificationVersion = 0;
+let verificationReady = false;
+let verificationListing = null;
 const ratingSlots = ['S', 'M'];
 const sharedRatings = new Map();
 const pendingRatings = new Set();
@@ -2245,6 +2285,145 @@ const ratingKey = (listingId, slot) => listingId + ':' + slot;
 const rating = (listingId, slot) => sharedRatings.get(ratingKey(listingId, slot)) || 0;
 const isRated = row => ratingSlots.some(slot => rating(row.id, slot));
 
+function updateVerificationTrigger(button) {
+  const row = byId.get(button.dataset.verification);
+  const checks = verificationRatings.get(row.id) || {};
+  const count = Object.keys(checks).length;
+  const total = Object.keys(verificationCriteria).length;
+  const progress = button.querySelector('.verification-progress');
+  const status = button.querySelector('.status');
+  progress.replaceChildren(node('strong', '★'.repeat(count)), '☆'.repeat(total - count));
+  status.textContent = count === total ? 'Проверено' : count ? 'На проверке' : '—';
+  status.className = 'status' + (count === total ? ' yes' : count ? ' pending' : '');
+  const description = count ? status.textContent + ', ' + count + ' из ' + total + ' параметров' : 'проверка не начата';
+  button.setAttribute('aria-label', 'Проверка — ' + row.title + ', ' + description);
+}
+
+function makeVerificationCell(row) {
+  const cell = node('td', undefined, 'verification-cell');
+  const button = node('button', undefined, 'verification-trigger');
+  const progress = node('span', undefined, 'verification-progress');
+  progress.setAttribute('aria-hidden', 'true');
+  button.type = 'button';
+  button.dataset.verification = row.id;
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-controls', 'verification-dialog');
+  button.append(progress, node('span', undefined, 'status'));
+  updateVerificationTrigger(button);
+  cell.append(button);
+  return cell;
+}
+
+function updateVerificationDialog() {
+  if (!verificationDialog.open) return;
+  const checks = verificationRatings.get(verificationListing.id) || {};
+  for (const item of get('verification-checks').children) {
+    const criterion = item.dataset.criterion;
+    const busy = pendingVerification.has(ratingKey(verificationListing.id, criterion));
+    item.setAttribute('aria-busy', String(busy));
+    for (const button of item.querySelectorAll('button')) {
+      const value = Number(button.dataset.value);
+      const filled = value <= (checks[criterion] || 0);
+      const selected = value === checks[criterion];
+      button.textContent = filled ? '★' : '☆';
+      button.classList.toggle('on', filled);
+      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-disabled', String(busy));
+      button.title = selected ? 'Снять оценку' : value + ' из 5';
+    }
+  }
+}
+
+function openVerification(row) {
+  verificationListing = row;
+  get('verification-title-detail').textContent = row.title;
+  get('verification-feedback').textContent = verificationReady ? '' : 'Загружаю проверки…';
+  const items = Object.entries(verificationCriteria).map(([criterion, label]) => {
+    const item = node('li');
+    item.dataset.criterion = criterion;
+    const stars = node('div', undefined, 'stars');
+    stars.setAttribute('role', 'group');
+    stars.setAttribute('aria-label', label);
+    for (let value = 1; value <= 5; value += 1) {
+      const button = node('button', '☆');
+      button.type = 'button';
+      button.dataset.value = value;
+      button.setAttribute('aria-label', label + ' — ' + value + ' из 5');
+      stars.append(button);
+    }
+    item.append(node('span', label), stars);
+    return item;
+  });
+  get('verification-checks').replaceChildren(...items);
+  verificationDialog.showModal();
+  updateVerificationDialog();
+  if (!verificationReady) refreshVerification();
+}
+
+async function refreshVerification() {
+  const version = verificationVersion;
+  try {
+    const response = await fetch(verificationUrl, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error('Verification unavailable');
+    const { checks } = await response.json();
+    if (version !== verificationVersion || pendingVerification.size) return;
+    const next = new Map();
+    for (const { listingId, criterion, stars } of checks) {
+      if (!next.has(listingId)) next.set(listingId, {});
+      next.get(listingId)[criterion] = stars;
+    }
+    verificationRatings = next;
+    if (!verificationReady) get('verification-feedback').textContent = '';
+    verificationReady = true;
+    get('rows').querySelectorAll('[data-verification]').forEach(updateVerificationTrigger);
+    updateVerificationDialog();
+  } catch {
+    if (!verificationReady) get('verification-feedback').textContent = 'Не удалось загрузить проверки. Нажми на звезду, чтобы повторить.';
+  }
+}
+
+async function saveVerification(row, criterion, value) {
+  if (!verificationReady) {
+    await refreshVerification();
+    if (!verificationReady) return;
+  }
+  const key = ratingKey(row.id, criterion);
+  if (pendingVerification.has(key)) return;
+  pendingVerification.add(key);
+  verificationVersion += 1;
+  const existing = verificationRatings.get(row.id) || {};
+  const stars = existing[criterion] === value ? 0 : value;
+  updateVerificationDialog();
+  const report = message => {
+    if (verificationDialog.open && verificationListing.id === row.id) {
+      get('verification-feedback').textContent = message;
+    }
+  };
+  report('Сохраняю…');
+  try {
+    const response = await fetch(verificationUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ listingId: row.id, criterion, stars }),
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error('Verification not saved');
+    const checks = verificationRatings.get(row.id) || {};
+    if (stars) checks[criterion] = stars;
+    else delete checks[criterion];
+    verificationRatings.set(row.id, checks);
+    const trigger = get('rows').querySelector('[data-verification="' + CSS.escape(row.id) + '"]');
+    if (trigger) updateVerificationTrigger(trigger);
+    report(stars ? 'Оценка сохранена.' : 'Оценка снята.');
+  } catch {
+    report('Оценка не сохранилась. Попробуй ещё раз.');
+  } finally {
+    pendingVerification.delete(key);
+    verificationVersion += 1;
+    updateVerificationDialog();
+  }
+}
+
 function ratingFeedback(message = '') {
   get('rating-feedback').textContent = message;
 }
@@ -2409,7 +2588,8 @@ function makeRow(row, score) {
     tr.append(land);
   }
   tr.append(node('td', row.unit ? whole.format(row.unit) : '—', 'num unit'),
-    node('td', row.heating || '—'), status, ...ratingSlots.map(slot => makeRatingCell(row, slot)), actionsCell);
+    node('td', row.heating || '—'), status, ...ratingSlots.map(slot => makeRatingCell(row, slot)),
+    makeVerificationCell(row), actionsCell);
   return tr;
 }
 function makeRatingCell(row, slot) {
@@ -2641,6 +2821,10 @@ document.querySelectorAll('[data-sort]').forEach(button => button.addEventListen
 get('rows').addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.dataset.verification) {
+    openVerification(byId.get(button.dataset.verification));
+    return;
+  }
   if (button.dataset.listingActions) {
     const bounds = button.getBoundingClientRect();
     const menu = get('listing-menu');
@@ -2659,6 +2843,16 @@ get('rows').addEventListener('click', async event => {
       (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
     }
   }
+});
+get('verification-checks').addEventListener('click', event => {
+  const button = event.target.closest('button[data-value]');
+  if (!button || button.getAttribute('aria-disabled') === 'true') return;
+  saveVerification(verificationListing, button.closest('li').dataset.criterion, Number(button.dataset.value));
+});
+verificationDialog.addEventListener('close', () => {
+  const trigger = get('rows').querySelector('[data-verification="' + CSS.escape(verificationListing.id) + '"]');
+  trigger?.focus({ preventScroll: true });
+  verificationListing = null;
 });
 get('delete-listing').addEventListener('click', () => {
   if (!byId.has(menuListingId) || removedListings.has(menuListingId)) return;
@@ -2710,11 +2904,13 @@ get('stage').addEventListener('touchend', event => {
 openSection(sectionFromLocation());
 refreshListings();
 refreshRatings();
+refreshVerification();
 window.setInterval(() => { if (!document.hidden) refreshRatings(); }, 15000);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     refreshListings();
     refreshRatings();
+    refreshVerification();
   }
 });
 </script>
