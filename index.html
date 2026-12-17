@@ -226,7 +226,7 @@ body:has(#gallery[open]){overflow:hidden}
     </details>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="verification-cell" scope="col">Проверка</th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
+      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="verification-cell" scope="col"><button type="button" data-sort="verification">Проверка <span aria-hidden="true"></span></button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
@@ -2433,7 +2433,8 @@ async function refreshVerification() {
     verificationStatuses = new Map(statuses.map(({ listingId, status }) => [listingId, status]));
     if (!verificationReady) get('verification-feedback').textContent = '';
     verificationReady = true;
-    get('rows').querySelectorAll('[data-verification]').forEach(updateVerificationTrigger);
+    if (state.sort === 'verification') render();
+    else get('rows').querySelectorAll('[data-verification]').forEach(updateVerificationTrigger);
     updateVerificationDialog();
   } catch {
     if (!verificationReady) get('verification-feedback').textContent = 'Не удалось загрузить проверки. Измени статус, чтобы повторить.';
@@ -2465,6 +2466,7 @@ async function saveVerification(row, change) {
       signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error('Verification not saved');
+    const previousStatus = verificationStatus(row.id);
     if (status) {
       verificationStatuses.set(row.id, status);
     } else {
@@ -2473,8 +2475,12 @@ async function saveVerification(row, change) {
       else delete checks[criterion];
       verificationRatings.set(row.id, checks);
     }
-    const trigger = verificationTrigger(row.id);
-    if (trigger) updateVerificationTrigger(trigger);
+    if (state.sort === 'verification' && previousStatus !== verificationStatus(row.id)) {
+      render();
+    } else {
+      const trigger = verificationTrigger(row.id);
+      if (trigger) updateVerificationTrigger(trigger);
+    }
     report(status ? 'Статус сохранён.' : stars ? 'Оценка сохранена.' : 'Оценка снята.');
   } catch {
     report('Не удалось сохранить изменение. Попробуй ещё раз.');
@@ -2691,7 +2697,10 @@ function filterAndSort(scores) {
   const district = get('district').value;
   const registration = get('registration').value;
   const slot = ratingSlots.includes(state.sort) ? state.sort : null;
-  const sortValue = row => state.sort === 'score' ? scores.get(row) : slot ? rating(row.id, slot) || null : row[state.sort];
+  const verificationRank = { empty: 0, pending: 1, verified: 2 };
+  const sortValue = row => state.sort === 'score' ? scores.get(row) :
+    state.sort === 'verification' ? verificationRank[verificationStatus(row.id)] :
+    slot ? rating(row.id, slot) || null : row[state.sort];
   return listingsInCity().filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
     (state.view === 'all' || isRated(row)))
@@ -2874,7 +2883,7 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
 }));
 document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.sort;
-  const descending = key === 'score' || ratingSlots.includes(key);
+  const descending = key === 'score' || key === 'verification' || ratingSlots.includes(key);
   state.direction = state.sort === key ? -state.direction : descending ? -1 : 1;
   state.sort = key;
   render();
