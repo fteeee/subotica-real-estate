@@ -108,6 +108,11 @@ tbody tr:hover{background:#f7faff}
 #verification-checks .stars button{width:30px;height:36px}
 @media(max-width:380px){#verification-dialog{padding:12px}#verification-checks li{gap:4px 8px}#verification-checks .stars button{width:25px}}
 #verification-checks li[aria-busy=true] .stars{opacity:.6}
+#verification-comment-field{margin-top:12px;font-size:.9rem}
+#verification-comment-field label{display:block;margin-bottom:6px;font-weight:600}
+#verification-comment{display:block;width:100%;min-height:76px;resize:vertical;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;font:inherit;line-height:1.45;box-sizing:border-box}
+#verification-comment:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#verification-dialog{overflow-y:auto}
 #verification-feedback{margin:8px 0 0;min-height:1.25em;font-size:.875rem;color:var(--muted)}
 footer{display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap;padding:14px 17px;font-size:.8125rem;color:var(--muted)}
 #empty{padding:30px 16px;text-align:center}
@@ -268,6 +273,10 @@ body:has(#gallery[open]){overflow:hidden}
     <button type="button" data-status="verified" aria-pressed="false">Проверено</button>
   </div>
   <ul id="verification-checks" hidden></ul>
+  <div id="verification-comment-field" hidden>
+    <label for="verification-comment">Комментарий</label>
+    <textarea id="verification-comment" rows="3" maxlength="2000"></textarea>
+  </div>
   <p id="verification-feedback" role="status"></p>
 </div>
 <dialog id="gallery" aria-labelledby="gallery-title">
@@ -2112,6 +2121,9 @@ const verificationDialog = get('verification-dialog');
 const pendingVerification = new Set();
 let verificationRatings = new Map();
 let verificationStatuses = new Map();
+let verificationComments = new Map();
+const verificationCommentDrafts = new Map();
+const verificationCommentTimers = new Map();
 let verificationVersion = 0;
 let verificationReady = false;
 let verificationListing = null;
@@ -2388,6 +2400,12 @@ function updateVerificationDialog() {
     button.disabled = busyStatus;
   }
   get('verification-checks').hidden = state !== 'verified';
+  get('verification-comment-field').hidden = state !== 'verified';
+  const commentInput = get('verification-comment');
+  commentInput.dataset.listingId = id;
+  commentInput.disabled = !verificationReady;
+  const comment = verificationCommentDrafts.get(id) ?? verificationComments.get(id) ?? '';
+  if (commentInput.value !== comment) commentInput.value = comment;
   const checks = verificationRatings.get(verificationListing.id) || {};
   for (const item of get('verification-checks').children) {
     const criterion = item.dataset.criterion;
@@ -2443,7 +2461,7 @@ async function refreshVerification() {
   try {
     const response = await fetch(verificationUrl, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('Verification unavailable');
-    const { checks, statuses = [] } = await response.json();
+    const { checks, statuses = [], comments = [] } = await response.json();
     if (version !== verificationVersion || pendingVerification.size) return;
     const next = new Map();
     for (const { listingId, criterion, stars } of checks) {
@@ -2452,6 +2470,7 @@ async function refreshVerification() {
     }
     verificationRatings = next;
     verificationStatuses = new Map(statuses.map(({ listingId, status }) => [listingId, status]));
+    verificationComments = new Map(comments.map(({ listingId, comment }) => [listingId, comment]));
     if (!verificationReady) get('verification-feedback').textContent = '';
     verificationReady = true;
     if (state.sort === 'verification') render();
@@ -2510,6 +2529,53 @@ async function saveVerification(row, change) {
     verificationVersion += 1;
     updateVerificationDialog();
   }
+}
+
+function scheduleVerificationComment(id) {
+  clearTimeout(verificationCommentTimers.get(id));
+  verificationCommentTimers.set(id, setTimeout(() => flushVerificationComment(id), 600));
+}
+
+async function flushVerificationComment(id) {
+  clearTimeout(verificationCommentTimers.get(id));
+  verificationCommentTimers.delete(id);
+  const key = ratingKey(id, 'comment');
+  if (!verificationCommentDrafts.has(id) || pendingVerification.has(key)) return;
+  const comment = verificationCommentDrafts.get(id);
+  if (comment === (verificationComments.get(id) ?? '')) {
+    verificationCommentDrafts.delete(id);
+    return;
+  }
+  if (!verificationReady) return;
+  const report = message => {
+    if (verificationDialog.matches(':popover-open') && verificationListing.id === id) {
+      get('verification-feedback').textContent = message;
+    }
+  };
+  pendingVerification.add(key);
+  verificationVersion += 1;
+  report('Сохраняю комментарий…');
+  let saved = false;
+  try {
+    const response = await fetch(verificationUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ listingId: id, comment }),
+      keepalive: true,
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error('Comment not saved');
+    verificationComments.set(id, comment);
+    if (verificationCommentDrafts.get(id) === comment) verificationCommentDrafts.delete(id);
+    saved = true;
+    report('Комментарий сохранён.');
+  } catch {
+    report('Не удалось сохранить комментарий. Измени текст или снова выйди из поля, чтобы повторить.');
+  } finally {
+    pendingVerification.delete(key);
+    verificationVersion += 1;
+  }
+  if (saved && verificationCommentDrafts.has(id)) flushVerificationComment(id);
 }
 
 function ratingFeedback(message = '') {
@@ -2934,6 +3000,15 @@ get('rows').addEventListener('click', async event => {
       (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
     }
   }
+});
+get('verification-comment').addEventListener('input', event => {
+  const id = event.target.dataset.listingId;
+  verificationCommentDrafts.set(id, event.target.value);
+  scheduleVerificationComment(id);
+});
+get('verification-comment').addEventListener('blur', event => flushVerificationComment(event.target.dataset.listingId));
+window.addEventListener('pagehide', () => {
+  for (const id of verificationCommentDrafts.keys()) flushVerificationComment(id);
 });
 get('verification-checks').addEventListener('click', event => {
   const button = event.target.closest('button[data-value]');
