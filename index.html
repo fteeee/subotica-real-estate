@@ -29,9 +29,7 @@ h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.065em;line-height:1.07;marg
 .metrics dd{font-size:clamp(1rem,2.25vw,1.65rem);margin:0;font-weight:730;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .workspace{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:36px;box-shadow:0 8px 32px #20344b0a}
 .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 17px}
-.tabs,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tab{border:0;border-radius:8px;padding:9px 12px;background:#fff;color:var(--muted);font-weight:650;font-size:.875rem;white-space:nowrap}
-.tab[aria-pressed=true]{background:#e8effd;color:#1d4489}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .filters select{height:38px;background:#fff;padding:0 10px;border:1px solid #ccd7e4;border-radius:8px;color:#263852;font-size:.875rem;max-width:100%}
 .filters select{appearance:none;padding-right:29px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 15px) 16px/5px 5px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 10px) 16px/5px 5px no-repeat}
 .table-scroll{overflow-x:auto}
@@ -158,7 +156,7 @@ body:has(#gallery[open]){overflow:hidden}
 #strip img{width:100%;height:100%;object-fit:cover}
 #strip [aria-current=true]{border:2px solid #9cbcff}
 @media(max-width:800px){.overview{padding-top:28px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 12px}}
-@media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}#city{grid-column:1/-1}.filters select{width:100%;min-width:0}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
+@media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.filters select{width:100%;min-width:0}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
 .overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:12px}
 .overview-heading h1{margin:0}
 .primary-button,.secondary-button{min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:8px;font-weight:650}
@@ -206,11 +204,16 @@ body:has(#gallery[open]){overflow:hidden}
   </section>
   <section class="workspace" aria-label="Сравнение недвижимости">
     <div class="toolbar">
-      <div class="tabs" aria-label="Показать объявления">
-        <button id="all-listings" type="button" class="tab" data-view="all" aria-pressed="true">Все квартиры</button>
-        <button type="button" class="tab" data-view="rated" aria-pressed="false">С оценкой</button>
-      </div>
-      <div class="filters">
+      <div class="filters" aria-label="Фильтры">
+        <select id="rating-filter" aria-label="Оценка S или M" title="Оценка в любой из колонок S или M">
+          <option value="">Оценки: все</option>
+          <option value="rated">С оценкой</option>
+          <option value="1">1 ★</option>
+          <option value="2">2 ★</option>
+          <option value="3">3 ★</option>
+          <option value="4">4 ★</option>
+          <option value="5">5 ★</option>
+        </select>
         <select id="city" aria-label="Город"><option value="">Все города</option></select>
         <select id="district" aria-label="Район"><option value="">Все районы</option></select>
         <select id="registration" aria-label="Регистрация">
@@ -2133,7 +2136,7 @@ const pendingRatings = new Set();
 let ratingVersion = 0;
 let ratingsReady = false;
 let ratingSnapshot = '';
-const state = { section: 'apartments', view: 'all', sort: 'order', direction: 1 };
+const state = { section: 'apartments', sort: 'order', direction: 1 };
 const gallery = get('gallery');
 let currentListing = null;
 let currentPhoto = 0;
@@ -2244,7 +2247,7 @@ function restoreLastListing() {
   updateRemovedListings();
   get('listing-toast').hidden = true;
   const button = document.querySelector('[data-listing-actions="' + CSS.escape(id) + '"]');
-  (button || get('all-listings')).focus({ preventScroll: true });
+  (button || get('rating-filter')).focus({ preventScroll: true });
 }
 
 function appendImported(row) {
@@ -2783,6 +2786,7 @@ function listingsInCity() {
 function filterAndSort(scores) {
   const district = get('district').value;
   const registration = get('registration').value;
+  const ratingFilter = get('rating-filter').value;
   const slot = ratingSlots.includes(state.sort) ? state.sort : null;
   const verificationRank = { empty: 0, pending: 1, verified: 2 };
   const sortValue = row => state.sort === 'score' ? scores.get(row) :
@@ -2790,7 +2794,8 @@ function filterAndSort(scores) {
     slot ? rating(row.id, slot) || null : row[state.sort];
   return listingsInCity().filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
-    (state.view === 'all' || isRated(row)))
+    (!ratingFilter || (ratingFilter === 'rated' ? isRated(row) :
+      ratingSlots.some(slot => rating(row.id, slot) === Number(ratingFilter)))))
     .sort((a, b) => {
       const first = sortValue(a);
       const second = sortValue(b);
@@ -2802,7 +2807,7 @@ function filterAndSort(scores) {
 
 function openSection(section) {
   state.section = section;
-  state.view = 'all';
+  get('rating-filter').value = '';
   const isApartmentSection = section === 'apartments';
   state.sort = isApartmentSection ? 'score' : 'order';
   state.direction = isApartmentSection ? -1 : 1;
@@ -2814,7 +2819,6 @@ function openSection(section) {
   get('house-heading').textContent = singular;
   get('house-heading').hidden = isApartmentSection;
   get('land-heading').hidden = section !== 'houses';
-  get('all-listings').textContent = section === 'houses' ? 'Все дома' : 'Все квартиры';
   document.querySelectorAll('[data-section]').forEach(link => {
     if (link.dataset.section === section) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -2858,8 +2862,6 @@ function render() {
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + cityRows.length;
   get('restore-listing').hidden = removedListings.size === 0;
   get('rated-count').textContent = cityRows.filter(isRated).length;
-  document.querySelectorAll('[data-view]').forEach(button =>
-    button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
   document.querySelectorAll('[data-sort]').forEach(button => {
     const active = button.dataset.sort === state.sort;
     const th = button.closest('th');
@@ -2951,7 +2953,7 @@ window.addEventListener('hashchange', () => {
   const section = sectionFromLocation();
   if (section !== state.section) openSection(section);
 });
-for (const id of ['district', 'registration']) get(id).addEventListener('change', render);
+for (const id of ['district', 'registration', 'rating-filter']) get(id).addEventListener('change', render);
 get('city').addEventListener('change', () => {
   get('district').value = '';
   renderSummary();
@@ -2959,15 +2961,11 @@ get('city').addEventListener('change', () => {
 });
 get('reset').addEventListener('click', () => {
   for (const id of ['city', 'district', 'registration']) get(id).value = '';
-  state.view = 'all';
+  get('rating-filter').value = '';
   renderSummary();
   render();
   get('city').focus();
 });
-document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
-  state.view = button.dataset.view;
-  render();
-}));
 document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.sort;
   const descending = key === 'score' || key === 'verification' || ratingSlots.includes(key);
@@ -2997,7 +2995,7 @@ get('rows').addEventListener('click', async event => {
     await saveRating(id, slot, value);
     if (document.activeElement === document.body) {
       const nextFocus = document.querySelector('[data-rate="' + CSS.escape(id) + '"][data-slot="' + slot + '"][data-value="' + value + '"]');
-      (nextFocus || document.querySelector('[data-view="rated"]')).focus({ preventScroll: true });
+      (nextFocus || get('rating-filter')).focus({ preventScroll: true });
     }
   }
 });
