@@ -93,15 +93,19 @@ tbody tr:hover{background:#f7faff}
 .verification-progress strong{color:var(--gold);font-weight:inherit}
 .verification-trigger .verification-empty{background:transparent;color:var(--muted)}
 .verification-trigger [hidden]{display:none}
-#verification-dialog{position:fixed;inset:auto;margin:0;width:min(calc(100vw - 24px),390px);max-height:calc(100dvh - 24px);padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;box-shadow:0 10px 32px #20344b2c}
+#verification-dialog{position:fixed;inset:auto;margin:0;width:min(calc(100vw - 24px),480px);max-height:calc(100dvh - 24px);padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;box-shadow:0 10px 32px #20344b2c}
 .verification-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .verification-header h2{margin:2px 0 4px;font-size:1.25rem}
 #verification-title-detail{margin:0;overflow-wrap:anywhere}
-.verification-state{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:.9rem}
-#verification-state{min-height:34px;padding:4px 8px;border:1px solid #ccd7e4;border-radius:7px;background:var(--paper);color:inherit}
-#verification-checks{list-style:none;margin:14px 0 4px;padding:0}
-#verification-checks li{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;min-height:48px;border-bottom:1px solid var(--line);font-size:.9rem}
+.verification-state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:12px;padding:3px;border-radius:9px;background:#edf1f6}
+.verification-state button{min-height:34px;padding:5px 4px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:.875rem;font-weight:600}
+.verification-state button:hover{color:var(--blue)}
+.verification-state button[aria-pressed=true]{background:var(--paper);color:var(--blue);box-shadow:0 1px 4px #20344b20}
+.verification-state button:disabled{opacity:.6;cursor:wait}
+#verification-checks{list-style:none;margin:10px 0 4px;padding:0}
+#verification-checks li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-height:46px;border-bottom:1px solid var(--line);font-size:.9rem}
 #verification-checks .stars button{width:30px;height:36px}
+@media(max-width:380px){#verification-dialog{padding:12px}#verification-checks li{gap:4px 8px}#verification-checks .stars button{width:25px}}
 #verification-checks li[aria-busy=true] .stars{opacity:.6}
 #verification-feedback{margin:8px 0 0;min-height:1.25em;font-size:.875rem;color:var(--muted)}
 footer{display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap;padding:14px 17px;font-size:.8125rem;color:var(--muted)}
@@ -257,13 +261,11 @@ body:has(#gallery[open]){overflow:hidden}
     </div>
     <button id="verification-close" class="listing-actions" type="button" aria-label="Закрыть проверку">×</button>
   </div>
-  <label class="verification-state" for="verification-state">Статус
-    <select id="verification-state">
-      <option value="empty">Пусто</option>
-      <option value="pending">На проверке</option>
-      <option value="verified">Проверено</option>
-    </select>
-  </label>
+  <div id="verification-state" class="verification-state" role="group" aria-label="Статус проверки">
+    <button type="button" data-status="empty" aria-pressed="false">Пусто</button>
+    <button type="button" data-status="pending" aria-pressed="false">На проверке</button>
+    <button type="button" data-status="verified" aria-pressed="false">Проверено</button>
+  </div>
   <ul id="verification-checks"></ul>
   <p id="verification-feedback" role="status"></p>
 </div>
@@ -2359,10 +2361,11 @@ function updateVerificationDialog() {
   if (!verificationDialog.matches(':popover-open')) return;
   const id = verificationListing.id;
   const state = verificationStatus(id);
-  const picker = get('verification-state');
-  picker.value = state;
-  picker.disabled = pendingVerification.has(ratingKey(id, 'status'));
-  get('verification-checks').hidden = state !== 'verified';
+  const busyStatus = pendingVerification.has(ratingKey(id, 'status'));
+  for (const button of get('verification-state').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.status === state));
+    button.disabled = busyStatus;
+  }
   const checks = verificationRatings.get(verificationListing.id) || {};
   for (const item of get('verification-checks').children) {
     const criterion = item.dataset.criterion;
@@ -2409,7 +2412,7 @@ function openVerification(row, trigger) {
   get('verification-checks').replaceChildren(...items);
   if (!verificationDialog.matches(':popover-open')) verificationDialog.showPopover({ source: trigger });
   updateVerificationDialog();
-  get('verification-state').focus({ preventScroll: true });
+  get('verification-state').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   if (!verificationReady) refreshVerification();
 }
 
@@ -2909,8 +2912,9 @@ get('verification-checks').addEventListener('click', event => {
   const stars = verificationRatings.get(verificationListing.id)?.[criterion] === value ? 0 : value;
   saveVerification(verificationListing, { criterion, stars });
 });
-get('verification-state').addEventListener('change', event => {
-  saveVerification(verificationListing, { status: event.target.value });
+get('verification-state').addEventListener('click', event => {
+  const button = event.target.closest('button[data-status]');
+  if (button) saveVerification(verificationListing, { status: button.dataset.status });
 });
 get('verification-close').addEventListener('click', () => {
   verificationDialog.hidePopover();
