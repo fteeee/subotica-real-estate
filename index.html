@@ -266,7 +266,7 @@ body:has(#gallery[open]){overflow:hidden}
     <button type="button" data-status="pending" aria-pressed="false">На проверке</button>
     <button type="button" data-status="verified" aria-pressed="false">Проверено</button>
   </div>
-  <ul id="verification-checks"></ul>
+  <ul id="verification-checks" hidden></ul>
   <p id="verification-feedback" role="status"></p>
 </div>
 <dialog id="gallery" aria-labelledby="gallery-title">
@@ -2366,6 +2366,7 @@ function updateVerificationDialog() {
     button.setAttribute('aria-pressed', String(button.dataset.status === state));
     button.disabled = busyStatus;
   }
+  get('verification-checks').hidden = state !== 'verified';
   const checks = verificationRatings.get(verificationListing.id) || {};
   for (const item of get('verification-checks').children) {
     const criterion = item.dataset.criterion;
