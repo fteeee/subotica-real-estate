@@ -30,11 +30,23 @@ h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.065em;line-height:1.07;marg
 .workspace{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:36px;box-shadow:0 8px 32px #20344b0a}
 .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 17px}
 .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.filter-heading{padding-block:7px}
-.column-heading{display:block}
-.column-filter{display:block;appearance:none;box-sizing:border-box;width:100%;min-width:90px;max-width:146px;height:27px;margin:5px 0 0;padding:0 21px 0 6px;border:1px solid #cdd8e6;border-radius:6px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 12px) 11px/4px 4px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 8px) 11px/4px 4px no-repeat,#fff;color:#344660;font-size:12px;font-weight:500;text-overflow:ellipsis}
+ .filter-control{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}
+.column-filter{appearance:none;box-sizing:border-box;max-width:180px;height:36px;padding:0 24px 0 9px;border:1px solid #ccd7e4;border-radius:8px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 12px) 15px/4px 4px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 8px) 15px/4px 4px no-repeat,#fff;color:#344660;font-size:13px;text-overflow:ellipsis;cursor:pointer}
 .column-filter.is-active{background-color:#e1ebfd;border-color:#7b9add;color:#1d4489}
-.rating-column-filter{min-width:76px;max-width:110px;margin-inline:auto}
+.toolbar-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+#columns-menu{position:relative}
+#columns-menu summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;border:1px solid #ccd7e4;border-radius:8px;padding:8px 11px;font-size:13px;font-weight:600;color:#344660;background:#fff;white-space:nowrap}
+#columns-menu summary::-webkit-details-marker{display:none}
+#columns-menu[open] summary{background:#e8effd;border-color:#7b9add}
+.columns-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:5;min-width:202px;max-height:70vh;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #20344b24;background:white}
+.columns-panel label{display:flex;gap:9px;align-items:center;padding:6px 8px;font-size:13px;cursor:pointer;border-radius:5px}
+.columns-panel label:hover{background:#f2f6fc}
+.columns-panel input{accent-color:var(--blue);margin:0;width:16px;height:16px}
+.columns-panel [hidden],table [data-column][hidden]{display:none!important}
+#show-all-columns{display:block;width:100%;margin-top:5px;padding:8px;border:0;border-top:1px solid var(--line);border-radius:0;background:white;color:var(--blue);font-size:13px;text-align:left}
+#show-all-columns:disabled{color:var(--muted);cursor:default}
+#hidden-columns-count{font-size:11px;color:var(--muted);font-weight:500}
+#clear-filters{font-size:12px;white-space:nowrap}
 .table-scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:left}
 th{background:#eaf0f9;color:#344660;text-align:left;white-space:nowrap;font-size:.875rem;padding:12px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -213,7 +225,14 @@ body:has(#gallery[open]){overflow:hidden}
   </section>
   <section class="workspace" aria-label="Сравнение недвижимости">
     <div class="toolbar">
-      <div class="filters" aria-label="Общий фильтр оценок">
+      <div class="filters" aria-label="Фильтры объявлений">
+        <label class="filter-control"><span>Город</span><select class="column-filter" id="city" aria-label="Город"><option value="">Все города</option></select></label>
+        <label class="filter-control"><span>Район</span><select class="column-filter" id="district" aria-label="Район"><option value="">Все районы</option></select></label>
+        <label class="filter-control"><span>Регистрация</span><select class="column-filter" id="registration" aria-label="Регистрация">
+          <option value="">Любая регистрация</option><option value="yes">Зарегистрировано</option><option value="no">Не зарегистрировано</option><option value="partial">Частично зарегистрировано</option><option value="pending">На оформлении</option><option value="unknown">Не указано</option>
+        </select></label>
+        <label class="filter-control"><span>S</span><select id="filter-S" class="column-filter" aria-label="Минимальная оценка S"><option value="0">Все</option><option value="1">от 1 ★</option><option value="2">от 2 ★</option><option value="3">от 3 ★</option><option value="4">от 4 ★</option><option value="5">от 5 ★</option></select></label>
+        <label class="filter-control"><span>M</span><select id="filter-M" class="column-filter" aria-label="Минимальная оценка M"><option value="0">Все</option><option value="1">от 1 ★</option><option value="2">от 2 ★</option><option value="3">от 3 ★</option><option value="4">от 4 ★</option><option value="5">от 5 ★</option></select></label>
         <span class="subtle">S или M</span>
         <div id="rating-filter" role="group" aria-label="Минимальная оценка S или M">
           <button id="rating-filter-all" type="button" data-min-rating="0" aria-label="Все оценки" aria-pressed="true">Все</button>
@@ -225,6 +244,16 @@ body:has(#gallery[open]){overflow:hidden}
             <button type="button" data-min-rating="5" aria-label="От 5 из 5" title="Не ниже 5 из 5 в S или M" aria-pressed="false">☆</button>
           </div>
         </div>
+      </div>
+      <div class="toolbar-actions">
+        <button id="clear-filters" class="text-button" type="button">Сбросить фильтры</button>
+        <details id="columns-menu">
+          <summary><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="currentColor"/><path d="M6 3v10M10 3v10" stroke="currentColor"/></svg>Колонки<span id="hidden-columns-count" hidden></span><span aria-hidden="true">⌄</span></summary>
+          <div class="columns-panel">
+            <div id="column-options"></div>
+            <button id="show-all-columns" type="button">Показать все колонки</button>
+          </div>
+        </details>
       </div>
     </div>
     <p id="rating-feedback" role="status">Загружаю оценки…</p>
@@ -241,9 +270,7 @@ body:has(#gallery[open]){overflow:hidden}
     </details>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col" class="filter-heading"><span class="column-heading">Город</span><select class="column-filter" id="city" aria-label="Город"><option value="">Все города</option></select></th><th scope="col" class="filter-heading"><span class="column-heading">Район</span><select class="column-filter" id="district" aria-label="Район"><option value="">Все районы</option></select></th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col" class="filter-heading"><span class="column-heading">Регистрация</span><select class="column-filter" id="registration" aria-label="Регистрация">
-          <option value="">Любая регистрация</option><option value="yes">Зарегистрировано</option><option value="no">Не зарегистрировано</option><option value="partial">Частично зарегистрировано</option><option value="pending">На оформлении</option><option value="unknown">Не указано</option>
-        </select></th><th class="rating-cell filter-heading" scope="col"><button data-sort="S" type="button">S <span aria-hidden="true"></span></button><select id="filter-S" class="column-filter rating-column-filter" aria-label="Минимальная оценка S"><option value="0">Все</option><option value="1">от 1 ★</option><option value="2">от 2 ★</option><option value="3">от 3 ★</option><option value="4">от 4 ★</option><option value="5">от 5 ★</option></select></th><th class="rating-cell filter-heading" scope="col"><button data-sort="M" type="button">M <span aria-hidden="true"></span></button><select id="filter-M" class="column-filter rating-column-filter" aria-label="Минимальная оценка M"><option value="0">Все</option><option value="1">от 1 ★</option><option value="2">от 2 ★</option><option value="3">от 3 ★</option><option value="4">от 4 ★</option><option value="5">от 5 ★</option></select></th><th class="verification-cell" scope="col"><button type="button" data-sort="verification">Проверка <span aria-hidden="true"></span></button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
+      <thead><tr><th data-column="listing" scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th data-column="city" scope="col">Город</th><th data-column="district" scope="col">Район</th><th data-column="price" scope="col"><button data-sort="price">Цена <span></span></button></th><th data-column="area" scope="col"><button data-sort="area">Площадь <span></span></button></th><th data-column="land" id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th data-column="unit" scope="col"><button data-sort="unit">€/м² <span></span></button></th><th data-column="heating" scope="col">Отопление</th><th data-column="registration" scope="col">Регистрация</th><th data-column="S" class="rating-cell" scope="col"><button data-sort="S" type="button">S <span aria-hidden="true"></span></button></th><th data-column="M" class="rating-cell" scope="col"><button data-sort="M" type="button">M <span aria-hidden="true"></span></button></th><th data-column="verification" class="verification-cell" scope="col"><button type="button" data-sort="verification">Проверка <span aria-hidden="true"></span></button></th><th data-column="actions" class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
@@ -2145,6 +2172,67 @@ let ratingVersion = 0;
 let ratingsReady = false;
 let ratingSnapshot = '';
 const state = { section: 'apartments', minRating: 0, sort: 'order', direction: 1 };
+const columnLabels = {city:'Город',district:'Район',price:'Цена',area:'Площадь',land:'Участок',unit:'€/м²',heating:'Отопление',registration:'Регистрация',S:'S',M:'M',verification:'Проверка'};
+const columnVisibilityKey = 'subotica-hidden-columns-v1';
+let hiddenColumns = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(columnVisibilityKey));
+  if (Array.isArray(saved)) hiddenColumns = new Set(saved.filter(key => Object.hasOwn(columnLabels,key)));
+} catch {}
+function sectionColumns() {
+  return Object.keys(columnLabels).filter(key => key !== 'land' || state.section === 'houses');
+}
+function applyColumnVisibility() {
+  const available = sectionColumns();
+  document.querySelectorAll('table [data-column]').forEach(cell => {
+    const key = cell.dataset.column;
+    cell.hidden = (key === 'land' && state.section !== 'houses') || hiddenColumns.has(key);
+  });
+  const count = available.filter(key => hiddenColumns.has(key)).length;
+  const counter = get('hidden-columns-count');
+  counter.hidden = !count;
+  counter.textContent = count ? '−' + count : '';
+  get('show-all-columns').disabled = count === 0;
+  get('column-options').querySelectorAll('input').forEach(input => {
+    input.parentElement.hidden = !available.includes(input.value);
+    input.checked = !hiddenColumns.has(input.value);
+  });
+}
+function saveColumnVisibility() {
+  try { localStorage.setItem(columnVisibilityKey,JSON.stringify([...hiddenColumns])); } catch {}
+  applyColumnVisibility();
+}
+function setupColumnMenu() {
+  const menu = get('columns-menu');
+  for (const [key,label] of Object.entries(columnLabels)) {
+    const wrapper = node('label');
+    const checkbox = node('input');
+    checkbox.type = 'checkbox';
+    checkbox.value = key;
+    checkbox.checked = !hiddenColumns.has(key);
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) hiddenColumns.delete(key);
+      else hiddenColumns.add(key);
+      saveColumnVisibility();
+    });
+    wrapper.append(checkbox, node('span',label));
+    get('column-options').append(wrapper);
+  }
+  get('show-all-columns').addEventListener('click', () => {
+    sectionColumns().forEach(key => hiddenColumns.delete(key));
+    saveColumnVisibility();
+  });
+  document.addEventListener('click', event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+}
+
 const gallery = get('gallery');
 let currentListing = null;
 let currentPhoto = 0;
@@ -2749,6 +2837,8 @@ function makeRow(row, score) {
   tr.append(node('td', row.unit ? whole.format(row.unit) : '—', 'num unit'),
     node('td', row.heating || '—'), status, ...ratingSlots.map(slot => makeRatingCell(row, slot)),
     makeVerificationCell(row), actionsCell);
+  const columnKeys = ['listing', ...sectionColumns(), 'actions'];
+  [...tr.cells].forEach((cell,index) => cell.dataset.column = columnKeys[index]);
   return tr;
 }
 function makeRatingCell(row, slot) {
@@ -2860,6 +2950,7 @@ function render() {
   const cityRows = listingsInCity();
   get('listing-menu').hidePopover?.();
   get('rows').replaceChildren(...visible.map(row => makeRow(row, scores.get(row))));
+  applyColumnVisibility();
   get('empty').hidden = visible.length > 0;
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + cityRows.length;
   get('restore-listing').hidden = removedListings.size === 0;
@@ -2978,14 +3069,16 @@ get('city').addEventListener('change', () => {
   renderSummary();
   render();
 });
-get('reset').addEventListener('click', () => {
+function resetFilters() {
   for (const id of ['city', 'district', 'registration']) get(id).value = '';
   for (const slot of ratingSlots) get('filter-' + slot).value = '0';
   state.minRating = 0;
   renderSummary();
   render();
   get('city').focus();
-});
+}
+get('reset').addEventListener('click',resetFilters);
+get('clear-filters').addEventListener('click',resetFilters);
 document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.sort;
   const descending = key === 'score' || key === 'verification' || ratingSlots.includes(key);
@@ -3097,6 +3190,7 @@ get('stage').addEventListener('touchend', event => {
   if (Math.abs(offset) > 45) showPhoto(currentPhoto + (offset < 0 ? 1 : -1), true);
   touchStart = undefined;
 }, { passive: true });
+setupColumnMenu();
 openSection(sectionFromLocation());
 refreshListings();
 refreshRatings();
