@@ -30,8 +30,11 @@ h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.065em;line-height:1.07;marg
 .workspace{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:36px;box-shadow:0 8px 32px #20344b0a}
 .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 17px}
 .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.filters select{height:38px;background:#fff;padding:0 10px;border:1px solid #ccd7e4;border-radius:8px;color:#263852;font-size:.875rem;max-width:100%}
-.filters select{appearance:none;padding-right:29px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 15px) 16px/5px 5px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 10px) 16px/5px 5px no-repeat}
+.filter-heading{padding-block:7px}
+.column-heading{display:block}
+.column-filter{display:block;appearance:none;box-sizing:border-box;width:100%;min-width:90px;max-width:146px;height:27px;margin:5px 0 0;padding:0 21px 0 6px;border:1px solid #cdd8e6;border-radius:6px;background:linear-gradient(45deg,transparent 50%,#536278 50%) calc(100% - 12px) 11px/4px 4px no-repeat,linear-gradient(135deg,#536278 50%,transparent 50%) calc(100% - 8px) 11px/4px 4px no-repeat,#fff;color:#344660;font-size:12px;font-weight:500;text-overflow:ellipsis}
+.column-filter.is-active{background-color:#e1ebfd;border-color:#7b9add;color:#1d4489}
+.rating-column-filter{min-width:76px;max-width:110px;margin-inline:auto}
 .table-scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:left}
 th{background:#eaf0f9;color:#344660;text-align:left;white-space:nowrap;font-size:.875rem;padding:12px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -91,11 +94,11 @@ tbody tr:hover{background:#f7faff}
 #rating-filter-all{border:0;background:transparent;color:var(--muted);font-size:.875rem;padding:5px 4px;border-radius:5px}
 #rating-filter-all[aria-pressed=true]{color:#1d4489;background:#e8effd}
 #rating-filter .stars button{padding:3px 2px;min-width:22px}
-@media(max-width:400px){#rating-filter{grid-column:1/-1;justify-content:flex-start}#city{grid-column:1/-1}}
-.verification-progress{display:flex;align-items:center;justify-content:center;color:#596d86;font-size:1.25rem;line-height:1;padding-block:3px}
-.verification-star{position:relative;display:inline-block;margin-inline:3px}
-.verification-star.on{color:var(--gold)}
-.verification-star strong{position:absolute;inset:0;color:var(--gold);font-weight:inherit;clip-path:inset(0 var(--unfilled) 0 0)}
+
+td.verification-cell{min-width:140px;max-width:230px}
+.verification-trigger{max-width:220px;width:100%;white-space:normal}
+.verification-comment-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;width:100%;font-size:12px;font-weight:400;line-height:1.35;color:#344660}
+.verification-trigger .verification-done{background:#e0f4eb;color:#14583f}
 .verification-trigger .verification-empty{background:transparent;color:var(--muted)}
 .verification-trigger [hidden]{display:none}
 #verification-dialog{position:fixed;inset:auto;margin:0;width:min(calc(100vw - 24px),480px);max-height:calc(100dvh - 24px);padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;box-shadow:0 10px 32px #20344b2c}
@@ -162,7 +165,7 @@ body:has(#gallery[open]){overflow:hidden}
 #strip img{width:100%;height:100%;object-fit:cover}
 #strip [aria-current=true]{border:2px solid #9cbcff}
 @media(max-width:800px){.overview{padding-top:28px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 12px}}
-@media(max-width:550px){.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.filters select{width:100%;min-width:0}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
+@media(max-width:550px){.filters{width:100%}#stage{--photo-inset-x:54px;--photo-inset-y:6px}#prev,#next{background:#273344df}}
 .overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:12px}
 .overview-heading h1{margin:0}
 .primary-button,.secondary-button{min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:8px;font-weight:650}
@@ -210,7 +213,8 @@ body:has(#gallery[open]){overflow:hidden}
   </section>
   <section class="workspace" aria-label="Сравнение недвижимости">
     <div class="toolbar">
-      <div class="filters" aria-label="Фильтры">
+      <div class="filters" aria-label="Общий фильтр оценок">
+        <span class="subtle">S или M</span>
         <div id="rating-filter" role="group" aria-label="Минимальная оценка S или M">
           <button id="rating-filter-all" type="button" data-min-rating="0" aria-label="Все оценки" aria-pressed="true">Все</button>
           <div class="stars" aria-label="Минимум звёзд">
@@ -221,11 +225,6 @@ body:has(#gallery[open]){overflow:hidden}
             <button type="button" data-min-rating="5" aria-label="От 5 из 5" title="Не ниже 5 из 5 в S или M" aria-pressed="false">☆</button>
           </div>
         </div>
-        <select id="city" aria-label="Город"><option value="">Все города</option></select>
-        <select id="district" aria-label="Район"><option value="">Все районы</option></select>
-        <select id="registration" aria-label="Регистрация">
-          <option value="">Любая регистрация</option><option value="yes">Зарегистрировано</option><option value="no">Не зарегистрировано</option><option value="partial">Частично зарегистрировано</option><option value="pending">На оформлении</option><option value="unknown">Не указано</option>
-        </select>
       </div>
     </div>
     <p id="rating-feedback" role="status">Загружаю оценки…</p>
@@ -242,7 +241,9 @@ body:has(#gallery[open]){overflow:hidden}
     </details>
     <div class="table-scroll" tabindex="0" aria-label="Таблица объявлений, прокручивается по горизонтали">
     <table aria-label="Сравнение предложений">
-      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col">Город</th><th scope="col">Район</th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col">Регистрация</th><th class="rating-cell" scope="col"><button data-sort="S">S</button></th><th class="rating-cell" scope="col"><button data-sort="M">M</button></th><th class="verification-cell" scope="col"><button type="button" data-sort="verification">Проверка <span aria-hidden="true"></span></button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
+      <thead><tr><th scope="col"><button id="sort-score" type="button" data-sort="score">Квартира · балл <span aria-hidden="true"></span></button><span id="house-heading" hidden>Дом</span></th><th scope="col" class="filter-heading"><span class="column-heading">Город</span><select class="column-filter" id="city" aria-label="Город"><option value="">Все города</option></select></th><th scope="col" class="filter-heading"><span class="column-heading">Район</span><select class="column-filter" id="district" aria-label="Район"><option value="">Все районы</option></select></th><th scope="col"><button data-sort="price">Цена <span></span></button></th><th scope="col"><button data-sort="area">Площадь <span></span></button></th><th id="land-heading" scope="col" hidden><button data-sort="land">Участок <span></span></button></th><th scope="col"><button data-sort="unit">€/м² <span></span></button></th><th scope="col">Отопление</th><th scope="col" class="filter-heading"><span class="column-heading">Регистрация</span><select class="column-filter" id="registration" aria-label="Регистрация">
+          <option value="">Любая регистрация</option><option value="yes">Зарегистрировано</option><option value="no">Не зарегистрировано</option><option value="partial">Частично зарегистрировано</option><option value="pending">На оформлении</option><option value="unknown">Не указано</option>
+        </select></th><th class="rating-cell filter-heading" scope="col"><button data-sort="S" type="button">S <span aria-hidden="true"></span></button><select id="filter-S" class="column-filter rating-column-filter" aria-label="Минимальная оценка S"><option value="0">Все</option><option value="1">от 1 ★</option><option value="2">от 2 ★</option><option value="3">от 3 ★</option><option value="4">от 4 ★</option><option value="5">от 5 ★</option></select></th><th class="rating-cell filter-heading" scope="col"><button data-sort="M" type="button">M <span aria-hidden="true"></span></button><select id="filter-M" class="column-filter rating-column-filter" aria-label="Минимальная оценка M"><option value="0">Все</option><option value="1">от 1 ★</option><option value="2">от 2 ★</option><option value="3">от 3 ★</option><option value="4">от 4 ★</option><option value="5">от 5 ★</option></select></th><th class="verification-cell" scope="col"><button type="button" data-sort="verification">Проверка <span aria-hidden="true"></span></button></th><th class="listing-actions-cell" scope="col" aria-label="Действия"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p id="empty" hidden>По выбранным фильтрам ничего не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
@@ -2342,28 +2343,18 @@ function updateVerificationTrigger(button) {
   const { count, mean } = verificationScore(row.id);
   const total = Object.keys(verificationCriteria).length;
   const state = verificationStatus(row.id);
-  const progress = button.querySelector('.verification-progress');
+  const preview = button.querySelector('.verification-comment-preview');
   const status = button.querySelector('.status');
-  const stars = Array.from({ length: 5 }, (_, index) => {
-    const star = node('span', '☆', 'verification-star');
-    const fill = Math.max(0, Math.min(1, mean - index));
-    if (fill === 1) {
-      star.textContent = '★';
-      star.classList.add('on');
-    } else if (fill) {
-      star.style.setProperty('--unfilled', (100 * (1 - fill)) + '%');
-      star.append(node('strong', '★'));
-    }
-    return star;
-  });
-  progress.replaceChildren(...stars);
+  const comment = (verificationComments.get(row.id) || '').trim();
+  const showComment = state === 'verified' && !!comment;
   const scoreLabel = count ? mean.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' из 5' : 'Оценок пока нет';
-  button.title = state === 'verified' ? scoreLabel + ' · ' + count + ' из ' + total + ' критериев' : '';
-  progress.hidden = state !== 'verified';
-  status.hidden = state === 'verified';
-  status.textContent = state === 'pending' ? 'На проверке' : '—';
-  status.className = 'status ' + (state === 'pending' ? 'pending' : 'verification-empty');
-  const description = state === 'verified' ? 'Проверено, ' + scoreLabel + ', ' + count + ' из ' + total + ' параметров оценены' :
+  preview.textContent = comment;
+  preview.hidden = !showComment;
+  status.hidden = showComment;
+  status.textContent = state === 'verified' ? 'Проверено' : state === 'pending' ? 'На проверке' : '—';
+  status.className = 'status ' + (state === 'verified' ? 'verification-done' : state === 'pending' ? 'pending' : 'verification-empty');
+  button.title = state === 'verified' ? [comment, scoreLabel + ' · ' + count + ' из ' + total + ' критериев'].filter(Boolean).join('\n') : '';
+  const description = state === 'verified' ? ['Проверено', comment, scoreLabel].filter(Boolean).join(', ') :
     state === 'pending' ? 'На проверке' : 'пусто';
   button.setAttribute('aria-label', 'Проверка — ' + row.title + ', ' + description);
 }
@@ -2371,13 +2362,12 @@ function updateVerificationTrigger(button) {
 function makeVerificationCell(row) {
   const cell = node('td', undefined, 'verification-cell');
   const button = node('button', undefined, 'verification-trigger');
-  const progress = node('span', undefined, 'verification-progress');
-  progress.setAttribute('aria-hidden', 'true');
+  const preview = node('span', undefined, 'verification-comment-preview');
   button.type = 'button';
   button.dataset.verification = row.id;
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', 'verification-dialog');
-  button.append(progress, node('span', undefined, 'status'));
+  button.append(preview, node('span', undefined, 'status'));
   updateVerificationTrigger(button);
   cell.append(button);
   return cell;
@@ -2579,6 +2569,8 @@ async function flushVerificationComment(id) {
     });
     if (!response.ok) throw new Error('Comment not saved');
     verificationComments.set(id, comment);
+    const trigger = verificationTrigger(id);
+    if (trigger) updateVerificationTrigger(trigger);
     if (verificationCommentDrafts.get(id) === comment) verificationCommentDrafts.delete(id);
     saved = true;
     report('Комментарий сохранён.');
@@ -2803,7 +2795,8 @@ function filterAndSort(scores) {
     slot ? rating(row.id, slot) || null : row[state.sort];
   return listingsInCity().filter(row => (!district || district === row.district) &&
     (!registration || registration === row.registration) &&
-    (!state.minRating || ratingSlots.some(slot => rating(row.id, slot) >= state.minRating)))
+    (!state.minRating || ratingSlots.some(slot => rating(row.id, slot) >= state.minRating)) &&
+    ratingSlots.every(slot => rating(row.id, slot) >= Number(get('filter-' + slot).value)))
     .sort((a, b) => {
       const first = sortValue(a);
       const second = sortValue(b);
@@ -2833,6 +2826,7 @@ function openSection(section) {
   });
   get('catalog-feedback').textContent = '';
   for (const id of ['district', 'registration']) get(id).value = '';
+  for (const slot of ratingSlots) get('filter-' + slot).value = '0';
   if (section === 'houses') loadHousePhotos(rows);
   renderSummary();
   render();
@@ -2870,6 +2864,7 @@ function render() {
   get('shown').textContent = 'Показано ' + visible.length + ' из ' + cityRows.length;
   get('restore-listing').hidden = removedListings.size === 0;
   get('rated-count').textContent = cityRows.filter(isRated).length;
+  document.querySelectorAll('.column-filter').forEach(control => control.classList.toggle('is-active', !!control.value && control.value !== '0'));
   for (const button of get('rating-filter').querySelectorAll('[data-min-rating]')) {
     const value = Number(button.dataset.minRating);
     button.setAttribute('aria-pressed', String(value === state.minRating));
@@ -2970,7 +2965,7 @@ window.addEventListener('hashchange', () => {
   const section = sectionFromLocation();
   if (section !== state.section) openSection(section);
 });
-for (const id of ['district', 'registration']) get(id).addEventListener('change', render);
+for (const id of ['district', 'registration', 'filter-S', 'filter-M']) get(id).addEventListener('change', render);
 get('rating-filter').addEventListener('click', event => {
   const button = event.target.closest('button[data-min-rating]');
   if (!button) return;
@@ -2985,6 +2980,7 @@ get('city').addEventListener('change', () => {
 });
 get('reset').addEventListener('click', () => {
   for (const id of ['city', 'district', 'registration']) get(id).value = '';
+  for (const slot of ratingSlots) get('filter-' + slot).value = '0';
   state.minRating = 0;
   renderSummary();
   render();
